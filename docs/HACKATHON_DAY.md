@@ -13,6 +13,18 @@ laptop$ PY_VER=3.13 bash scripts/download_wheels.sh              # also for Pi O
 Then copy the whole `binguard` folder, **including `wheels/`**, onto a USB pen drive (formatted
 exFAT or FAT32). That pen drive is the backup in case there's no internet.
 
+**If you can reach the Pi before the day (with internet): build the C++ runner on it now.** The web app
+then runs models without PyTorch (about 120 MB instead of about 285 MB, identical answers). It has to be
+built *on the Pi*: a binary built on a Mac or x86 laptop will not run there. It needs `cmake` and `g++`
+from the internet, which the venue may not have.
+```bash
+pi$ cd ~/binguard && sudo apt install -y cmake g++ && bash cpp/build.sh
+pi$ .venv/bin/python cpp/check.py models/mobileclip2_s0_fp32.pte    # "top-3 match Python: True"
+pi$ .venv/bin/python tasks.py web    # header must say "ExecuTorch C++ · no PyTorch"
+```
+Rebuild it after any ExecuTorch upgrade. If it is not built, the web app still works on the Python runtime.
+If a model process ever crashes during the demo, the app restarts it and retries the photo by itself.
+
 Bring: laptop, charger, pen drive, an Ethernet cable, a USB-C to USB-A adapter, and a phone hotspot.
 
 ---
@@ -118,6 +130,10 @@ The first mode listed is the "primary": its table, sample images and accuracy ar
 pi$ .venv/bin/python tasks.py web            # Pi monitor: open http://localhost:8000 in the Pi's browser
 pi$ .venv/bin/python tasks.py web --lan      # judges' laptop/phone: open the https:// address it prints
 ```
+For the lowest RAM, build the C++ runner first (needs internet once for `cmake g++`):
+`sudo apt install -y cmake g++ && bash cpp/build.sh`. The app then shows "ExecuTorch C++ · no PyTorch" in its
+header and uses about 120 MB instead of about 285 MB, with identical answers. If the build is not possible,
+it simply runs on the Python runtime.
 Plug a USB webcam into the Pi (or use the laptop's/phone's own camera through `--lan`). With `--lan` the first
 visit warns about the certificate: *Advanced → Proceed* (it is our own). Pick the model chosen in 4b in the
 **Model** menu. Mark each capture ✓ / ✗ so the session shows a live accuracy, and **Download CSV** at the end.

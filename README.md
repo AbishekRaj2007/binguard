@@ -158,6 +158,17 @@ server, plain HTML/JS, no CDN):
 - **Decided by** shows what picked the category: the rules file, example photos, or the trained classifier.
 - **This session:** mark each capture ✓ or ✗ to get a live accuracy in front of the judges, and download it as CSV.
 
+**Lower RAM with the C++ engine (same answers).** Build the C++ runner once and the app uses it automatically:
+```bash
+bash cpp/build.sh        # needs cmake + a C++ compiler (macOS: brew install cmake | Pi: sudo apt install -y cmake g++)
+```
+The ExecuTorch Python runtime imports PyTorch (~160 MB) just to pass images in. The C++ engine runs the same `.pte`
+files in a small C++ process per model, and the Python side needs only NumPy and Pillow. Measured on a Mac: **about 120 MB
+instead of 285 MB** for the CLIP modes (app 49 MB + model 71 MB), 66 MB for `fast`. The outputs are **bit-identical**:
+on all 600 TEST images every model gives exactly the same numbers, so every mode has exactly the same accuracy. The
+header shows which engine is running; without the runner the app falls back to the Python runtime
+(`--engine python|cpp` to force one).
+
 **Camera and HTTPS.** Browsers only allow the camera on `localhost` or over HTTPS. On the Pi with a monitor, open
 `http://localhost:8000` in its browser. From another device, use `--lan`: it serves HTTPS with a self-signed certificate
 (made once with `openssl`, kept in `.cache/web/`), so the first visit shows a warning; choose *Advanced → Proceed*.

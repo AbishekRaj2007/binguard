@@ -305,6 +305,7 @@ def cmd_web(args) -> None:
         extra += ["--lan"]
     if args.https:
         extra += ["--https"]
+    extra += ["--engine", args.engine]
     try:
         py("web_app.py", *extra)
     except KeyboardInterrupt:
@@ -392,6 +393,8 @@ def main() -> None:
     s.add_argument("--port", type=int, default=8000)
     s.add_argument("--mode", default=None, help="default mode (default: best one that is ready)")
     s.add_argument("--taxonomy", default="wet_dry", help="default label set (name in taxonomies/)")
+    s.add_argument("--engine", choices=["auto", "cpp", "python"], default="auto",
+                   help="cpp: C++ runner, no PyTorch (~120 MB instead of ~285 MB); auto: cpp if built")
     s.set_defaults(fn=cmd_web)
 
     s = sub.add_parser("test", help="run pytest")

@@ -58,6 +58,7 @@ def test_classify_sample_image(base):
     assert code == 200, r
     assert r["best_category"] == r["label"] == "Wet" and r["labels"] == ["Wet", "Dry"]
     assert sum(r["scores"].values()) <= 1.0 + 1e-6 and r["infer_ms"] > 0 and r["topk"]
+    assert r["peak_rss_mb"] > 50 and r["models_loaded"] >= 1 and r["rss_source"]
     code, r = post(base + "/api/classify?mode=accurate&taxonomy=recyclable", img)
     assert code == 200 and r["labels"] == ["Recyclable", "Non-Recyclable"] and r["mode"] == "accurate"
     assert r["decided_by"] == "rules file (CLIP descriptions)"
@@ -76,3 +77,24 @@ def test_classify_rejects_bad_input(base):
     assert code == 400 and "unknown mode" in r["error"]
     code, r = post(base + "/api/classify?mode=fast&taxonomy=groups", img)
     assert code == 400 and "unknown taxonomy" in r["error"]
+
+
+@pytest.mark.skipif(not web_app.cpp_engine.available(), reason="C++ runner not built")
+def test_cpp_engine_web_app_and_switching_unloads():
+    app = web_app.App("fast", "wet_dry", engine="cpp")
+    httpd = ThreadingHTTPServer(("127.0.0.1", 0), web_app.make_handler(app))
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    base = f"http://127.0.0.1:{httpd.server_address[1]}"
+    try:
+        assert json.loads(get(base + "/api/info")[2])["engine"] == "cpp"
+        img = (ROOT / "samples" / "images" / "img_02.jpg").read_bytes()
+        code, r = post(base + "/api/classify?mode=accurate&taxonomy=wet_dry", img)
+        assert code == 200 and r["best_category"] == "Wet" and r["engine"] == "cpp"
+        assert r["engine_rss_mb"] > 10 and r["peak_rss_mb"] >= r["app_rss_mb"] + r["engine_rss_mb"] - 0.2
+        code, r = post(base + "/api/classify?mode=fast&taxonomy=wet_dry", img)
+        assert code == 200 and r["models_loaded"] == 1             # CLIP process stopped on switch
+    finally:
+        httpd.shutdown()
+        for m in list(app.models.values()):
+            m.close()
+

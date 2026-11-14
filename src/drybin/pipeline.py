@@ -254,7 +254,10 @@ class Result:
 
 
 class Pipeline:
-    def __init__(self, mode: Union[str, Path, dict], tax: Taxonomy, abstain: bool = False):
+    def __init__(self, mode: Union[str, Path, dict], tax: Taxonomy, abstain: bool = False, loader=None):
+        """loader(pte) -> model with .pte/.meta/.spec/.size_bytes/.run(x); default: ExecuTorch Python runtime.
+        drybin.cpp_engine.load_model runs the same .pte through the C++ runner instead (no PyTorch)."""
+        loader = loader or load_model
         self.mode = load_mode(mode)
         self.tax = tax
         self.abstain = abstain
@@ -268,7 +271,7 @@ class Pipeline:
         def get(p):
             p = resolve(p).resolve()
             if p not in cache:
-                cache[p] = load_model(p)
+                cache[p] = loader(p)
             return cache[p]
 
         for b in self.mode["branches"]:

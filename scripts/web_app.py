@@ -5,7 +5,9 @@
     python scripts/web_app.py --lan                # also reachable from other devices, over HTTPS
     python tasks.py web [--lan]                    # same, via the task runner
 
-Fully offline: Python standard library only (no Flask / FastAPI), no CDN, no cloud. The browser sends a
+Fully offline: Python standard library only (no Flask / FastAPI), no CDN, no cloud. Models run in the
+ExecuTorch C++ runner when it is built (`bash cpp/build.sh`; no PyTorch, about 110 MB RAM in total with
+CLIP, bit-identical outputs), otherwise in the ExecuTorch Python runtime (imports PyTorch, about 280 MB). The browser sends a
 JPEG (a camera frame or an uploaded photo) to POST /api/classify; the server runs the same Pipeline as
 scripts/run_triage.py and returns the decision as JSON.
 
@@ -36,14 +38,16 @@ from urllib.parse import parse_qs, urlparse
 
 import _bootstrap
 
-_bootstrap.ensure(("numpy", "PIL", "torch", "executorch"))
+_bootstrap.ensure(("numpy", "PIL"))     # torch + executorch only for --engine python (imported lazily)
 
 from PIL import Image, UnidentifiedImageError  # noqa: E402
 
 from drybin.mapper import TaxonomyError, load_taxonomy  # noqa: E402
 from drybin.pipeline import (ModeError, Pipeline, clip_embeddings_path, fewshot_path, head_path,  # noqa: E402
                              load_mode, model_meta, resolve)
-from drybin.telemetry import platform_info  # noqa: E402
+from drybin import cpp_engine  # noqa: E402
+from drybin.pipeline import load_model as python_load_model  # noqa: E402
+from drybin.telemetry import current_rss_mb, peak_rss_mb, platform_info  # noqa: E402
 
 ROOT = _bootstrap.ROOT
 WEB = ROOT / "web"
@@ -105,15 +109,32 @@ def decided_by(mode: dict) -> str:
     return " + ".join(dict.fromkeys(kinds))
 
 
+ENGINES = {"cpp": "ExecuTorch C++ runtime (no PyTorch)", "python": "ExecuTorch Python runtime (+ PyTorch)"}
+
+
+def memory(engine: str) -> dict:
+    """Peak RAM so far: this server process, plus (C++ engine) each live model process, like benchmark.json."""
+    peak, src = peak_rss_mb()
+    now = current_rss_mb()
+    eng = cpp_engine.engine_peak_rss_mb() if engine == "cpp" else 0.0
+    total = (peak or 0.0) + eng
+    return {"peak_rss_mb": round(total, 1) if total else None, "app_rss_mb": round(peak, 1) if peak else None,
+            "engine_rss_mb": round(eng, 1) if engine == "cpp" else None,
+            "rss_now_mb": round(now + eng, 1) if now else None, "rss_source": src}
+
+
 def first_sentence(text: str) -> str:
     text = (text or "").strip()
     return text.split(". ")[0].rstrip(".") + "." if text else ""
 
 
 class App:
-    def __init__(self, default_mode: str, default_taxonomy: str):
-        self.default_mode, self.default_taxonomy = default_mode, default_taxonomy
+    def __init__(self, default_mode: str, default_taxonomy: str, engine: str = "python"):
+        if engine not in ENGINES:
+            raise ValueError(f"engine must be one of {list(ENGINES)}")
+        self.default_mode, self.default_taxonomy, self.engine = default_mode, default_taxonomy, engine
         self.pipes: dict[tuple[str, str], Pipeline] = {}
+        self.models: dict[Path, object] = {}   # shared between modes that use the same .pte
         self.lock = threading.Lock()          # one inference at a time (the runtime is not re-entrant)
         self.started = time.time()
         self.count = 0
@@ -135,6 +156,7 @@ class App:
                        "system": f"{dev['system']} {dev['machine']}", "cpus": dev.get("cpu_count"),
                        "python": dev.get("python")},
             "classified": self.count,
+            "engine": self.engine, "engine_label": ENGINES[self.engine],
         }
 
     def pipeline(self, mode: str, taxonomy: str) -> Pipeline:
@@ -148,10 +170,21 @@ class App:
             why = mode_missing(load_mode(mode), tax)
             if why:
                 raise ModeError(f"mode {mode} cannot run with {taxonomy}: {why}")
-            pipe = Pipeline(mode, tax)
+            pipe = Pipeline(mode, tax, loader=self._load)
+            if self.engine == "cpp":
+                # one mode loaded at a time: stop model processes the new mode does not use (~0.2 s to reload)
+                keep = {m.pte for m in pipe.models}
+                for p in [p for p in self.models if p not in keep]:
+                    self.models.pop(p).close()
+                self.pipes = {}
             pipe.warmup(3)
             self.pipes[key] = pipe
         return self.pipes[key]
+
+    def _load(self, pte: Path):
+        if pte not in self.models:
+            self.models[pte] = cpp_engine.load_model(pte) if self.engine == "cpp" else python_load_model(pte)
+        return self.models[pte]
 
     def classify(self, data: bytes, mode: str, taxonomy: str) -> dict:
         try:
@@ -176,6 +209,7 @@ class App:
             "mode": pipe.name, "taxonomy": taxonomy, "models": [m.pte.name for m in pipe.models],
             "decided_by": decided_by(pipe.mode),
             "model_size_mb": round(pipe.size_bytes / 1e6, 1),
+            **memory(self.engine), "models_loaded": len(self.models), "engine": self.engine,
         }
 
 
@@ -269,6 +303,9 @@ def main() -> None:
     ap.add_argument("--https", action="store_true", help="HTTPS with a self-signed certificate (implied by --lan)")
     ap.add_argument("--mode", default=None, help="default mode (default: accurate_fewshot if ready, else accurate)")
     ap.add_argument("--taxonomy", default="wet_dry", help="default taxonomy name in taxonomies/")
+    ap.add_argument("--engine", choices=["auto", "cpp", "python"], default="auto",
+                    help="cpp = C++ runner, no PyTorch (~110 MB instead of ~280 MB, identical outputs); "
+                         "python = ExecuTorch Python runtime. auto: cpp if cpp/build/drybin_runner is built")
     a = ap.parse_args()
 
     if a.taxonomy not in list_taxonomies():
@@ -276,7 +313,12 @@ def main() -> None:
     tax = load_taxonomy(ROOT / "taxonomies" / f"{a.taxonomy}.json")
     mode = a.mode or next((m for m in MODE_ORDER if m in list_modes() and not mode_missing(load_mode(m), tax)),
                           "recommended")
-    app = App(mode, a.taxonomy)
+    engine = a.engine if a.engine != "auto" else ("cpp" if cpp_engine.available() else "python")
+    if engine == "cpp" and not cpp_engine.available():
+        sys.exit(f"--engine cpp needs {cpp_engine.BIN}: run  bash cpp/build.sh")
+    if engine == "python":
+        _bootstrap.ensure(("numpy", "PIL", "torch", "executorch"))
+    app = App(mode, a.taxonomy, engine)
     print(f"loading {mode} / {a.taxonomy} ...", flush=True)
     try:
         app.pipeline(mode, a.taxonomy)
@@ -292,7 +334,9 @@ def main() -> None:
         httpd.socket = self_signed_context(ip).wrap_socket(httpd.socket, server_side=True,
                                                           do_handshake_on_connect=False)
     scheme = "https" if secure else "http"
-    print(f"\nDry-Bin Guard is running (offline, ExecuTorch).  Default: {mode} / {a.taxonomy}")
+    print(f"\nDry-Bin Guard is running (offline, {ENGINES[engine]}).  Default: {mode} / {a.taxonomy}")
+    if engine == "python" and a.engine == "auto":
+        print("  tip: `bash cpp/build.sh` once to use the C++ engine (no PyTorch, about 170 MB less RAM)")
     print(f"  on this machine : {scheme}://localhost:{a.port}")
     if host != "127.0.0.1":
         print(f"  other devices   : {scheme}://{ip}:{a.port}" +

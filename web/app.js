@@ -98,6 +98,8 @@ async function init() {
   }
   const info = state.info;
   $("device").textContent = info.device.name;
+  $("engine").textContent = info.engine === "cpp" ? "ExecuTorch C++ · no PyTorch" : "ExecuTorch Python runtime";
+  $("engine").title = info.engine_label;
   state.taxonomy = info.default_taxonomy;
   state.mode = info.default_mode;
 
@@ -406,6 +408,18 @@ function renderResult(r) {
   $("r-model").textContent = r.models.join(", ");
   $("r-size").textContent = `${r.model_size_mb} MB`;
   $("r-decided").textContent = r.decided_by || "—";
+  const ram = $("r-ram");
+  if (r.peak_rss_mb) {
+    const now = r.rss_now_mb ? `, now ${Math.round(r.rss_now_mb)} MB` : "";
+    const split = r.engine === "cpp" && r.engine_rss_mb != null
+      ? ` (app ${Math.round(r.app_rss_mb)} + model engine ${Math.round(r.engine_rss_mb)})` : "";
+    ram.textContent = `${Math.round(r.peak_rss_mb)} MB${split}${now} · ${r.models_loaded} model${r.models_loaded === 1 ? "" : "s"} loaded`;
+    ram.title = r.engine === "cpp"
+      ? `Peak memory: the web app's Python process (no PyTorch) plus the C++ ExecuTorch process of each loaded model (${r.rss_source}).`
+      : `Peak memory of the server process (${r.rss_source}): Python, PyTorch and every model loaded so far.`;
+  } else {
+    ram.textContent = "not available on this system";
+  }
   $("r-saw-title").textContent = /^trained classifier$/.test(r.decided_by || "")
     ? "Closest descriptions (for reference, not used to decide)" : "What it saw";
 }

@@ -12,6 +12,7 @@
 ./run.sh doctor                     # versions + model sizes
 ./run.sh web                        # live web app: camera + photos -> http://localhost:8000
 ./run.sh web --lan                  # same, reachable from other devices over HTTPS
+bash cpp/build.sh                   # once: web app then runs models in C++ (no PyTorch, ~120 MB instead of ~285 MB)
 bash scripts/download_wheels.sh     # Pi wheels (Py 3.11) -> wheels/   (PY_VER=3.13 for Trixie)
 bash docker/smoke_test.sh           # linux/arm64 Pi stand-in in Docker (online)
 bash docker/smoke_test.sh --offline # same, --network none, installs from wheels/

@@ -1,0 +1,14 @@
+filename,label,taco_category_id,object_area_fraction,source_url
+taco_1155.jpg,Recyclable,5,0.0502,https://huggingface.co/datasets/pictograph/taco/resolve/main/train/batch_6_000021.JPG
+taco_1096.jpg,Recyclable,5,0.0165,https://huggingface.co/datasets/pictograph/taco/resolve/main/train/batch_6_000085.JPG
+taco_0793.jpg,Recyclable,6,0.043,https://huggingface.co/datasets/pictograph/taco/resolve/main/train/batch_3_IMG_5042.JPG
+taco_0040.jpg,Recyclable,6,0.0112,https://huggingface.co/datasets/pictograph/taco/resolve/main/train/batch_1_000017.jpg
+taco_1148.jpg,Recyclable,12,0.0141,https://huggingface.co/datasets/pictograph/taco/resolve/main/train/batch_6_000028.JPG
+taco_0032.jpg,Recyclable,12,0.0286,https://huggingface.co/datasets/pictograph/taco/resolve/main/train/batch_1_000031.jpg
+taco_1016.jpg,Recyclable,33,0.0242,https://huggingface.co/datasets/pictograph/taco/resolve/main/train/batch_5_000117.JPG
+taco_0913.jpg,Recyclable,33,0.012,https://huggingface.co/datasets/pictograph/taco/resolve/main/train/batch_4_000042.JPG
+taco_0939.jpg,Non-Recyclable,31,0.0215,https://huggingface.co/datasets/pictograph/taco/resolve/main/train/batch_4_000071.JPG
+taco_0698.jpg,Non-Recyclable,42,0.0182,https://huggingface.co/datasets/pictograph/taco/resolve/main/train/batch_2_000016.JPG
+taco_0772.jpg,Non-Recyclable,42,0.0254,https://huggingface.co/datasets/pictograph/taco/resolve/main/train/batch_2_000095.JPG
+taco_0208.jpg,Non-Recyclable,57,0.05,https://huggingface.co/datasets/pictograph/taco/resolve/main/train/batch_11_000007.jpg
+taco_0940.jpg,Non-Recyclable,57,0.0452,https://huggingface.co/datasets/pictograph/taco/resolve/main/train/batch_4_000072.JPG

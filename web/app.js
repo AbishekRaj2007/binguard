@@ -126,7 +126,14 @@ async function init() {
   $("file").addEventListener("change", (e) => handleFiles(e.target.files));
   $("phone").addEventListener("change", (e) => handleFiles(e.target.files));
   $("export").addEventListener("click", exportCsv);
-  $("clear").addEventListener("click", () => { state.history = []; renderHistory(); });
+  $("annotated").addEventListener("click", () => {
+    const h = state.current || state.history[0];
+    if (h) showAnnotated(h);
+  });
+  $("sheet").addEventListener("click", downloadSheet);
+  $("annot-close").addEventListener("click", () => $("annot-dialog").close());
+  $("annot-download").addEventListener("click", () => state.shown && downloadAnnotated(state.shown));
+  $("clear").addEventListener("click", () => { state.history = []; state.current = null; $("annotated").disabled = true; renderHistory(); });
 
   const drop = $("drop");
   ["dragenter", "dragover"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add("drag"); }));
@@ -293,12 +300,12 @@ async function capture() {
   const c = frame(CAPTURE_SIDE);
   if (!c) return;
   const thumb = thumbFrom(c);
+  const src = keepCopy(c);
   const blob = await toBlob(c, 0.9);
   try {
     const r = await classify(blob);
-    renderResult(r);
     setStage($("stage"), $("live-badge"), r);
-    addHistory({ source: "camera", name: `capture-${new Date().toTimeString().slice(0, 8)}`, thumb, result: r });
+    addHistory({ source: "camera", name: `capture-${new Date().toTimeString().slice(0, 8)}.jpg`, thumb, src, result: r });
   } catch (e) {
     toast(e.message);
   }
@@ -325,6 +332,7 @@ async function handleFiles(list) {
       const { img, url } = await loadImage(f);
       const c = drawScaled(img, img.naturalWidth, img.naturalHeight, UPLOAD_SIDE);
       const thumb = thumbFrom(c);
+      const src = keepCopy(c);
       const r = await classify(await toBlob(c, 0.9));
       const prev = $("preview");
       if (prev.dataset.url) URL.revokeObjectURL(prev.dataset.url);
@@ -333,8 +341,7 @@ async function handleFiles(list) {
       prev.hidden = false;
       $("drop-text").hidden = true;
       setStage($("drop"), $("image-badge"), r);
-      renderResult(r);
-      addHistory({ source: "upload", name: f.name, thumb, result: r });
+      addHistory({ source: "upload", name: f.name, thumb, src, result: r });
     } catch (e) {
       toast(e.message);
     }
@@ -361,7 +368,12 @@ function setStage(stage, badge, r) {
   badge.hidden = false;
 }
 
-function renderResult(r) {
+function renderResult(r, entry = null) {
+  state.current = entry;
+  const target = entry || state.history[0];      // live frames: fall back to the latest capture
+  $("annotated").disabled = !target;
+  $("annotated").textContent = entry || !target ? "Annotated image" : "Annotated image (last capture)";
+  $("annotated").title = target ? "" : "Capture (or add a photo) to get an annotated image";
   $("result-empty").hidden = true;
   $("result").hidden = false;
   $("r-eyebrow").textContent = r.smoothed ? "Live · smoothed over recent frames" : "Prediction";
@@ -425,7 +437,9 @@ function renderResult(r) {
 }
 
 function addHistory(entry) {
-  state.history.unshift({ id: state.nextId++, time: new Date(), mark: null, ...entry });
+  const h = { id: state.nextId++, time: new Date(), mark: null, ...entry };
+  state.history.unshift(h);
+  renderResult(h.result, h);
   renderHistory();
 }
 
@@ -442,7 +456,7 @@ function renderHistory() {
     img.src = h.thumb;
     img.alt = `${h.source} ${h.name}`;
     t.append(img);
-    t.addEventListener("click", () => renderResult(h.result));
+    t.addEventListener("click", () => renderResult(h.result, h));
     const meta = document.createElement("div");
     meta.className = "meta";
     const strong = document.createElement("strong");
@@ -458,7 +472,11 @@ function renderHistory() {
       b.textContent = label;
       b.setAttribute("aria-label", aria);
       b.setAttribute("aria-pressed", String(h.mark === val));
-      b.addEventListener("click", () => { h.mark = h.mark === val ? null : val; renderHistory(); });
+      b.addEventListener("click", () => {
+        h.mark = h.mark === val ? null : val;
+        renderHistory();
+        if ($("annot-dialog").open && state.shown === h) showAnnotated(h);
+      });
       marks.append(b);
     }
     li.append(t, meta, marks);
@@ -471,7 +489,125 @@ function renderHistory() {
     ? "Captured photos appear here. Mark each ✓ or ✗ to get a live accuracy."
     : `${state.history.length} item${state.history.length === 1 ? "" : "s"} · ${unsure} unsure` +
       (marked.length ? ` · accuracy ${right}/${marked.length} = ${pct(right / marked.length)}` : " · mark ✓ or ✗ to score them");
-  $("export").disabled = $("clear").disabled = !state.history.length;
+  $("export").disabled = $("clear").disabled = $("sheet").disabled = !state.history.length;
+}
+
+// ------------------------------------------------------------------------------- annotated images
+// Same layout as scripts/report.py (outputs/<run>/annotated/*.jpg): coloured banner with the prediction,
+// the photo, a footer with the top-3 matches and timing; an amber frame when the model was unsure.
+const ANNOT = { green: "rgb(27,128,62)", red: "rgb(190,30,45)", amber: "rgb(230,150,0)", grey: "rgb(90,90,90)" };
+
+function keepCopy(canvas, width = 640) {
+  const s = Math.min(1, width / canvas.width);
+  const c = document.createElement("canvas");
+  c.width = Math.round(canvas.width * s);
+  c.height = Math.round(canvas.height * s);
+  c.getContext("2d").drawImage(canvas, 0, 0, c.width, c.height);
+  return c.toDataURL("image/jpeg", 0.9);
+}
+
+function loadSrc(src) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = reject;
+    img.src = src;
+  });
+}
+
+function verdictOf(h) {
+  const r = h.result;
+  const other = r.labels.filter((l) => l !== r.best_category);
+  let colour = ANNOT.grey, text = "not checked yet (mark it ✓ or ✗)";
+  if (h.mark === true) { colour = ANNOT.green; text = `correct (truth: ${r.best_category})`; }
+  if (h.mark === false) { colour = ANNOT.red; text = other.length === 1 ? `WRONG (truth: ${other[0]})` : "WRONG"; }
+  if (r.low_confidence) text = `LOW CONFIDENCE - ${text}`;
+  return { colour, text };
+}
+
+async function annotate(h, width = 480) {
+  const img = await loadSrc(h.src);
+  const r = h.result;
+  const ih = Math.round(img.height * width / img.width), banner = 64, foot = 88;
+  const c = document.createElement("canvas");
+  c.width = width;
+  c.height = ih + banner + foot;
+  const g = c.getContext("2d");
+  g.fillStyle = "#fff";
+  g.fillRect(0, 0, c.width, c.height);
+  g.drawImage(img, 0, banner, width, ih);
+  const { colour, text } = verdictOf(h);
+  g.fillStyle = colour;
+  g.fillRect(0, 0, width, banner);
+  g.fillStyle = "#fff";
+  g.textBaseline = "top";
+  g.font = "bold 26px system-ui, -apple-system, Segoe UI, Arial, sans-serif";
+  g.fillText(`${r.best_category}  ${r.confidence.toFixed(2)}`, 10, 8, width - 20);
+  g.font = "bold 15px system-ui, -apple-system, Segoe UI, Arial, sans-serif";
+  g.fillText(text, 10, 40, width - 20);
+  const y = ih + banner + 8;
+  g.fillStyle = "rgb(40,40,40)";
+  g.font = "15px system-ui, -apple-system, Segoe UI, Arial, sans-serif";
+  g.fillText("top-3 fine classes / concepts:", 10, y, width - 20);
+  g.fillText(r.topk.slice(0, 3).map(([n, p]) => `${n} ${p.toFixed(2)}`).join(" | "), 10, y + 22, width - 20);
+  g.fillStyle = "rgb(110,110,110)";
+  g.fillText(`${MODE_NAMES[r.mode] || r.mode} | ${r.infer_ms.toFixed(1)} ms | ${h.name}`, 10, y + 44, width - 20);
+  if (r.low_confidence) {
+    g.strokeStyle = ANNOT.amber;
+    g.lineWidth = 10;
+    g.strokeRect(5, 5, c.width - 10, c.height - 10);
+  }
+  return c;
+}
+
+function fileBase(h) {
+  return `${h.name.replace(/\.[^.]+$/, "")}_annotated`.replace(/[^\w.-]+/g, "_");
+}
+
+function save(canvas, name) {
+  canvas.toBlob((b) => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(b);
+    a.download = name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }, "image/jpeg", 0.92);
+}
+
+async function showAnnotated(h) {
+  state.shown = h;
+  const c = await annotate(h);
+  $("annot-img").src = c.toDataURL("image/jpeg", 0.92);
+  $("annot-img").alt = `Annotated result for ${h.name}: ${h.result.best_category}`;
+  $("annot-title").textContent = h.name;
+  if (!$("annot-dialog").open) $("annot-dialog").showModal();
+}
+
+async function downloadAnnotated(h) {
+  save(await annotate(h), `${fileBase(h)}.jpg`);
+}
+
+async function downloadSheet() {   // all session items on one sheet, like outputs/<run>/annotated/overview.jpg
+  const items = [...state.history].reverse();
+  if (!items.length) return;
+  const tiles = await Promise.all(items.map((h) => annotate(h)));
+  const cols = Math.min(4, tiles.length), tw = 360;
+  const scaled = tiles.map((t) => ({ t, h: Math.round(t.height * tw / t.width) }));
+  const rows = [];
+  for (let i = 0; i < scaled.length; i += cols) rows.push(scaled.slice(i, i + cols));
+  const heights = rows.map((r) => Math.max(...r.map((x) => x.h)));
+  const c = document.createElement("canvas");
+  c.width = cols * tw;
+  c.height = heights.reduce((a, b) => a + b, 0);
+  const g = c.getContext("2d");
+  g.fillStyle = "#fff";
+  g.fillRect(0, 0, c.width, c.height);
+  let y = 0;
+  rows.forEach((r, i) => {
+    r.forEach((x, j) => g.drawImage(x.t, j * tw, y, tw, x.h));
+    y += heights[i];
+  });
+  save(c, `drybin-session-${new Date().toISOString().slice(0, 16).replace(/[:T]/g, "-")}_annotated.jpg`);
 }
 
 function exportCsv() {

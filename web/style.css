@@ -168,6 +168,15 @@ button.primary:hover:not(:disabled) { background: var(--green-d); }
 .marks button[aria-pressed="true"].yes { background: var(--green-tint); border-color: var(--green); color: var(--green); }
 .marks button[aria-pressed="true"].no { background: var(--red-tint); border-color: var(--red); color: var(--red); }
 
+/* annotated image viewer */
+.annot { border: 1px solid var(--hair); border-radius: var(--radius); background: var(--card); color: var(--ink);
+         padding: 18px; width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 32px); }
+.annot::backdrop { background: rgba(20, 19, 17, .55); }
+.annot-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+.annot-head h2 { font-size: 18px; overflow-wrap: anywhere; }
+.annot img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--hair); }
+.annot .hint { margin-top: 10px; }
+
 .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: var(--page);
          padding: 10px 16px; border-radius: 10px; max-width: calc(100% - 32px); box-shadow: 0 6px 24px rgba(0,0,0,.2); }
 

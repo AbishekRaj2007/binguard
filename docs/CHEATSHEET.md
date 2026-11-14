@@ -4,7 +4,7 @@
 # ---------- laptop (macOS/Linux: ./run.sh X   Windows: .\run.ps1 X   anywhere: python tasks.py X)
 ./run.sh setup                      # .venv + install
 ./run.sh test                       # pytest
-./run.sh demo                       # recommended + accurate + fast on samples/ -> outputs/demo/results.md
+./run.sh demo                      # recommended + accurate + fast on samples/ -> outputs/demo/results.md
 ./run.sh demo --legacy              # original 4-model demo (REVIEW behaviour) -> outputs/demo_legacy
 ./run.sh benchmark                  # honest TEST benchmark (downloads ~730 MB) + LEADERBOARD.md
 ./run.sh benchmark --limit 10       # quick 20-image-per-label-set check

@@ -5,12 +5,12 @@ Follow these steps top to bottom. Every command is meant to be copy-pasted exact
 
 **The night before (on a laptop with internet):**
 ```bash
-laptop$ cd dry-bin-guard && git pull
+laptop$ cd binguard && git pull
 laptop$ ./run.sh setup && ./run.sh test && ./run.sh demo        # all green?
 laptop$ bash scripts/download_wheels.sh                          # Pi wheels for Python 3.11 -> ./wheels
 laptop$ PY_VER=3.13 bash scripts/download_wheels.sh              # also for Pi OS Trixie (3.13), just in case
 ```
-Then copy the whole `dry-bin-guard` folder, **including `wheels/`**, onto a USB pen drive (formatted
+Then copy the whole `binguard` folder, **including `wheels/`**, onto a USB pen drive (formatted
 exFAT or FAT32). That pen drive is the backup in case there's no internet.
 
 Bring: laptop, charger, pen drive, an Ethernet cable, a USB-C to USB-A adapter, and a phone hotspot.
@@ -49,20 +49,20 @@ Pick **one** of these.
 
 **A. Internet available: git clone**
 ```bash
-pi$ cd ~ && git clone https://github.com/sanjayrohith/dry-bin-guard.git && cd dry-bin-guard
+pi$ cd ~ && git clone https://github.com/AbishekRaj2007/binguard.git && cd binguard
 ```
 
-**B. No internet on the Pi: scp from the laptop** (run from the folder that *contains* dry-bin-guard)
+**B. No internet on the Pi: scp from the laptop** (run from the folder that *contains* binguard)
 ```bash
-laptop$ scp -r dry-bin-guard pi@raspberrypi.local:~/
-pi$ cd ~/dry-bin-guard
+laptop$ scp -r binguard pi@raspberrypi.local:~/
+pi$ cd ~/binguard
 ```
 On Windows PowerShell the same `scp` command works. Leave out `.venv` if it's slow: copy everything else.
 
 **C. Pen drive**
 ```bash
 pi$ lsblk                                   # find the drive; desktop Pi OS auto-mounts under /media/$USER/
-pi$ cp -r /media/$USER/*/dry-bin-guard ~/ && cd ~/dry-bin-guard
+pi$ cp -r /media/$USER/*/binguard ~/ && cd ~/binguard
 pi$ rm -rf .venv                            # a .venv copied from a laptop never works on the Pi
 ```
 
@@ -71,7 +71,7 @@ pi$ rm -rf .venv                            # a .venv copied from a laptop never
 ## 3. Install (about 3-10 minutes)
 
 ```bash
-pi$ cd ~/dry-bin-guard
+pi$ cd ~/binguard
 pi$ bash pi/setup_pi.sh              # online; automatically falls back to ./wheels
 # or, with no internet at all:
 pi$ bash pi/setup_pi.sh --offline
@@ -191,7 +191,7 @@ No labels given? Leave out `--labels`. You'll still get predictions, timings and
 
 ### 5e. Bring the results back to the laptop
 ```bash
-laptop$ scp -r pi@raspberrypi.local:~/dry-bin-guard/outputs/day ./day_results
+laptop$ scp -r pi@raspberrypi.local:~/binguard/outputs/day ./day_results
 ```
 Or copy `outputs/day` to the pen drive.
 

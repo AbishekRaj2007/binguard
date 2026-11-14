@@ -237,9 +237,9 @@ def repo_url() -> str:
         m = re.match(r"git@github\.com:(.+?)(\.git)?$", u)
         if m:
             return f"https://github.com/{m.group(1)}"
-        return u[:-4] if u.endswith(".git") else (u or "https://github.com/<you>/dry-bin-guard")
+        return u[:-4] if u.endswith(".git") else (u or "https://github.com/<you>/binguard")
     except OSError:
-        return "https://github.com/<you>/dry-bin-guard"
+        return "https://github.com/<you>/binguard"
 
 
 def photo_credit(image_name: str) -> str:
@@ -1047,7 +1047,7 @@ def build(results: Path, from_day: bool, out_pptx: Path) -> dict:
     url = repo_url()
     d.text(s, M, 1.64, 12.05, 0.5, url, size=20, color=GREEN_D, anchor=MSO_ANCHOR.MIDDLE)
     d.box(s, M, 2.36, 12.05, 1.92, fill=DARK, radius=0.12)
-    d.text(s, M + 0.32, 2.44, 11.5, 1.76, [[("$ ", {"color": D_MUTED}), (f"git clone {url}.git && cd dry-bin-guard", {"color": D_INK})],
+    d.text(s, M + 0.32, 2.44, 11.5, 1.76, [[("$ ", {"color": D_MUTED}), (f"git clone {url}.git && cd binguard", {"color": D_INK})],
                                            [("$ ", {"color": D_MUTED}), ("./run.sh setup", {"color": D_INK}),
                                             ("        # Windows: .\\run.ps1 setup", {"color": D_MUTED})],
                                            [("$ ", {"color": D_MUTED}), ("./run.sh demo", {"color": D_INK}),

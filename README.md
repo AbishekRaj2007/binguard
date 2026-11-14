@@ -1,6 +1,6 @@
 # Dry-Bin Guard: offline waste triage with ExecuTorch on Raspberry Pi
 
-[![CI](https://github.com/sanjayrohith/dry-bin-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/sanjayrohith/dry-bin-guard/actions/workflows/ci.yml)
+[![CI](https://github.com/AbishekRaj2007/binguard/actions/workflows/ci.yml/badge.svg)](https://github.com/AbishekRaj2007/binguard/actions/workflows/ci.yml)
 
 Dry-Bin Guard is our entry for **Namma AI Hackathon (nasscom CoE IoT & AI + Arm), Problem Statement 3:
 edge-based waste sorting with ExecuTorch on Raspberry Pi**. The design is summarised in
@@ -66,8 +66,8 @@ You need **git** and **Python 3.11, 3.12 or 3.13**. The setup step can install P
 
 **macOS / Linux**
 ```bash
-git clone https://github.com/sanjayrohith/dry-bin-guard.git
-cd dry-bin-guard
+git clone https://github.com/AbishekRaj2007/binguard.git
+cd binguard
 ./run.sh setup     # creates .venv and installs everything (5-10 min the first time)
 ./run.sh test      # all tests should pass
 ./run.sh demo      # recommended + accurate + fast on samples/ -> outputs/demo/results.md
@@ -75,8 +75,8 @@ cd dry-bin-guard
 
 **Windows (PowerShell)**
 ```powershell
-git clone https://github.com/sanjayrohith/dry-bin-guard.git
-cd dry-bin-guard
+git clone https://github.com/AbishekRaj2007/binguard.git
+cd binguard
 .\run.ps1 setup    # if blocked: Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 .\run.ps1 test
 .\run.ps1 demo

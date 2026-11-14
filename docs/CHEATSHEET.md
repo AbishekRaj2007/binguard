@@ -18,8 +18,8 @@ bash cpp/build.sh && .venv/bin/python cpp/check.py models/resnet50_int8.pte   # 
 
 # ---------- connect + copy
 ssh pi@raspberrypi.local
-scp -r dry-bin-guard pi@raspberrypi.local:~/
-scp -r pi@raspberrypi.local:~/dry-bin-guard/outputs/day ./day_results
+scp -r binguard pi@raspberrypi.local:~/
+scp -r pi@raspberrypi.local:~/binguard/outputs/day ./day_results
 
 # ---------- Pi
 uname -m                            # must be aarch64

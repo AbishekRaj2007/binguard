@@ -225,9 +225,23 @@ probability on classes in no category.
 A taxonomy is one JSON file. It lists the ImageNet classes per category (for `recommended` and `fast`)
 and the CLIP concept prompts per category (for `accurate`). You never change code.
 
+Built-in choices include `taxonomies/wet_dry.json`, `taxonomies/recyclable.json`, and
+`taxonomies/biodegradable.json`. The last uses food, garden waste, and ordinary
+paper for Biodegradable; plastic, glass, metal, mixed packaging, sanitary waste,
+ceramics, electronics, and hazardous items for Non-Biodegradable. Coated paper,
+textiles, and mixed materials need the organisers' specific rule. The web app
+lists this taxonomy automatically. On the Raspberry Pi 5, MobileCLIP2-S0 FP32
+classified 71/75 held-out TrashNet photos correctly (94.7%): 15/15 cardboard,
+15/15 glass, 15/15 metal, 11/15 paper, and 15/15 plastic. It classified 11/13
+cluttered TACO photos correctly (84.6%); in the two misses, background leaves
+dominated the small target item. These tests do not include food or garden waste
+or the organisers' supplied images. Test those before claiming accuracy for the
+hackathon task. The category confidence is a relative prompt score, not a
+calibrated probability of correctness.
+
 **1. Generate one from the label names** (works offline on the Pi too):
 ```bash
-.venv/bin/python scripts/new_taxonomy.py --labels "Biodegradable" "Non-Biodegradable" --out taxonomies/day.json
+.venv/bin/python scripts/new_taxonomy.py --labels "Organic" "Inorganic" --out taxonomies/day.json
 ```
 It guesses material groups from the names (food, garden, plastic, paper, glass, metal, multilayer,
 sanitary, …; see `taxonomies/groups.json`), prints what it chose, and writes:

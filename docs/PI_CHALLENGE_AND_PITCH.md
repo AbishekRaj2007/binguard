@@ -74,8 +74,10 @@ peak RSS rose from 397 MB (CLIP) to 437 MB and the model size rose from
 > The output can help a worker check uncertain sorting decisions without
 > sending the photo away.
 
-For the live demo, show the Pi terminal, one correct annotated output, and one
-mistake or flagged output. Keep the exact organiser result and Pi latency on
-screen. Avoid the existing generated speaker script until it is rebuilt from
-Pi results: its current text still says the live numbers came from an Apple
-M5 laptop.
+The teammate's new web app offers a camera and upload interface. It arrived
+after this Pi evaluation and has not yet been deployed or verified on the Pi.
+Until then, the verified terminal demo is the fallback. In either interface,
+show one correct output and one mistake or flagged output, with the exact
+organiser result and Pi latency. Avoid the existing generated speaker script
+until it is rebuilt from Pi results: its current text still says the live
+numbers came from an Apple M5 laptop.

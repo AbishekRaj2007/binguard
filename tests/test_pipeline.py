@@ -127,3 +127,65 @@ def test_new_taxonomy_offline_clip_bank(tmp_path, monkeypatch):
     z = np.load(tmp_path / "clip" / "day__mobileclip2_s0.npz")
     assert list(z["labels"]) == ["Organic", "Inorganic"] and z["emb"].shape[0] == len(z["label_idx"])
     build_taxonomy(tax)   # still a valid mapper taxonomy
+
+
+def test_fewshot_scores_kernel_vote_knn_and_leave_one_out():
+    from drybin.pipeline import fewshot_scores
+    emb = np.array([[1.0, 0.0], [0.8, 0.6], [0.0, 1.0]])
+    idx = np.array([0, 0, 1])
+    e = np.array([1.0, 0.0])
+    s = fewshot_scores(e, emb, idx, 2, beta=5.0)
+    w = np.exp(-5.0 * (1 - emb @ e))
+    assert s.sum() == pytest.approx(1.0)
+    assert s[0] == pytest.approx((w[0] + w[1]) / w.sum())
+    assert fewshot_scores(e, emb, idx, 2, beta=5.0, k=1)[0] == pytest.approx(1.0)   # nearest only
+    loo = fewshot_scores(e, emb, idx, 2, beta=5.0, exclude=0)                       # drop itself
+    assert loo[0] == pytest.approx(w[1] / (w[1] + w[2]))
+    assert fewshot_scores(e, emb[:1], idx[:1], 2, beta=1.0, exclude=0).tolist() == [0.5, 0.5]
+
+
+def _write_fewshot(tax, emb, idx, labels=None):
+    from drybin.pipeline import fewshot_path
+    p = fewshot_path(tax, "mobileclip2_s0")
+    p.parent.mkdir(parents=True, exist_ok=True)
+    np.savez(p, emb=emb, label_idx=np.array(idx), labels=np.array(labels or tax.labels),
+             files=np.array([f"f{i}.jpg" for i in range(len(idx))]), source=np.array("test"))
+    return p
+
+
+@needs_clip
+def test_clip_fewshot_branch_fuses_examples(tmp_path):
+    import shutil
+    from drybin.pipeline import ClipBank, ModeError, Pipeline, clip_embeddings_path
+    src = load_taxonomy(ROOT / "taxonomies" / "wet_dry.json")
+    shutil.copy(src.path, tmp_path / "wet_dry.json")
+    (tmp_path / "clip").mkdir()
+    shutil.copy(clip_embeddings_path(src, "mobileclip2_s0"), tmp_path / "clip")
+    tax = load_taxonomy(tmp_path / "wet_dry.json")
+    bank = ClipBank.load(clip_embeddings_path(tax, "mobileclip2_s0"), tax)
+    wet = bank.emb[bank.concepts.index("food scraps")]
+    dry = bank.emb[bank.concepts.index("a glass bottle")]
+    mode = {"branches": [{"kind": "clip", "pte": str(CLIP), "fewshot": {"alpha": 1.0, "beta": 5.0}}]}
+    with pytest.raises(ModeError, match="few-shot examples"):
+        Pipeline(mode, tax)
+    _write_fewshot(tax, np.stack([dry, wet]), [0, 1])        # deliberately swapped labels
+    pipe = Pipeline(mode, tax)
+    assert pipe.score({CLIP.resolve(): [wet]}).best_category == "Dry"    # alpha 1 = examples only
+    mode["branches"][0]["fewshot"]["alpha"] = 0.0
+    zs = Pipeline({"branches": [{"kind": "clip", "pte": str(CLIP)}]}, tax).score({CLIP.resolve(): [wet]})
+    r0 = Pipeline(mode, tax).score({CLIP.resolve(): [wet]})
+    assert r0.scores == pytest.approx(zs.scores)                         # alpha 0 = zero-shot
+    _write_fewshot(tax, np.stack([wet]), [0])
+    with pytest.raises(ModeError, match="no examples for"):
+        Pipeline(mode, tax)
+
+
+def test_tasks_skips_fewshot_mode_without_examples(tmp_path):
+    import tasks
+    spec = json.loads((ROOT / "taxonomies" / "wet_dry.json").read_text())
+    (tmp_path / "clip").mkdir()
+    (tmp_path / "clip" / "day__mobileclip2_s0.npz").write_bytes(b"")
+    (tmp_path / "day.json").write_text(json.dumps(spec))
+    ok, msg = tasks._clip_ready("accurate_fewshot", tmp_path / "day.json")
+    assert not ok and "clip_fewshot.py build" in msg
+    assert tasks._clip_ready("accurate", tmp_path / "day.json")[0]

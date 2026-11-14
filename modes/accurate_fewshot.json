@@ -1,0 +1,9 @@
+{
+  "name": "accurate_fewshot",
+  "description": "accurate + few-shot: the same MobileCLIP2-S0 FP32 model, plus a vote from labelled example photos (taxonomies/clip/<taxonomy>__mobileclip2_s0__fewshot.npz, built with scripts/clip_fewshot.py). No training. Mean TEST accuracy 94.5% (Wet/Dry 99.0%, Recyclable 90.0%) vs 92.0% zero-shot, same latency. Examples come from the benchmark TUNE split (same public datasets as TEST), so the gain on other photos may be smaller; rebuild the examples from photos like the organisers' for the day.",
+  "views": ["orig"],
+  "branches": [
+    {"kind": "clip", "pte": "models/mobileclip2_s0_fp32.pte",
+     "fewshot": {"alpha": 0.5, "beta": 50.0, "k": 10}}
+  ]
+}

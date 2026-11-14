@@ -147,6 +147,60 @@ class ClipBank:
         return cls(emb, z["label_idx"].astype(int), [str(c) for c in z["concepts"]], float(z["scale"]))
 
 
+def fewshot_path(tax: Taxonomy, clip_id: str) -> Path:
+    """Few-shot support set next to the text embeddings: clip/<taxonomy>__<clip_id>__fewshot.npz."""
+    return clip_embeddings_path(tax, clip_id).with_name(f"{tax.name}__{clip_id}__fewshot.npz")
+
+
+@dataclass
+class FewShotSet:
+    """Labelled example images, stored as L2-normalised CLIP image embeddings (no weights change).
+
+    Scoring is a training-free kernel vote (Tip-Adapter style): every example votes for its label with
+    weight exp(-beta * (1 - cos(image, example))); with k > 0 only the k most similar examples vote.
+    The votes are normalised to sum to 1, so they fuse with the zero-shot text scores like any branch.
+    """
+    emb: np.ndarray          # (n_examples, d), L2-normalised
+    label_idx: np.ndarray    # (n_examples,) index into taxonomy labels
+    files: list[str]
+
+    @classmethod
+    def load(cls, path: Path, tax: Taxonomy) -> "FewShotSet":
+        if not path.exists():
+            raise ModeError(
+                f"few-shot examples {path} not found. Create them with "
+                f"`python scripts/clip_fewshot.py --images DIR --labels CSV --taxonomy {tax.path or tax.name}`.")
+        z = np.load(path, allow_pickle=False)
+        labels = [str(x) for x in z["labels"]]
+        if labels != list(tax.labels):
+            raise ModeError(f"{path} was made for labels {labels}, taxonomy has {tax.labels}. Regenerate it.")
+        emb = z["emb"].astype(np.float64)
+        emb /= np.linalg.norm(emb, axis=1, keepdims=True)
+        idx = z["label_idx"].astype(int)
+        missing = sorted(set(range(len(labels))) - set(idx.tolist()))
+        if missing:
+            raise ModeError(f"{path} has no examples for {[labels[i] for i in missing]}")
+        return cls(emb, idx, [str(f) for f in z["files"]])
+
+
+def fewshot_scores(e: np.ndarray, emb: np.ndarray, label_idx: np.ndarray, n_labels: int,
+                   beta: float, k: int = 0, exclude: Optional[int] = None) -> np.ndarray:
+    """Per-label scores (sum to 1) from a normalised image embedding `e` and the example embeddings.
+
+    `exclude` drops one example (leave-one-out tuning, when the image is itself an example).
+    """
+    sim = emb @ e
+    w = np.exp(-beta * (1.0 - sim))
+    if exclude is not None:
+        w[exclude] = 0.0
+    if k and k < len(w):
+        w[np.argsort(-w, kind="stable")[k:]] = 0.0
+    s = np.zeros(n_labels)
+    np.add.at(s, label_idx, w)
+    tot = s.sum()
+    return s / tot if tot > 0 else np.full(n_labels, 1.0 / n_labels)
+
+
 @dataclass
 class Result:
     label: str
@@ -199,7 +253,15 @@ class Pipeline:
                 bank = ClipBank.load(clip_embeddings_path(tax, clip_id), tax)
                 if "scale" in b:
                     bank.scale = float(b["scale"])
-                self.branches.append({"kind": kind, "weight": w, "model": m, "bank": bank})
+                br = {"kind": kind, "weight": w, "model": m, "bank": bank}
+                fs = b.get("fewshot")
+                if fs:   # {"alpha": 0..1, "beta": >0, "k": 0 = all examples}
+                    alpha = float(fs.get("alpha", 0.5))
+                    if not 0.0 <= alpha <= 1.0:
+                        raise ModeError(f"fewshot alpha must be in 0..1, got {alpha}")
+                    br["fewshot"] = {"set": FewShotSet.load(fewshot_path(tax, clip_id), tax), "alpha": alpha,
+                                     "beta": float(fs.get("beta", 5.0)), "k": int(fs.get("k", 0))}
+                self.branches.append(br)
             else:
                 raise ModeError(f"unknown branch kind {kind!r}")
         self.models = list(cache.values())
@@ -268,6 +330,11 @@ class Pipeline:
                 p = softmax(bank.scale * (bank.emb @ e))
                 s = np.zeros(len(tax.labels))
                 np.add.at(s, bank.label_idx, p)
+                fs = b.get("fewshot")
+                if fs:
+                    fset = fs["set"]
+                    s_fs = fewshot_scores(e, fset.emb, fset.label_idx, len(tax.labels), fs["beta"], fs["k"])
+                    s = (1.0 - fs["alpha"]) * s + fs["alpha"] * s_fs
                 if topk is None:
                     o = np.argsort(-p)[:self.top_k]
                     topk = [(bank.concepts[i], float(p[i])) for i in o]

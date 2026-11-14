@@ -31,6 +31,7 @@ Non-Recyclable*. There's no cloud.
 |---|---|---|---|---|---|
 | **`recommended`** (default) | ResNet-50 INT8 + mapper over all classes | **91.3% · 76.3%** (mean 83.8%) | 4.9 ms / 26 ms | 25.9 MB | Most accurate configuration inside the Pi 5 budget under our (pessimistic) 5× estimate |
 | **`accurate`** | zero-shot MobileCLIP2-S0 (FP32) | **97.0% · 87.0%** (mean 92.0%) | 17 ms / 95 ms | 45.5 MB | Best accuracy. **Time it on the real Pi first.** Use it if the median is ≤ 150 ms (likely, see below) |
+| **`accurate_fewshot`** (new) | `accurate` + a vote from 300 labelled example photos (no training) | **99.0% · 90.0%** (mean 94.5%) | 17 ms / ~95 ms (same model as `accurate`) | 45.5 MB + 0.3 MB examples | Best accuracy. Same Pi rule as `accurate`. Examples are from the benchmark datasets: rebuild them from photos like the organisers' for the day (see below) |
 | **`fast`** (fallback) | MobileNetV2 INT8 + top-5 mapper (the original pipeline) | 85.7% · 59.7% (mean 72.7%) | 2 ms / 4 ms | 3.8 MB | Fast and safe fallback; tiny |
 
 The numbers come from an **honest held-out benchmark**: 600 TEST images from two public waste datasets
@@ -198,6 +199,24 @@ and hyphens are ignored.
 
 The loader fails loudly on typos (with a "Did you mean…?" suggestion), on a class listed in two
 categories, and on missing CLIP embeddings.
+
+---
+
+## Few-shot CLIP: teach it with example photos (no training)
+
+`accurate_fewshot` runs the same CLIP model as `accurate`, and also compares each photo with labelled example
+photos stored as embeddings in `taxonomies/clip/<taxonomy>__mobileclip2_s0__fewshot.npz`. On the honest TEST split it
+lifts the mean from 92.0% to **94.5%** (Recyclable 87.0% → 90.0%) at the same speed. Settings were chosen by
+leave-one-out on TUNE ([TUNING.md §9](benchmarks/TUNING.md)).
+
+The committed example sets come from the benchmark TUNE images (public datasets, not Indian household waste). For the
+day, build them from photos like the organisers' (a few dozen per label; works on the Pi too):
+```bash
+.venv/bin/python scripts/clip_fewshot.py build --images ~/examples --labels ~/examples/labels.csv \
+    --taxonomy taxonomies/day.json
+.venv/bin/python tasks.py triage --mode accurate_fewshot accurate ... 
+```
+Never use the images you are scored on as examples.
 
 ---
 

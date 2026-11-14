@@ -68,3 +68,22 @@ Ensembles add under 1 point for 2–3× the cost. Two are on the leaderboard for
 Highest mean TEST forced-decision accuracy over both label sets, among configurations whose estimated
 Pi 5 median is ≤ 150 ms (5 × the CI ARM64 median) and whose peak RSS is ≤ 600 MB. See the leaderboard
 for the outcome and the Arm-anchored second estimate.
+
+## 9. Few-shot CLIP (`accurate_fewshot`)
+Same MobileCLIP2-S0 model, plus a training-free vote from labelled example photos
+(`scripts/clip_fewshot.py`). Each example is one stored CLIP image embedding; it votes for its label with
+weight exp(-beta · (1 − cosine)), only the k nearest vote, and the vote is mixed with the zero-shot text
+score: (1 − alpha) · text + alpha · vote. No weights change.
+
+- **Examples:** the 300 TUNE images of each label set (150 per label). TEST images are never examples.
+- **Settings:** grid over alpha ∈ {0.1 … 1.0}, beta ∈ {1 … 200}, k ∈ {all, 1, 5, 10, 20, 50}, scored by
+  **leave-one-out on TUNE** (each image is removed from its own vote). Zero-shot reproduces §4 exactly
+  (98.3% / 85.0%).
+- **Best (frozen): alpha 0.5, beta 50, k 10:** TUNE leave-one-out 100.0% Wet/Dry, 93.0% Recyclable
+  (mean 96.5%). The top 15 settings are all within 0.3 points, so the choice is not fragile.
+- **TEST, run once:** 99.0% Wet/Dry, 90.0% Recyclable, **mean 94.5%** vs 92.0% zero-shot. Paired against
+  zero-shot on the same images: 22 errors fixed, 7 new errors (exact McNemar p ≈ 0.15 Wet/Dry, 0.05
+  Recyclable).
+- **Caveat:** the examples come from the same two public datasets as TEST, so this measures in-domain
+  gain. On the organisers' photos the gain depends on how similar the examples are; rebuild them from
+  photos like the day's (`clip_fewshot.py build --images DIR --labels CSV --taxonomy ...`).

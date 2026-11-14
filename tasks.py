@@ -211,6 +211,10 @@ def _clip_ready(mode_name: str, taxonomy) -> tuple:
                 return False, (f"no CLIP text embeddings for {tax.name} ({emb}). Create them with:\n"
                                f"    python scripts/new_taxonomy.py ... (new labels)  or\n"
                                f"    python scripts/clip_text.py --taxonomy {tax}   (laptop, edited prompts)")
+            fs = tax.parent / "clip" / f"{tax.stem}__{side['clip_id']}__fewshot.npz"
+            if b.get("fewshot") and not fs.exists():
+                return False, (f"no few-shot example photos for {tax.name} ({fs}). Create them with:\n"
+                               f"    python scripts/clip_fewshot.py build --images DIR --labels CSV --taxonomy {tax}")
     return True, ""
 
 

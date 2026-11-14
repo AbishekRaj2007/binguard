@@ -32,6 +32,7 @@ Non-Recyclable*. There's no cloud.
 | **`recommended`** (default) | ResNet-50 INT8 + mapper over all classes | **91.3% · 76.3%** (mean 83.8%) | 4.9 ms / 26 ms | 25.9 MB | Most accurate configuration inside the Pi 5 budget under our (pessimistic) 5× estimate |
 | **`accurate`** | zero-shot MobileCLIP2-S0 (FP32) | **97.0% · 87.0%** (mean 92.0%) | 17 ms / 95 ms | 45.5 MB | Best accuracy. **Time it on the real Pi first.** Use it if the median is ≤ 150 ms (likely, see below) |
 | **`accurate_fewshot`** (new) | `accurate` + a vote from 300 labelled example photos (no training) | **99.0% · 90.0%** (mean 94.5%) | 17 ms / ~95 ms (same model as `accurate`) | 45.5 MB + 0.3 MB examples | Best accuracy. Same Pi rule as `accurate`. Examples are from the benchmark datasets: rebuild them from photos like the organisers' for the day (see below) |
+| **`accurate_trained`** (new) | `accurate`'s CLIP features + a 4 kB classifier trained on labelled photos: **the model decides**, no rules file | **99.0% · 89.7%** (mean 94.3%) | same as `accurate` | 45.5 MB + 6 kB | When you have labelled photos (≥ 25 per label, ideally 50+) that look like the organisers' items, labelled by their rules |
 | **`fast`** (fallback) | MobileNetV2 INT8 + top-5 mapper (the original pipeline) | 85.7% · 59.7% (mean 72.7%) | 2 ms / 4 ms | 3.8 MB | Fast and safe fallback; tiny |
 
 The numbers come from an **honest held-out benchmark**: 600 TEST images from two public waste datasets
@@ -57,7 +58,8 @@ follows the stated rule; the runbook says to measure `accurate` on the day and s
 | At least 2 sample outputs | `annotated/*.jpg` (green = correct, red = wrong, amber frame = low confidence) |
 | Model name, inference time per image, model size, memory | `benchmark.json`, `results.md`, [LEADERBOARD.md](benchmarks/LEADERBOARD.md); C++ footprint in `outputs/cpp_runner.json` |
 | 2-minute scenario pitch | [`docs/PITCH.md`](docs/PITCH.md) |
-| *Not required:* training, live camera, robotics, dashboards | Not built (on purpose) |
+| Live demo for the judges (extra) | **Web app** with live camera and photo upload: `python tasks.py web` (see [Live web app](#live-web-app-judge-demo)) |
+| *Not required:* training, robotics | Not built (on purpose) |
 
 ---
 
@@ -96,6 +98,7 @@ Python standard library. Native Windows works because ExecuTorch 1.6 ships Windo
 | `python tasks.py benchmark [--split test] [--limit N]` | Honest benchmark (downloads RealWaste + TrashNet, about 730 MB) and rebuilds the leaderboard |
 | `python tasks.py export [--model resnet50 \| clip \| ...]` | Re-exports `.pte` files. **Optional:** the chosen ones are committed |
 | `python tasks.py slides [--results DIR]` | Builds the judge deck (`slides/dry_bin_guard.pptx` + `.pdf` + speaker script) |
+| `python tasks.py web [--lan]` | Live web app: camera + photo upload, classified on this machine → http://localhost:8000 |
 | `python tasks.py doctor` | Prints versions, OS and model sizes |
 
 ---
@@ -118,6 +121,46 @@ Without a Pi, the Pi path is tested in four ways:
 **C++ runner (real deployment footprint, no PyTorch):** `bash cpp/build.sh && .venv/bin/python cpp/check.py
 models/resnet50_int8.pte`. Measured peak RSS on CI ARM64: **14.5 MB** (MobileNetV2 INT8), **57 MB**
 (ResNet-50 INT8) and **70 MB** (MobileCLIP2-S0), against about 290 MB for the Python process.
+
+---
+
+## Trained classifier: let the model decide (no rules file)
+
+In the other modes the model only names the object ("a plastic bottle") and a taxonomy file maps it to a category.
+`accurate_trained` instead **learns the categories from labelled photos**: the CLIP network stays unchanged, and a tiny
+logistic-regression classifier (about 4 kB) is trained on its image embeddings in seconds. TEST mean 94.3%, tied with
+`accurate_fewshot` and above zero-shot `accurate` (92.0%); details in [TUNING.md §10](benchmarks/TUNING.md).
+
+It learns whatever the labels say and what the training photos look like. The committed classifiers are trained on
+the benchmark TUNE photos (landfill and studio shots), and one clean photo of orange halves fooled it. For the day,
+retrain on photos labelled by the organisers' rules (25+ per label; works on the Pi too):
+```bash
+.venv/bin/python scripts/clip_head.py train --images ~/labelled --labels ~/labelled/labels.csv --taxonomy taxonomies/day.json
+```
+Never train on the images you are scored on.
+
+---
+
+## Live web app (judge demo)
+
+```bash
+python tasks.py web            # on this machine: open http://localhost:8000
+python tasks.py web --lan      # also from other devices (a judge's laptop or phone): https://<pi-address>:8000
+```
+A browser page that classifies **on this machine**, with no internet and no new packages (Python standard library
+server, plain HTML/JS, no CDN):
+- **Live camera:** point the camera at an item, held inside the square. The answer updates several times a second
+  (smoothed over recent frames). **Capture** (or Space) keeps a full-resolution shot in the session.
+- **Image:** drop or choose photos (several at once), or **Take a photo** on a phone.
+- **Every answer** shows the category, confidence, a green frame (confident) or amber frame (a person should check),
+  the per-category scores, what the model saw, and the model time.
+- **Switch live** between Wet/Dry and Recyclable, and between models (`accurate_fewshot`, `accurate_trained`, `accurate`, `recommended`, `fast`).
+- **Decided by** shows what picked the category: the rules file, example photos, or the trained classifier.
+- **This session:** mark each capture ✓ or ✗ to get a live accuracy in front of the judges, and download it as CSV.
+
+**Camera and HTTPS.** Browsers only allow the camera on `localhost` or over HTTPS. On the Pi with a monitor, open
+`http://localhost:8000` in its browser. From another device, use `--lan`: it serves HTTPS with a self-signed certificate
+(made once with `openssl`, kept in `.cache/web/`), so the first visit shows a warning; choose *Advanced → Proceed*.
 
 ---
 
@@ -225,6 +268,7 @@ Never use the images you are scored on as examples.
 ```
 modes/                  recommended.json, accurate.json, fast.json  (which models + how they combine)
 models/                 committed .pte files + sidecar .json (preprocessing, source) + delegation reports
+web/                    live web app page (index.html, app.js, style.css); server: scripts/web_app.py
 src/drybin/             preprocess.py (shared + TTA views), mapper.py, pipeline.py (modes, ensembles, CLIP), telemetry.py
 scripts/run_triage.py   runner (laptop + Pi): predictions.csv + benchmark.json
 scripts/report.py       results.md + annotated images

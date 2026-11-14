@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dry-Bin Guard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1>Dry-Bin Guard</h1>
+    <p class="tagline">Offline waste triage · <span id="device">this device</span></p>
+  </div>
+  <div class="status">
+    <span class="pill"><span class="dot"></span>On-device · no cloud</span>
+    <span class="pill subtle" id="engine">ExecuTorch + XNNPACK</span>
+  </div>
+</header>
+
+<section class="controls" aria-label="Settings">
+  <div class="field">
+    <span class="field-label" id="tax-label">Sort into</span>
+    <div class="segmented" id="taxonomies" role="radiogroup" aria-labelledby="tax-label"></div>
+  </div>
+  <div class="field grow">
+    <label class="field-label" for="mode">Model</label>
+    <select id="mode"></select>
+    <p class="hint" id="mode-summary"></p>
+  </div>
+</section>
+
+<main class="grid">
+  <section class="card input-card" aria-label="Input">
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-camera" aria-selected="true" aria-controls="pane-camera">Live camera</button>
+      <button role="tab" id="tab-image" aria-selected="false" aria-controls="pane-image">Image</button>
+    </div>
+
+    <div class="pane" id="pane-camera" role="tabpanel" aria-labelledby="tab-camera">
+      <div class="stage" id="stage">
+        <video id="video" playsinline muted></video>
+        <div class="guide" aria-hidden="true"></div>
+        <div class="stage-empty" id="camera-empty">
+          <p>Hold one item inside the square.</p>
+          <button class="primary" id="start-camera">Start camera</button>
+          <p class="hint" id="camera-note"></p>
+        </div>
+        <div class="badge" id="live-badge" hidden></div>
+        <span class="fps" id="fps" hidden></span>
+      </div>
+      <div class="row">
+        <button class="primary" id="capture" disabled title="Space">Capture</button>
+        <button id="toggle-live" disabled>Pause live</button>
+        <select id="camera-select" aria-label="Camera" hidden></select>
+        <button id="stop-camera" disabled>Stop</button>
+      </div>
+    </div>
+
+    <div class="pane" id="pane-image" role="tabpanel" aria-labelledby="tab-image" hidden>
+      <label class="drop" id="drop">
+        <input type="file" id="file" accept="image/*" multiple>
+        <img id="preview" alt="" hidden>
+        <span class="drop-text" id="drop-text"><strong>Drop photos here</strong> or choose files<br>
+          <span class="hint">JPG, PNG, WebP · several at once is fine</span></span>
+        <div class="badge" id="image-badge" hidden></div>
+      </label>
+      <div class="row">
+        <label class="button">
+          <input type="file" id="phone" accept="image/*" capture="environment" hidden>Take a photo
+        </label>
+        <span class="hint" id="queue"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="card result-card" aria-live="polite" aria-label="Result">
+    <div class="empty" id="result-empty">
+      <p class="big-muted">No item yet</p>
+      <p class="hint">Start the camera or add a photo. Every image gets an answer; unsure ones are marked for a person to check.</p>
+    </div>
+    <div id="result" hidden>
+      <p class="eyebrow" id="r-eyebrow">Prediction</p>
+      <p class="verdict" id="r-label"></p>
+      <p class="confline"><span id="r-conf"></span><span class="chip" id="r-chip"></span></p>
+      <p class="reason hint" id="r-reason"></p>
+      <div class="bars" id="r-bars"></div>
+      <h3 id="r-saw-title">What it saw</h3>
+      <ol class="topk" id="r-topk"></ol>
+      <dl class="stats">
+        <div><dt>Model time</dt><dd id="r-infer"></dd></div>
+        <div><dt>Round trip</dt><dd id="r-rtt"></dd></div>
+        <div><dt>Model</dt><dd id="r-model"></dd></div>
+        <div><dt>Size</dt><dd id="r-size"></dd></div>
+        <div class="wide"><dt>Decided by</dt><dd id="r-decided"></dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<section class="card session" aria-label="This session">
+  <div class="session-head">
+    <div>
+      <h2>This session</h2>
+      <p class="hint" id="tally">Captured photos appear here. Mark each ✓ or ✗ to get a live accuracy.</p>
+    </div>
+    <div class="row">
+      <button id="export" disabled>Download CSV</button>
+      <button id="clear" disabled>Clear</button>
+    </div>
+  </div>
+  <ul class="history" id="history"></ul>
+</section>
+
+<p class="toast" id="toast" role="alert" hidden></p>
+<canvas id="canvas" hidden></canvas>
+<script src="app.js"></script>
+</body>
+</html>

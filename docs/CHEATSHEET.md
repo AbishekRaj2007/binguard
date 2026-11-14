@@ -10,6 +10,8 @@
 ./run.sh benchmark --limit 10       # quick 20-image-per-label-set check
 ./run.sh export                     # (optional) re-export .pte files
 ./run.sh doctor                     # versions + model sizes
+./run.sh web                        # live web app: camera + photos -> http://localhost:8000
+./run.sh web --lan                  # same, reachable from other devices over HTTPS
 bash scripts/download_wheels.sh     # Pi wheels (Py 3.11) -> wheels/   (PY_VER=3.13 for Trixie)
 bash docker/smoke_test.sh           # linux/arm64 Pi stand-in in Docker (online)
 bash docker/smoke_test.sh --offline # same, --network none, installs from wheels/
@@ -27,6 +29,7 @@ bash pi/setup_pi.sh                 # or --offline
 echo performance | sudo tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor
 .venv/bin/python tasks.py test
 .venv/bin/python tasks.py demo      # then read the 'accurate' median in outputs/demo/results.md (<=150 ms -> use it)
+.venv/bin/python tasks.py web --lan  # judge demo: open the printed https:// address
 
 # ---------- organiser images
 .venv/bin/python scripts/new_taxonomy.py --labels "Wet" "Dry" --out taxonomies/day.json

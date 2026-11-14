@@ -189,3 +189,63 @@ def test_tasks_skips_fewshot_mode_without_examples(tmp_path):
     ok, msg = tasks._clip_ready("accurate_fewshot", tmp_path / "day.json")
     assert not ok and "clip_fewshot.py build" in msg
     assert tasks._clip_ready("accurate", tmp_path / "day.json")[0]
+
+
+def test_linear_head_fit_matches_sklearn_and_softmax():
+    pytest.importorskip("sklearn")
+    import clip_head
+    from sklearn.linear_model import LogisticRegression
+    rng = np.random.default_rng(0)
+    E = clip_head.normalise(np.vstack([rng.normal(1, 1, (30, 8)), rng.normal(-1, 1, (30, 8))]))
+    y = np.array([0] * 30 + [1] * 30)
+    W, b = clip_head.fit(E, y, 1.0, 2)
+    ref = LogisticRegression(C=1.0, max_iter=5000).fit(E, y).predict_proba(E)
+    ours = np.array([softmax(W @ e + b) for e in E])
+    np.testing.assert_allclose(ours, ref, atol=1e-6)            # binary -> two-row softmax is exact
+    y3 = np.array([0] * 20 + [1] * 20 + [2] * 20)
+    W3, b3 = clip_head.fit(E, y3, 1.0, 3)
+    assert W3.shape == (3, 8) and b3.shape == (3,)
+
+
+@needs_clip
+def test_clip_head_branch_and_training_from_folder(tmp_path):
+    import shutil
+    import clip_head
+    from drybin.pipeline import ClipBank, ModeError, Pipeline, clip_embeddings_path, head_path
+    src = load_taxonomy(ROOT / "taxonomies" / "wet_dry.json")
+    shutil.copy(src.path, tmp_path / "wet_dry.json")
+    (tmp_path / "clip").mkdir()
+    shutil.copy(clip_embeddings_path(src, "mobileclip2_s0"), tmp_path / "clip")
+    tax = load_taxonomy(tmp_path / "wet_dry.json")
+    mode = {"branches": [{"kind": "clip", "pte": str(CLIP), "head": {"alpha": 1.0}}]}
+    with pytest.raises(ModeError, match="trained classifier"):
+        Pipeline(mode, tax)
+    # a hand-made head that always says Dry: alpha 1 = the classifier alone decides
+    np.savez(head_path(tax, "mobileclip2_s0"), W=np.zeros((2, 512)), b=np.array([0.0, 5.0]),
+             labels=np.array(tax.labels), C=np.array(1.0))
+    bank = ClipBank.load(clip_embeddings_path(tax, "mobileclip2_s0"), tax)
+    wet = bank.emb[bank.concepts.index("food scraps")]
+    assert Pipeline(mode, tax).score({CLIP.resolve(): [wet]}).best_category == "Dry"
+    mode["branches"][0]["head"]["alpha"] = 0.0                       # alpha 0 = zero-shot
+    assert Pipeline(mode, tax).score({CLIP.resolve(): [wet]}).best_category == "Wet"
+    # real training run on the 26 labelled sample photos
+    out = tmp_path / "clip" / "wet_dry__mobileclip2_s0__head.npz"
+    import argparse
+    clip_head.cmd_train(argparse.Namespace(labelset=None, images=str(ROOT / "samples" / "images"),
+                                           labels=str(ROOT / "samples" / "labels.csv"),
+                                           taxonomy=str(tmp_path / "wet_dry.json"), clip_id="mobileclip2_s0", out=None))
+    z = np.load(out)
+    assert z["W"].shape == (2, 512) and int(z["n"]) == 26 and list(z["labels"]) == ["Wet", "Dry"]
+    mode["branches"][0]["head"]["alpha"] = 1.0
+    pipe = Pipeline(mode, tax)
+    assert pipe.classify(ROOT / "samples" / "images" / "img_07.jpg").best_category == "Wet"
+
+
+def test_tasks_skips_trained_mode_without_classifier(tmp_path):
+    import tasks
+    spec = json.loads((ROOT / "taxonomies" / "wet_dry.json").read_text())
+    (tmp_path / "clip").mkdir()
+    (tmp_path / "clip" / "day__mobileclip2_s0.npz").write_bytes(b"")
+    (tmp_path / "day.json").write_text(json.dumps(spec))
+    ok, msg = tasks._clip_ready("accurate_trained", tmp_path / "day.json")
+    assert not ok and "clip_head.py train" in msg

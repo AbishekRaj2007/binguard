@@ -113,6 +113,17 @@ Open `outputs/demo/results.md` and find the **Mode / model comparison** table. R
 The first mode listed is the "primary": its table, sample images and accuracy are shown first in
 `results.md`. The others appear in the comparison table.
 
+### 4c. Live demo for the judges (web app)
+```bash
+pi$ .venv/bin/python tasks.py web            # Pi monitor: open http://localhost:8000 in the Pi's browser
+pi$ .venv/bin/python tasks.py web --lan      # judges' laptop/phone: open the https:// address it prints
+```
+Plug a USB webcam into the Pi (or use the laptop's/phone's own camera through `--lan`). With `--lan` the first
+visit warns about the certificate: *Advanced → Proceed* (it is our own). Pick the model chosen in 4b in the
+**Model** menu. Mark each capture ✓ / ✗ so the session shows a live accuracy, and **Download CSV** at the end.
+Rehearse this once on the venue network: some guest Wi-Fi blocks devices from reaching each other, in which
+case use the Pi's own monitor, or the laptop's hotspot.
+
 Optional: real memory footprint without Python, using the C++ runner (needs `cmake` and `g++`, so internet):
 ```bash
 pi$ sudo apt install -y cmake g++ && bash cpp/build.sh

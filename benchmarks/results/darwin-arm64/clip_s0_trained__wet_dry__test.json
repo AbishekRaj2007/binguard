@@ -1,0 +1,3102 @@
+{
+ "config": "clip_s0_trained",
+ "mode": {
+  "name": "clip_s0_trained",
+  "description": "MobileCLIP2-S0 FP32 image embeddings + a logistic-regression classifier trained on the 300 TUNE photos (CLIP itself unchanged). C chosen by 10-fold CV, alpha 1.0 (classifier alone) by out-of-fold CV on TUNE.",
+  "top_k": 1000,
+  "views": [
+   "orig"
+  ],
+  "branches": [
+   {
+    "kind": "clip",
+    "weight": 1.0,
+    "pte": "models/mobileclip2_s0_fp32.pte",
+    "head": {
+     "alpha": 1.0
+    }
+   }
+  ]
+ },
+ "labelset": "wet_dry",
+ "split": "test",
+ "limit": null,
+ "taxonomy": "wet_dry",
+ "n": 300,
+ "abstain": false,
+ "forced_accuracy": 0.99,
+ "forced_correct": 297,
+ "balanced_accuracy": 0.99,
+ "per_class_accuracy": {
+  "Wet": 0.9933,
+  "Dry": 0.9867
+ },
+ "confusion_matrix": {
+  "Wet": {
+   "Wet": 149,
+   "Dry": 1
+  },
+  "Dry": {
+   "Wet": 2,
+   "Dry": 148
+  }
+ },
+ "flag_rate": 0.0033,
+ "confident_accuracy": 0.99,
+ "abstain_accuracy": 0.9867,
+ "top1_baseline_accuracy": null,
+ "per_source_accuracy": {
+  "realwaste/Cardboard": 0.9231,
+  "realwaste/Food Organics": 0.9867,
+  "realwaste/Glass": 1.0,
+  "realwaste/Metal": 1.0,
+  "realwaste/Paper": 1.0,
+  "realwaste/Plastic": 0.9231,
+  "realwaste/Textile Trash": 1.0,
+  "realwaste/Vegetation": 1.0,
+  "trashnet/cardboard": 1.0,
+  "trashnet/glass": 1.0,
+  "trashnet/metal": 1.0,
+  "trashnet/paper": 1.0,
+  "trashnet/plastic": 1.0,
+  "trashnet/trash": 1.0
+ },
+ "latency_ms": {
+  "median": 16.884,
+  "p95": 17.614,
+  "mean": 17.018
+ },
+ "e2e_ms": {
+  "median": 20.051,
+  "p95": 20.998
+ },
+ "model_files": [
+  "mobileclip2_s0_fp32.pte"
+ ],
+ "model_size_mb": 45.518,
+ "views": [
+  "orig"
+ ],
+ "peak_rss_mb": 291.1,
+ "peak_rss_source": "getrusage ru_maxrss",
+ "rss_before_load_mb": null,
+ "model_load_ms": 469.4,
+ "machine": "darwin-arm64",
+ "platform": {
+  "system": "Darwin",
+  "release": "25.6.0",
+  "machine": "arm64",
+  "python": "3.12.16",
+  "cpu_count": 10,
+  "cpu_brand": "Apple M5"
+ },
+ "versions": {
+  "executorch": "1.6.0",
+  "torch": "2.15.0"
+ },
+ "threads": 4,
+ "python": "3.12.16",
+ "timestamp": "2026-11-14 13:20:32",
+ "predictions": [
+  {
+   "file": "realwaste/Food Organics/Food Organics_10.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9706,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_102.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9624,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_107.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.881,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_110.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.8634,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_115.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9275,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_116.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.8708,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_124.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9293,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_13.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.96,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_131.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.7516,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_137.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.7998,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_149.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.8914,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_153.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9754,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_158.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9845,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_159.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.992,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_165.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9664,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_166.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9739,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_17.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9161,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_171.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.995,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_177.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9628,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_180.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9803,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_189.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9877,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_192.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9791,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_196.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.928,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_198.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9884,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_200.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9872,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_207.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9883,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_210.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9809,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_22.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9847,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_222.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9954,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_231.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9874,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_237.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9737,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_24.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.8871,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_246.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9266,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_247.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9312,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_260.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9909,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_265.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9855,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_280.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9959,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_283.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9799,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_286.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9917,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_289.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9818,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_298.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9674,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_304.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9969,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_308.jpg",
+   "truth": "Wet",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.6201,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_310.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.7779,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_312.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9784,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_319.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9918,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_331.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9974,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_332.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9902,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_335.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9774,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_336.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9903,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_337.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9819,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_344.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9589,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_345.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9901,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_348.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.929,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_35.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9667,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_350.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9854,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_36.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9398,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_361.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9607,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_371.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.963,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_372.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9707,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_374.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9723,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_38.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9517,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_386.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9885,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_388.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9896,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_39.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9891,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_395.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9545,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_42.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9645,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_59.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9635,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_62.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.8214,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_71.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.8041,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_72.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.8876,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_80.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9775,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_85.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9891,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_90.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9877,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_98.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9885,
+   "src": "realwaste/Food Organics",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_1.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9886,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_10.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9828,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_105.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.993,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_106.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9941,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_11.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9603,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_116.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9822,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_12.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9739,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_141.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9931,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_145.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.987,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_146.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9809,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_148.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9941,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_150.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9683,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_155.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9879,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_156.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9712,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_164.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.978,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_167.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9852,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_172.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9929,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_180.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9902,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_185.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9873,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_186.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9897,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_188.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9911,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_190.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9144,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_196.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9535,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_216.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9485,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_218.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9909,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_219.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9794,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_225.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9805,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_232.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9956,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_243.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9906,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_246.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9759,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_254.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9678,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_268.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.989,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_28.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9825,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_290.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9894,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_291.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9769,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_295.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9872,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_3.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9773,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_303.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9875,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_308.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9658,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_309.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.992,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_315.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.981,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_319.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9787,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_324.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9863,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_328.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9736,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_330.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9685,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_333.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9746,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_337.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9697,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_344.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9715,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_35.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9741,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_350.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9749,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_363.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9818,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_366.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9797,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_368.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9936,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_374.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9927,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_376.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9918,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_378.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9481,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_382.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9596,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_387.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9718,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_399.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.98,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_406.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9679,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_41.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9684,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_411.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9873,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_418.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9828,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_419.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9939,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_426.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9868,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_429.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9641,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_43.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9703,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_50.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9937,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_58.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9856,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_6.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9466,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_66.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9689,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_69.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9822,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_81.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9931,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_82.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.977,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_99.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.9811,
+   "src": "realwaste/Vegetation",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Cardboard/Cardboard_139.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9865,
+   "src": "realwaste/Cardboard",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Cardboard/Cardboard_149.jpg",
+   "truth": "Dry",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.7685,
+   "src": "realwaste/Cardboard",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Cardboard/Cardboard_235.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9948,
+   "src": "realwaste/Cardboard",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Cardboard/Cardboard_237.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9989,
+   "src": "realwaste/Cardboard",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Cardboard/Cardboard_291.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9868,
+   "src": "realwaste/Cardboard",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Cardboard/Cardboard_313.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9977,
+   "src": "realwaste/Cardboard",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Cardboard/Cardboard_319.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9786,
+   "src": "realwaste/Cardboard",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Cardboard/Cardboard_368.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.952,
+   "src": "realwaste/Cardboard",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Cardboard/Cardboard_375.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9318,
+   "src": "realwaste/Cardboard",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Cardboard/Cardboard_404.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9971,
+   "src": "realwaste/Cardboard",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Cardboard/Cardboard_410.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9829,
+   "src": "realwaste/Cardboard",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Cardboard/Cardboard_42.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9966,
+   "src": "realwaste/Cardboard",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Cardboard/Cardboard_49.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.995,
+   "src": "realwaste/Cardboard",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Glass/Glass_15.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9369,
+   "src": "realwaste/Glass",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Glass/Glass_151.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9795,
+   "src": "realwaste/Glass",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Glass/Glass_179.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.7669,
+   "src": "realwaste/Glass",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Glass/Glass_21.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.7727,
+   "src": "realwaste/Glass",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Glass/Glass_210.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9831,
+   "src": "realwaste/Glass",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Glass/Glass_237.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9933,
+   "src": "realwaste/Glass",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Glass/Glass_238.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9833,
+   "src": "realwaste/Glass",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Glass/Glass_302.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.8214,
+   "src": "realwaste/Glass",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Glass/Glass_309.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9908,
+   "src": "realwaste/Glass",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Glass/Glass_364.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9816,
+   "src": "realwaste/Glass",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Glass/Glass_39.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9346,
+   "src": "realwaste/Glass",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Glass/Glass_61.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.8376,
+   "src": "realwaste/Glass",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Glass/Glass_87.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9137,
+   "src": "realwaste/Glass",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Metal/Metal_168.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9886,
+   "src": "realwaste/Metal",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Metal/Metal_196.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9899,
+   "src": "realwaste/Metal",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Metal/Metal_233.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9733,
+   "src": "realwaste/Metal",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Metal/Metal_249.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9836,
+   "src": "realwaste/Metal",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Metal/Metal_34.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.8987,
+   "src": "realwaste/Metal",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Metal/Metal_433.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.7294,
+   "src": "realwaste/Metal",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Metal/Metal_454.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9441,
+   "src": "realwaste/Metal",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Metal/Metal_606.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9583,
+   "src": "realwaste/Metal",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Metal/Metal_623.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9932,
+   "src": "realwaste/Metal",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Metal/Metal_637.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9687,
+   "src": "realwaste/Metal",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Metal/Metal_639.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9821,
+   "src": "realwaste/Metal",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Metal/Metal_71.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9983,
+   "src": "realwaste/Metal",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Metal/Metal_710.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9688,
+   "src": "realwaste/Metal",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Paper/Paper_1.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9197,
+   "src": "realwaste/Paper",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Paper/Paper_141.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9907,
+   "src": "realwaste/Paper",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Paper/Paper_160.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9972,
+   "src": "realwaste/Paper",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Paper/Paper_17.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9528,
+   "src": "realwaste/Paper",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Paper/Paper_183.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9897,
+   "src": "realwaste/Paper",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Paper/Paper_206.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9959,
+   "src": "realwaste/Paper",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Paper/Paper_24.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.996,
+   "src": "realwaste/Paper",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Paper/Paper_242.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9933,
+   "src": "realwaste/Paper",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Paper/Paper_274.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9969,
+   "src": "realwaste/Paper",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Paper/Paper_276.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9429,
+   "src": "realwaste/Paper",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Paper/Paper_323.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9945,
+   "src": "realwaste/Paper",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Paper/Paper_464.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9968,
+   "src": "realwaste/Paper",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Paper/Paper_57.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9971,
+   "src": "realwaste/Paper",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Plastic/Plastic_167.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.8053,
+   "src": "realwaste/Plastic",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Plastic/Plastic_170.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.5515,
+   "src": "realwaste/Plastic",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Plastic/Plastic_303.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9842,
+   "src": "realwaste/Plastic",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Plastic/Plastic_367.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.8294,
+   "src": "realwaste/Plastic",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Plastic/Plastic_390.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.64,
+   "src": "realwaste/Plastic",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Plastic/Plastic_395.jpg",
+   "truth": "Dry",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.7941,
+   "src": "realwaste/Plastic",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Plastic/Plastic_4.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9919,
+   "src": "realwaste/Plastic",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Plastic/Plastic_400.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9881,
+   "src": "realwaste/Plastic",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Plastic/Plastic_478.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9954,
+   "src": "realwaste/Plastic",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Plastic/Plastic_554.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.979,
+   "src": "realwaste/Plastic",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Plastic/Plastic_798.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9576,
+   "src": "realwaste/Plastic",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Plastic/Plastic_917.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9928,
+   "src": "realwaste/Plastic",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Plastic/Plastic_918.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9907,
+   "src": "realwaste/Plastic",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Textile Trash/Textile Trash_105.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9638,
+   "src": "realwaste/Textile Trash",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Textile Trash/Textile Trash_117.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9885,
+   "src": "realwaste/Textile Trash",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Textile Trash/Textile Trash_144.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9417,
+   "src": "realwaste/Textile Trash",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Textile Trash/Textile Trash_150.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.8125,
+   "src": "realwaste/Textile Trash",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Textile Trash/Textile Trash_169.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.8649,
+   "src": "realwaste/Textile Trash",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Textile Trash/Textile Trash_210.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9149,
+   "src": "realwaste/Textile Trash",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Textile Trash/Textile Trash_211.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.7775,
+   "src": "realwaste/Textile Trash",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Textile Trash/Textile Trash_248.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9041,
+   "src": "realwaste/Textile Trash",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Textile Trash/Textile Trash_29.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.8575,
+   "src": "realwaste/Textile Trash",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Textile Trash/Textile Trash_303.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.8766,
+   "src": "realwaste/Textile Trash",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Textile Trash/Textile Trash_61.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.8059,
+   "src": "realwaste/Textile Trash",
+   "top1": null
+  },
+  {
+   "file": "realwaste/Textile Trash/Textile Trash_67.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.786,
+   "src": "realwaste/Textile Trash",
+   "top1": null
+  },
+  {
+   "file": "trashnet/cardboard/cardboard110.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9802,
+   "src": "trashnet/cardboard",
+   "top1": null
+  },
+  {
+   "file": "trashnet/cardboard/cardboard131.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9983,
+   "src": "trashnet/cardboard",
+   "top1": null
+  },
+  {
+   "file": "trashnet/cardboard/cardboard135.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9929,
+   "src": "trashnet/cardboard",
+   "top1": null
+  },
+  {
+   "file": "trashnet/cardboard/cardboard173.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9856,
+   "src": "trashnet/cardboard",
+   "top1": null
+  },
+  {
+   "file": "trashnet/cardboard/cardboard2.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.994,
+   "src": "trashnet/cardboard",
+   "top1": null
+  },
+  {
+   "file": "trashnet/cardboard/cardboard221.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9925,
+   "src": "trashnet/cardboard",
+   "top1": null
+  },
+  {
+   "file": "trashnet/cardboard/cardboard255.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9959,
+   "src": "trashnet/cardboard",
+   "top1": null
+  },
+  {
+   "file": "trashnet/cardboard/cardboard264.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9952,
+   "src": "trashnet/cardboard",
+   "top1": null
+  },
+  {
+   "file": "trashnet/cardboard/cardboard283.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9968,
+   "src": "trashnet/cardboard",
+   "top1": null
+  },
+  {
+   "file": "trashnet/cardboard/cardboard293.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9939,
+   "src": "trashnet/cardboard",
+   "top1": null
+  },
+  {
+   "file": "trashnet/cardboard/cardboard47.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9971,
+   "src": "trashnet/cardboard",
+   "top1": null
+  },
+  {
+   "file": "trashnet/cardboard/cardboard48.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.994,
+   "src": "trashnet/cardboard",
+   "top1": null
+  },
+  {
+   "file": "trashnet/glass/glass123.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9976,
+   "src": "trashnet/glass",
+   "top1": null
+  },
+  {
+   "file": "trashnet/glass/glass233.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9966,
+   "src": "trashnet/glass",
+   "top1": null
+  },
+  {
+   "file": "trashnet/glass/glass263.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9952,
+   "src": "trashnet/glass",
+   "top1": null
+  },
+  {
+   "file": "trashnet/glass/glass268.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9872,
+   "src": "trashnet/glass",
+   "top1": null
+  },
+  {
+   "file": "trashnet/glass/glass299.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9933,
+   "src": "trashnet/glass",
+   "top1": null
+  },
+  {
+   "file": "trashnet/glass/glass339.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9916,
+   "src": "trashnet/glass",
+   "top1": null
+  },
+  {
+   "file": "trashnet/glass/glass343.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9973,
+   "src": "trashnet/glass",
+   "top1": null
+  },
+  {
+   "file": "trashnet/glass/glass362.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9949,
+   "src": "trashnet/glass",
+   "top1": null
+  },
+  {
+   "file": "trashnet/glass/glass390.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9924,
+   "src": "trashnet/glass",
+   "top1": null
+  },
+  {
+   "file": "trashnet/glass/glass424.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9714,
+   "src": "trashnet/glass",
+   "top1": null
+  },
+  {
+   "file": "trashnet/glass/glass427.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9948,
+   "src": "trashnet/glass",
+   "top1": null
+  },
+  {
+   "file": "trashnet/glass/glass45.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9787,
+   "src": "trashnet/glass",
+   "top1": null
+  },
+  {
+   "file": "trashnet/metal/metal113.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9977,
+   "src": "trashnet/metal",
+   "top1": null
+  },
+  {
+   "file": "trashnet/metal/metal134.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9991,
+   "src": "trashnet/metal",
+   "top1": null
+  },
+  {
+   "file": "trashnet/metal/metal149.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9941,
+   "src": "trashnet/metal",
+   "top1": null
+  },
+  {
+   "file": "trashnet/metal/metal170.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9069,
+   "src": "trashnet/metal",
+   "top1": null
+  },
+  {
+   "file": "trashnet/metal/metal201.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9987,
+   "src": "trashnet/metal",
+   "top1": null
+  },
+  {
+   "file": "trashnet/metal/metal235.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9948,
+   "src": "trashnet/metal",
+   "top1": null
+  },
+  {
+   "file": "trashnet/metal/metal299.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9983,
+   "src": "trashnet/metal",
+   "top1": null
+  },
+  {
+   "file": "trashnet/metal/metal315.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9915,
+   "src": "trashnet/metal",
+   "top1": null
+  },
+  {
+   "file": "trashnet/metal/metal358.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9715,
+   "src": "trashnet/metal",
+   "top1": null
+  },
+  {
+   "file": "trashnet/metal/metal37.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9967,
+   "src": "trashnet/metal",
+   "top1": null
+  },
+  {
+   "file": "trashnet/metal/metal46.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9927,
+   "src": "trashnet/metal",
+   "top1": null
+  },
+  {
+   "file": "trashnet/metal/metal94.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9929,
+   "src": "trashnet/metal",
+   "top1": null
+  },
+  {
+   "file": "trashnet/paper/paper124.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9986,
+   "src": "trashnet/paper",
+   "top1": null
+  },
+  {
+   "file": "trashnet/paper/paper152.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9887,
+   "src": "trashnet/paper",
+   "top1": null
+  },
+  {
+   "file": "trashnet/paper/paper186.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9963,
+   "src": "trashnet/paper",
+   "top1": null
+  },
+  {
+   "file": "trashnet/paper/paper196.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9755,
+   "src": "trashnet/paper",
+   "top1": null
+  },
+  {
+   "file": "trashnet/paper/paper197.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9568,
+   "src": "trashnet/paper",
+   "top1": null
+  },
+  {
+   "file": "trashnet/paper/paper22.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9944,
+   "src": "trashnet/paper",
+   "top1": null
+  },
+  {
+   "file": "trashnet/paper/paper251.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9986,
+   "src": "trashnet/paper",
+   "top1": null
+  },
+  {
+   "file": "trashnet/paper/paper256.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9711,
+   "src": "trashnet/paper",
+   "top1": null
+  },
+  {
+   "file": "trashnet/paper/paper264.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9825,
+   "src": "trashnet/paper",
+   "top1": null
+  },
+  {
+   "file": "trashnet/paper/paper308.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9775,
+   "src": "trashnet/paper",
+   "top1": null
+  },
+  {
+   "file": "trashnet/paper/paper475.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9853,
+   "src": "trashnet/paper",
+   "top1": null
+  },
+  {
+   "file": "trashnet/paper/paper526.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9899,
+   "src": "trashnet/paper",
+   "top1": null
+  },
+  {
+   "file": "trashnet/plastic/plastic20.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9977,
+   "src": "trashnet/plastic",
+   "top1": null
+  },
+  {
+   "file": "trashnet/plastic/plastic207.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9995,
+   "src": "trashnet/plastic",
+   "top1": null
+  },
+  {
+   "file": "trashnet/plastic/plastic23.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9987,
+   "src": "trashnet/plastic",
+   "top1": null
+  },
+  {
+   "file": "trashnet/plastic/plastic270.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9916,
+   "src": "trashnet/plastic",
+   "top1": null
+  },
+  {
+   "file": "trashnet/plastic/plastic290.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9943,
+   "src": "trashnet/plastic",
+   "top1": null
+  },
+  {
+   "file": "trashnet/plastic/plastic365.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.999,
+   "src": "trashnet/plastic",
+   "top1": null
+  },
+  {
+   "file": "trashnet/plastic/plastic369.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9979,
+   "src": "trashnet/plastic",
+   "top1": null
+  },
+  {
+   "file": "trashnet/plastic/plastic392.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9982,
+   "src": "trashnet/plastic",
+   "top1": null
+  },
+  {
+   "file": "trashnet/plastic/plastic418.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9947,
+   "src": "trashnet/plastic",
+   "top1": null
+  },
+  {
+   "file": "trashnet/plastic/plastic428.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9983,
+   "src": "trashnet/plastic",
+   "top1": null
+  },
+  {
+   "file": "trashnet/plastic/plastic70.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9828,
+   "src": "trashnet/plastic",
+   "top1": null
+  },
+  {
+   "file": "trashnet/plastic/plastic75.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9985,
+   "src": "trashnet/plastic",
+   "top1": null
+  },
+  {
+   "file": "trashnet/trash/trash10.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9979,
+   "src": "trashnet/trash",
+   "top1": null
+  },
+  {
+   "file": "trashnet/trash/trash131.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9965,
+   "src": "trashnet/trash",
+   "top1": null
+  },
+  {
+   "file": "trashnet/trash/trash137.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9858,
+   "src": "trashnet/trash",
+   "top1": null
+  },
+  {
+   "file": "trashnet/trash/trash19.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9884,
+   "src": "trashnet/trash",
+   "top1": null
+  },
+  {
+   "file": "trashnet/trash/trash2.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.999,
+   "src": "trashnet/trash",
+   "top1": null
+  },
+  {
+   "file": "trashnet/trash/trash22.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9919,
+   "src": "trashnet/trash",
+   "top1": null
+  },
+  {
+   "file": "trashnet/trash/trash26.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.5352,
+   "src": "trashnet/trash",
+   "top1": null
+  },
+  {
+   "file": "trashnet/trash/trash51.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9923,
+   "src": "trashnet/trash",
+   "top1": null
+  },
+  {
+   "file": "trashnet/trash/trash6.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9987,
+   "src": "trashnet/trash",
+   "top1": null
+  },
+  {
+   "file": "trashnet/trash/trash65.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.7575,
+   "src": "trashnet/trash",
+   "top1": null
+  },
+  {
+   "file": "trashnet/trash/trash66.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9969,
+   "src": "trashnet/trash",
+   "top1": null
+  },
+  {
+   "file": "trashnet/trash/trash89.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9992,
+   "src": "trashnet/trash",
+   "top1": null
+  },
+  {
+   "file": "trashnet/trash/trash92.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.9351,
+   "src": "trashnet/trash",
+   "top1": null
+  }
+ ]
+}

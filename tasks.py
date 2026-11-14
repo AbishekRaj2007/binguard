@@ -12,6 +12,7 @@ Needs only the Python standard library (works even with an old system Python):
     python tasks.py benchmark  # honest TEST benchmark (downloads RealWaste + TrashNet)
     python tasks.py report --out outputs/demo
     python tasks.py slides [--results outputs/pi_run]   # judge deck -> slides/dry_bin_guard.pptx + .pdf
+    python tasks.py web [--lan]  # live web app: camera + image upload -> http://localhost:8000
     python tasks.py doctor     # print environment info
     python tasks.py all        # setup + test + demo
 
@@ -215,6 +216,10 @@ def _clip_ready(mode_name: str, taxonomy) -> tuple:
             if b.get("fewshot") and not fs.exists():
                 return False, (f"no few-shot example photos for {tax.name} ({fs}). Create them with:\n"
                                f"    python scripts/clip_fewshot.py build --images DIR --labels CSV --taxonomy {tax}")
+            hd = tax.parent / "clip" / f"{tax.stem}__{side['clip_id']}__head.npz"
+            if b.get("head") and not hd.exists():
+                return False, (f"no trained classifier for {tax.name} ({hd}). Train it with:\n"
+                               f"    python scripts/clip_head.py train --images DIR --labels CSV --taxonomy {tax}")
     return True, ""
 
 
@@ -292,6 +297,20 @@ def cmd_report(args) -> None:
     py("report.py", "--runs", *runs, "--primary", prim, "--out", out)
 
 
+def cmd_web(args) -> None:
+    extra = ["--port", str(args.port), "--taxonomy", args.taxonomy]
+    if args.mode:
+        extra += ["--mode", args.mode]
+    if args.lan:
+        extra += ["--lan"]
+    if args.https:
+        extra += ["--https"]
+    try:
+        py("web_app.py", *extra)
+    except KeyboardInterrupt:
+        pass
+
+
 def cmd_test(args) -> None:
     ensure_venv()
     run([vpy(), "-m", "pytest", "-q", *args.pytest_args])
@@ -366,6 +385,14 @@ def main() -> None:
     s = sub.add_parser("report", help="regenerate results.md from existing runs")
     s.add_argument("--out", default=str(ROOT / "outputs" / "demo"))
     s.set_defaults(fn=cmd_report)
+
+    s = sub.add_parser("web", help="live web app (camera + image upload) for demos")
+    s.add_argument("--lan", action="store_true", help="reachable from other devices, over HTTPS (camera needs it)")
+    s.add_argument("--https", action="store_true", help="HTTPS on this machine only")
+    s.add_argument("--port", type=int, default=8000)
+    s.add_argument("--mode", default=None, help="default mode (default: best one that is ready)")
+    s.add_argument("--taxonomy", default="wet_dry", help="default label set (name in taxonomies/)")
+    s.set_defaults(fn=cmd_web)
 
     s = sub.add_parser("test", help="run pytest")
     s.add_argument("pytest_args", nargs="*")

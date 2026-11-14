@@ -1,0 +1,8 @@
+{
+  "name": "accurate_trained",
+  "description": "accurate + trained classifier: the model decides. The same MobileCLIP2-S0 FP32 network (unchanged) turns each photo into an embedding, and a small logistic-regression classifier (about 4 kB) trained on labelled photos picks the category, with no rules file. Mean TEST accuracy 94.3% (Wet/Dry 99.0%, Recyclable 89.7%) vs 92.0% zero-shot, same latency. Trained on the benchmark TUNE split (same public datasets as TEST); for the day, retrain it on photos labelled by the organisers' rules (scripts/clip_head.py train).",
+  "views": ["orig"],
+  "branches": [
+    {"kind": "clip", "pte": "models/mobileclip2_s0_fp32.pte", "head": {"alpha": 1.0}}
+  ]
+}

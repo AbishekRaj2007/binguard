@@ -87,3 +87,23 @@ score: (1 − alpha) · text + alpha · vote. No weights change.
 - **Caveat:** the examples come from the same two public datasets as TEST, so this measures in-domain
   gain. On the organisers' photos the gain depends on how similar the examples are; rebuild them from
   photos like the day's (`clip_fewshot.py build --images DIR --labels CSV --taxonomy ...`).
+
+## 10. Trained classifier on CLIP features (`accurate_trained`)
+The model decides instead of a rules file: the unchanged MobileCLIP2-S0 network turns each photo into a
+512-number embedding, and a logistic-regression classifier (W: 2 × 512, b: 2, about 4 kB) trained on
+labelled photos picks the category (`scripts/clip_head.py`). This is the one place where something is
+trained, and it takes seconds on a laptop or the Pi.
+
+- **Training photos:** the 300 TUNE images of each label set. TEST images are never used for training.
+- **Regularisation C:** chosen by 10-fold cross-validation on TUNE (grid 0.1–100): C = 10 for both label
+  sets (CV 99.7% Wet/Dry, 92.7% Recyclable).
+- **alpha** (classifier vs zero-shot text score), out-of-fold on TUNE: 0.9 and 1.0 tie at 96.2% mean.
+  **Frozen: alpha 1.0**, the classifier alone, so no rules file is involved in the decision.
+- **TEST, run once:** 99.0% Wet/Dry, 89.7% Recyclable, **mean 94.3%** vs 92.0% zero-shot and 94.5%
+  few-shot. Against few-shot it fixes 15 and breaks 16 images: a tie.
+- **Learning curve** (Recyclable, classifier alone, held-out TUNE images): 10 photos/label 83%, 25 → 85%,
+  50 → 88%, 100 → 90%. Below about 25 per label it is no better than the rules.
+- **Caveat, seen on the 26 sample photos:** 49/52 correct (few-shot 49/52, zero-shot 50/52), but it calls
+  a clean studio photo of orange halves "Dry" at 79%: its "Wet" training photos are messy landfill
+  shots. A trained classifier learns the look of its training photos, so for the day retrain it on
+  photos like the organisers', labelled by their rules (`clip_head.py train --images ... --labels ...`).

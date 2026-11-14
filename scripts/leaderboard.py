@@ -32,6 +32,7 @@ NOTES = {
     "resnet50_fp32_all": "102 MB, not committed",
     "efficientnet_b0_fp32_all": "INT8 collapsed (26% agreement), FP32 shown",
     "clip_s0": "zero-shot CLIP",
+    "clip_s0_trained": "`accurate_trained`: same model and latency as clip_s0 + 4 kB classifier trained on the 300 TUNE photos; TUNE = 96.2% (10-fold CV)",
     "clip_s0_fewshot": "`accurate_fewshot`: same model and latency as clip_s0 + 300 TUNE example photos; TUNE = 96.5% leave-one-out",
     "clip_s0_flip": "CLIP + test-time flip",
     "clip_s1": "86 MB, not committed",

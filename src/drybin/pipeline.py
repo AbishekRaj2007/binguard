@@ -169,7 +169,7 @@ class FewShotSet:
         if not path.exists():
             raise ModeError(
                 f"few-shot examples {path} not found. Create them with "
-                f"`python scripts/clip_fewshot.py --images DIR --labels CSV --taxonomy {tax.path or tax.name}`.")
+                f"`python scripts/clip_fewshot.py build --images DIR --labels CSV --taxonomy {tax.path or tax.name}`.")
         z = np.load(path, allow_pickle=False)
         labels = [str(x) for x in z["labels"]]
         if labels != list(tax.labels):
@@ -199,6 +199,41 @@ def fewshot_scores(e: np.ndarray, emb: np.ndarray, label_idx: np.ndarray, n_labe
     np.add.at(s, label_idx, w)
     tot = s.sum()
     return s / tot if tot > 0 else np.full(n_labels, 1.0 / n_labels)
+
+
+def head_path(tax: Taxonomy, clip_id: str) -> Path:
+    """Trained linear head next to the text embeddings: clip/<taxonomy>__<clip_id>__head.npz."""
+    return clip_embeddings_path(tax, clip_id).with_name(f"{tax.name}__{clip_id}__head.npz")
+
+
+@dataclass
+class LinearHead:
+    """A small classifier trained on CLIP image embeddings (scripts/clip_head.py): p = softmax(W e + b).
+
+    The CLIP network is unchanged; only W (n_labels x d) and b are learned from labelled photos.
+    """
+    W: np.ndarray
+    b: np.ndarray
+    info: dict
+
+    @classmethod
+    def load(cls, path: Path, tax: Taxonomy, dim: Optional[int] = None) -> "LinearHead":
+        if not path.exists():
+            raise ModeError(
+                f"trained classifier {path} not found. Train it with "
+                f"`python scripts/clip_head.py train --images DIR --labels CSV --taxonomy {tax.path or tax.name}`.")
+        z = np.load(path, allow_pickle=False)
+        labels = [str(x) for x in z["labels"]]
+        if labels != list(tax.labels):
+            raise ModeError(f"{path} was trained for labels {labels}, taxonomy has {tax.labels}. Retrain it.")
+        W, b = z["W"].astype(np.float64), z["b"].astype(np.float64)
+        if W.shape[0] != len(labels) or b.shape != (len(labels),) or (dim and W.shape[1] != dim):
+            raise ModeError(f"{path} has the wrong shape W{W.shape} b{b.shape}. Retrain it.")
+        info = {k: (z[k].item() if z[k].ndim == 0 else z[k].tolist()) for k in z.files if k not in ("W", "b", "labels")}
+        return cls(W, b, info)
+
+    def scores(self, e: np.ndarray) -> np.ndarray:
+        return softmax(self.W @ e + self.b)
 
 
 @dataclass
@@ -261,6 +296,13 @@ class Pipeline:
                         raise ModeError(f"fewshot alpha must be in 0..1, got {alpha}")
                     br["fewshot"] = {"set": FewShotSet.load(fewshot_path(tax, clip_id), tax), "alpha": alpha,
                                      "beta": float(fs.get("beta", 5.0)), "k": int(fs.get("k", 0))}
+                hd = b.get("head")
+                if hd:   # {"alpha": 0..1}: weight of the trained classifier vs the zero-shot text score
+                    alpha = float(hd.get("alpha", 1.0))
+                    if not 0.0 <= alpha <= 1.0:
+                        raise ModeError(f"head alpha must be in 0..1, got {alpha}")
+                    br["head"] = {"head": LinearHead.load(head_path(tax, clip_id), tax, m.meta.get("embedding_dim")),
+                                  "alpha": alpha}
                 self.branches.append(br)
             else:
                 raise ModeError(f"unknown branch kind {kind!r}")
@@ -335,6 +377,9 @@ class Pipeline:
                     fset = fs["set"]
                     s_fs = fewshot_scores(e, fset.emb, fset.label_idx, len(tax.labels), fs["beta"], fs["k"])
                     s = (1.0 - fs["alpha"]) * s + fs["alpha"] * s_fs
+                hd = b.get("head")
+                if hd:
+                    s = (1.0 - hd["alpha"]) * s + hd["alpha"] * hd["head"].scores(e)
                 if topk is None:
                     o = np.argsort(-p)[:self.top_k]
                     topk = [(bank.concepts[i], float(p[i])) for i in o]

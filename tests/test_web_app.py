@@ -1,0 +1,78 @@
+"""Web app server: static files, /api/info, /api/classify with a real sample image and bad input."""
+import json
+import threading
+import urllib.error
+import urllib.request
+from http.server import ThreadingHTTPServer
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+pytest.importorskip("executorch.runtime")
+if not (ROOT / "models" / "mobilenet_v2_int8.pte").exists():
+    pytest.skip("models missing", allow_module_level=True)
+
+import web_app  # noqa: E402  (scripts/ is on sys.path via conftest)
+
+
+@pytest.fixture(scope="module")
+def base():
+    app = web_app.App("fast", "wet_dry")
+    httpd = ThreadingHTTPServer(("127.0.0.1", 0), web_app.make_handler(app))
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    yield f"http://127.0.0.1:{httpd.server_address[1]}"
+    httpd.shutdown()
+
+
+def get(url):
+    with urllib.request.urlopen(url, timeout=60) as r:
+        return r.status, r.headers.get("Content-Type"), r.read()
+
+
+def post(url, data):
+    req = urllib.request.Request(url, data=data, method="POST", headers={"Content-Type": "image/jpeg"})
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            return r.status, json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        return e.code, json.loads(e.read())
+
+
+def test_static_and_info(base):
+    code, ctype, body = get(base + "/")
+    assert code == 200 and ctype.startswith("text/html") and b"Dry-Bin Guard" in body
+    assert get(base + "/app.js")[1].startswith("text/javascript")
+    info = json.loads(get(base + "/api/info")[2])
+    names = [m["name"] for m in info["modes"]]
+    assert names[0] == "accurate_fewshot" and {"accurate_trained", "accurate", "recommended", "fast"} <= set(names)
+    assert {t["name"] for t in info["taxonomies"]} == {"wet_dry", "recyclable"}   # groups.json is not one
+    assert info["missing"]["wet_dry"]["fast"] == ""
+    with pytest.raises(urllib.error.HTTPError):
+        get(base + "/../tasks.py")
+
+
+def test_classify_sample_image(base):
+    img = (ROOT / "samples" / "images" / "img_07.jpg").read_bytes()      # orange halves -> Wet
+    code, r = post(base + "/api/classify?mode=fast&taxonomy=wet_dry", img)
+    assert code == 200, r
+    assert r["best_category"] == r["label"] == "Wet" and r["labels"] == ["Wet", "Dry"]
+    assert sum(r["scores"].values()) <= 1.0 + 1e-6 and r["infer_ms"] > 0 and r["topk"]
+    code, r = post(base + "/api/classify?mode=accurate&taxonomy=recyclable", img)
+    assert code == 200 and r["labels"] == ["Recyclable", "Non-Recyclable"] and r["mode"] == "accurate"
+    assert r["decided_by"] == "rules file (CLIP descriptions)"
+    # img_02 (fruit and veg scraps); note the TUNE-trained classifier gets img_07 wrong (clean studio
+    # photo, unlike its landfill training photos), which is why it should be retrained on the day's photos
+    img2 = (ROOT / "samples" / "images" / "img_02.jpg").read_bytes()
+    code, r = post(base + "/api/classify?mode=accurate_trained&taxonomy=wet_dry", img2)
+    assert code == 200 and r["best_category"] == "Wet" and r["decided_by"] == "trained classifier"
+
+
+def test_classify_rejects_bad_input(base):
+    code, r = post(base + "/api/classify?mode=fast", b"definitely not a jpeg")
+    assert code == 400 and "not an image" in r["error"]
+    img = (ROOT / "samples" / "images" / "img_01.jpg").read_bytes()
+    code, r = post(base + "/api/classify?mode=nope", img)
+    assert code == 400 and "unknown mode" in r["error"]
+    code, r = post(base + "/api/classify?mode=fast&taxonomy=groups", img)
+    assert code == 400 and "unknown taxonomy" in r["error"]

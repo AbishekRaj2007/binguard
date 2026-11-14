@@ -95,6 +95,9 @@
         <div class="wide"><dt>Peak RAM (whole app)</dt><dd id="r-ram"></dd></div>
         <div class="wide"><dt>Decided by</dt><dd id="r-decided"></dd></div>
       </dl>
+      <div class="row">
+        <button id="annotated" disabled>Annotated image</button>
+      </div>
     </div>
   </section>
 </main>
@@ -106,12 +109,24 @@
       <p class="hint" id="tally">Captured photos appear here. Mark each ✓ or ✗ to get a live accuracy.</p>
     </div>
     <div class="row">
+      <button id="sheet" disabled>Annotated sheet</button>
       <button id="export" disabled>Download CSV</button>
       <button id="clear" disabled>Clear</button>
     </div>
   </div>
   <ul class="history" id="history"></ul>
 </section>
+
+<dialog class="annot" id="annot-dialog" aria-labelledby="annot-title">
+  <div class="annot-head">
+    <h2 id="annot-title">Annotated image</h2>
+    <button id="annot-close" aria-label="Close">✕</button>
+  </div>
+  <img id="annot-img" alt="">
+  <p class="hint">Grey banner = not checked yet; mark the item ✓ or ✗ in <em>This session</em> to turn it green or red.
+    Amber frame = the model was unsure.</p>
+  <div class="row"><button class="primary" id="annot-download">Download</button></div>
+</dialog>
 
 <p class="toast" id="toast" role="alert" hidden></p>
 <canvas id="canvas" hidden></canvas>

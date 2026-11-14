@@ -115,6 +115,18 @@
     </div>
   </div>
   <ul class="history" id="history"></ul>
+  <div class="learn" id="learn">
+    <div>
+      <h3>Teach the model</h3>
+      <p class="hint" id="learn-status">Every photo you mark ✓ or ✗ is saved with its right answer.
+        Teach adds them to the example photos the <em>Accurate + examples</em> model compares against.</p>
+    </div>
+    <div class="row">
+      <label class="check" title="Teach automatically after each mark"><input type="checkbox" id="learn-auto"> Auto</label>
+      <button class="primary" id="learn-btn" disabled>Teach</button>
+      <button id="learn-reset" disabled>Forget all</button>
+    </div>
+  </div>
 </section>
 
 <dialog class="annot" id="annot-dialog" aria-labelledby="annot-title">

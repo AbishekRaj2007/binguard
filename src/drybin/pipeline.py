@@ -254,9 +254,12 @@ class Result:
 
 
 class Pipeline:
-    def __init__(self, mode: Union[str, Path, dict], tax: Taxonomy, abstain: bool = False, loader=None):
+    def __init__(self, mode: Union[str, Path, dict], tax: Taxonomy, abstain: bool = False, loader=None,
+                 fewshot_file: Optional[Path] = None):
         """loader(pte) -> model with .pte/.meta/.spec/.size_bytes/.run(x); default: ExecuTorch Python runtime.
-        drybin.cpp_engine.load_model runs the same .pte through the C++ runner instead (no PyTorch)."""
+        drybin.cpp_engine.load_model runs the same .pte through the C++ runner instead (no PyTorch).
+        fewshot_file: use this example set instead of taxonomies/clip/<taxonomy>__<clip_id>__fewshot.npz
+        (the web app's set with the user's corrections added)."""
         loader = loader or load_model
         self.mode = load_mode(mode)
         self.tax = tax
@@ -297,7 +300,8 @@ class Pipeline:
                     alpha = float(fs.get("alpha", 0.5))
                     if not 0.0 <= alpha <= 1.0:
                         raise ModeError(f"fewshot alpha must be in 0..1, got {alpha}")
-                    br["fewshot"] = {"set": FewShotSet.load(fewshot_path(tax, clip_id), tax), "alpha": alpha,
+                    br["fewshot"] = {"set": FewShotSet.load(fewshot_file or fewshot_path(tax, clip_id), tax),
+                                     "alpha": alpha,
                                      "beta": float(fs.get("beta", 5.0)), "k": int(fs.get("k", 0))}
                 hd = b.get("head")
                 if hd:   # {"alpha": 0..1}: weight of the trained classifier vs the zero-shot text score

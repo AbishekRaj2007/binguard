@@ -45,6 +45,11 @@ h3 { font-size: 14px; font-family: var(--body); text-transform: uppercase; lette
      color: var(--muted); margin: 22px 0 8px; font-weight: 600; }
 p { margin: 0; }
 .hint { color: var(--muted); font-size: 14px; }
+.learn { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+         margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--hair); }
+.learn h3 { margin: 0 0 4px; }
+.learn > div:first-child { flex: 1 1 320px; min-width: 0; }
+.check { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--second); cursor: pointer; }
 [hidden] { display: none !important; }
 
 /* header */

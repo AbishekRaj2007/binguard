@@ -32,3 +32,6 @@ models/mobileclip2_s2_fp32.pte
 
 # C++ runner build output
 cpp/build/
+
+# Photos checked in the web app (user data; see scripts/web_app.py "Learning from corrections")
+feedback/

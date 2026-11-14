@@ -135,6 +135,13 @@ async function init() {
   $("annot-close").addEventListener("click", () => $("annot-dialog").close());
   $("annot-download").addEventListener("click", () => state.shown && downloadAnnotated(state.shown));
   $("clear").addEventListener("click", () => { state.history = []; state.current = null; $("annotated").disabled = true; renderHistory(); });
+  $("learn-btn").addEventListener("click", () => teach());
+  $("learn-reset").addEventListener("click", forgetAll);
+  try { $("learn-auto").checked = localStorage.getItem("drybin.autoLearn") === "1"; } catch {}
+  $("learn-auto").addEventListener("change", (e) => {
+    try { localStorage.setItem("drybin.autoLearn", e.target.checked ? "1" : "0"); } catch {}
+    if (e.target.checked && state.info.feedback?.[state.taxonomy]?.pending) teach();
+  });
 
   const drop = $("drop");
   ["dragenter", "dragover"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add("drag"); }));
@@ -174,6 +181,7 @@ function setTaxonomy(name) {
     state.mode = (state.info.modes.find((m) => !missing[m.name]) || state.info.modes[0]).name;
   }
   setMode(state.mode);
+  renderLearn();
 }
 
 function setMode(name) {
@@ -306,7 +314,7 @@ async function capture() {
   try {
     const r = await classify(blob);
     setStage($("stage"), $("live-badge"), r);
-    addHistory({ source: "camera", name: `capture-${new Date().toTimeString().slice(0, 8)}.jpg`, thumb, src, result: r });
+    addHistory({ source: "camera", name: `capture-${new Date().toTimeString().slice(0, 8)}.jpg`, thumb, src, blob, result: r });
   } catch (e) {
     toast(e.message);
   }
@@ -334,7 +342,8 @@ async function handleFiles(list) {
       const c = drawScaled(img, img.naturalWidth, img.naturalHeight, UPLOAD_SIDE);
       const thumb = thumbFrom(c);
       const src = keepCopy(c);
-      const r = await classify(await toBlob(c, 0.9));
+      const blob = await toBlob(c, 0.9);
+      const r = await classify(blob);
       const prev = $("preview");
       if (prev.dataset.url) URL.revokeObjectURL(prev.dataset.url);
       prev.src = url;
@@ -342,7 +351,7 @@ async function handleFiles(list) {
       prev.hidden = false;
       $("drop-text").hidden = true;
       setStage($("drop"), $("image-badge"), r);
-      addHistory({ source: "upload", name: f.name, thumb, src, result: r });
+      addHistory({ source: "upload", name: f.name, thumb, src, blob, result: r });
     } catch (e) {
       toast(e.message);
     }
@@ -438,7 +447,7 @@ function renderResult(r, entry = null) {
 }
 
 function addHistory(entry) {
-  const h = { id: state.nextId++, time: new Date(), mark: null, ...entry };
+  const h = { id: state.nextId++, key: newKey(), time: new Date(), mark: null, ...entry };
   state.history.unshift(h);
   renderResult(h.result, h);
   renderHistory();
@@ -476,6 +485,7 @@ function renderHistory() {
       b.addEventListener("click", () => {
         h.mark = h.mark === val ? null : val;
         renderHistory();
+        sendFeedback(h);
         if ($("annot-dialog").open && state.shown === h) showAnnotated(h);
       });
       marks.append(b);
@@ -491,6 +501,101 @@ function renderHistory() {
     : `${state.history.length} item${state.history.length === 1 ? "" : "s"} · ${unsure} unsure` +
       (marked.length ? ` · accuracy ${right}/${marked.length} = ${pct(right / marked.length)}` : " · mark ✓ or ✗ to score them");
   $("export").disabled = $("clear").disabled = $("sheet").disabled = !state.history.length;
+}
+
+// ----------------------------------------------------------------------------- learning from marks
+// A ✓ or ✗ saves the photo on the server with its right answer (feedback/<taxonomy>/); Teach adds the
+// saved photos to the few-shot example set. Nothing leaves this machine and no network weights change.
+function newKey() {
+  if (window.crypto?.randomUUID) return crypto.randomUUID();
+  return Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function trueLabel(h) {
+  if (h.mark === true) return h.result.best_category;
+  const other = h.result.labels.filter((l) => l !== h.result.best_category);
+  return other.length === 1 ? other[0] : null;     // more than 2 categories: the right one is unknown
+}
+
+async function sendFeedback(h) {
+  const tax = h.result.taxonomy;
+  try {
+    let st;
+    if (h.mark === null) {
+      st = await api(`/api/feedback/remove?${new URLSearchParams({ taxonomy: tax, key: h.key })}`, { method: "POST" });
+    } else {
+      const label = trueLabel(h);
+      if (!label) { toast("Marked, but not saved for teaching: with more than 2 categories the right one is unknown."); return; }
+      st = await api(`/api/feedback?${new URLSearchParams({ taxonomy: tax, key: h.key, label })}`,
+                     { method: "POST", body: h.blob, headers: { "Content-Type": "image/jpeg" } });
+    }
+    state.info.feedback[tax] = st;
+    renderLearn();
+    if ($("learn-auto").checked && st.pending) teach(tax, true);
+  } catch (e) {
+    toast(`Could not save the mark for teaching: ${e.message}`);
+  }
+}
+
+let teaching = null;
+async function teach(tax = state.taxonomy, quiet = false) {
+  if (teaching) { teaching.again = true; return; }    // one at a time; run once more after this one
+  teaching = { again: false };
+  $("learn-btn").disabled = true;
+  $("learn-btn").textContent = "Teaching…";
+  try {
+    do {
+      teaching.again = false;
+      const r = await api(`/api/learn?${new URLSearchParams({ taxonomy: tax })}`, { method: "POST" });
+      state.info.feedback[tax] = r;
+      if (state.info.missing[tax]) {   // a taxonomy without committed examples can now run the few-shot mode
+        state.info = { ...state.info, ...(await api("/api/info")) };
+        if (tax === state.taxonomy) setTaxonomy(tax);
+      }
+      state.ema = null;
+      if (!quiet) {
+        const where = state.mode === "accurate_fewshot" ? "" : " Switch the model to “Accurate + examples” to use them.";
+        toast(r.learned ? `Learned ${r.learned} of your photos (+ ${r.base_examples} built-in examples) in ${r.ms < 1000 ? `${Math.round(r.ms)} ms` : `${(r.ms / 1000).toFixed(1)} s`}.${where}`
+                        : "Back to the built-in examples only.");
+      }
+    } while (teaching.again);
+  } catch (e) {
+    toast(`Teaching failed: ${e.message}`);
+  } finally {
+    teaching = null;
+    $("learn-btn").textContent = "Teach";
+    renderLearn();
+  }
+}
+
+async function forgetAll() {
+  const tax = state.taxonomy;
+  const st = state.info.feedback?.[tax];
+  if (!st?.saved && !st?.learned) return;
+  if (!confirm(`Delete the ${st.saved} saved photo${st.saved === 1 ? "" : "s"} for ${labelsOf(tax)} and go back to the built-in examples?`)) return;
+  try {
+    state.info.feedback[tax] = await api(`/api/learn/reset?${new URLSearchParams({ taxonomy: tax })}`, { method: "POST" });
+    state.info = { ...state.info, ...(await api("/api/info")) };
+    setTaxonomy(tax);
+    toast("Forgot your photos. Using the built-in examples again.");
+  } catch (e) {
+    toast(e.message);
+  }
+}
+
+function labelsOf(tax) {
+  return state.info.taxonomies.find((t) => t.name === tax)?.labels.join(" / ") || tax;
+}
+
+function renderLearn() {
+  const st = state.info?.feedback?.[state.taxonomy] || { saved: 0, learned: 0, pending: 0, counts: {} };
+  const counts = Object.entries(st.counts || {}).map(([l, n]) => `${n} ${l}`).join(", ");
+  $("learn-status").textContent = !st.saved && !st.learned
+    ? `Every photo you mark ✓ or ✗ is saved with its right answer. Teach adds them to the example photos the “Accurate + examples” model compares against (${labelsOf(state.taxonomy)}).`
+    : `${st.saved} photo${st.saved === 1 ? "" : "s"} saved${counts ? ` (${counts})` : ""} · ${st.learned} in the model` +
+      (st.pending ? ` · ${st.pending} change${st.pending === 1 ? "" : "s"} not taught yet` : " · up to date");
+  if (!teaching) $("learn-btn").disabled = !st.pending;
+  $("learn-reset").disabled = !st.saved && !st.learned;
 }
 
 // ------------------------------------------------------------------------------- annotated images

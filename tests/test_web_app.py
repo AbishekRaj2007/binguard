@@ -99,3 +99,57 @@ def test_cpp_engine_web_app_and_switching_unloads():
         for m in list(app.models.values()):
             m.close()
 
+
+
+# ------------------------------------------------------------------------- learning from marks
+@pytest.fixture()
+def learn_base(tmp_path):
+    if not (ROOT / "models" / "mobileclip2_s0_fp32.pte").exists():
+        pytest.skip("CLIP model missing")
+    app = web_app.App("accurate_fewshot", "wet_dry", feedback_root=tmp_path)
+    httpd = ThreadingHTTPServer(("127.0.0.1", 0), web_app.make_handler(app))
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    yield f"http://127.0.0.1:{httpd.server_address[1]}", tmp_path
+    httpd.shutdown()
+
+
+def test_feedback_learn_and_reset(learn_base):
+    base, root = learn_base
+    img = (ROOT / "samples" / "images" / "img_07.jpg").read_bytes()
+    code, r = post(base + "/api/classify?mode=accurate_fewshot&taxonomy=wet_dry", img)
+    assert code == 200
+    wet_before = r["scores"]["Wet"]
+    # deliberately teach the "wrong" answer so the effect is visible on the very same photo
+    code, st = post(base + "/api/feedback?taxonomy=wet_dry&key=testkey001&label=dry", img)
+    assert code == 200 and st["saved"] == 1 and st["pending"] == 1 and st["counts"] == {"Dry": 1}
+    assert (root / "wet_dry" / "images" / "testkey001.jpg").exists()
+    assert "testkey001.jpg,Dry" in (root / "wet_dry" / "labels.csv").read_text()
+    code, st = post(base + "/api/learn?taxonomy=wet_dry", b"")
+    assert code == 200 and st["learned"] == 1 and st["pending"] == 0 and st["base_examples"] == 300
+    code, r = post(base + "/api/classify?mode=accurate_fewshot&taxonomy=wet_dry", img)
+    assert code == 200 and r["scores"]["Wet"] < wet_before - 0.1      # its own example now votes Dry
+    info = json.loads(get(base + "/api/info")[2])
+    assert info["feedback"]["wet_dry"]["learned"] == 1
+    # unmark -> pending again; teach -> back to the committed examples
+    code, st = post(base + "/api/feedback/remove?taxonomy=wet_dry&key=testkey001", b"")
+    assert code == 200 and st["saved"] == 0 and st["pending"] == 1
+    code, st = post(base + "/api/learn?taxonomy=wet_dry", b"")
+    assert code == 200 and st["learned"] == 0
+    code, r = post(base + "/api/classify?mode=accurate_fewshot&taxonomy=wet_dry", img)
+    assert abs(r["scores"]["Wet"] - wet_before) < 1e-3
+    code, st = post(base + "/api/feedback?taxonomy=wet_dry&key=testkey001&label=Wet", img)
+    code, st = post(base + "/api/learn/reset?taxonomy=wet_dry", b"")
+    assert code == 200 and st["saved"] == 0 and not (root / "wet_dry").exists()
+
+
+def test_feedback_rejects_bad_input(learn_base):
+    base, _ = learn_base
+    img = (ROOT / "samples" / "images" / "img_07.jpg").read_bytes()
+    assert post(base + "/api/feedback?taxonomy=wet_dry&key=../../etc&label=Wet", img)[0] == 400
+    assert post(base + "/api/feedback?taxonomy=wet_dry&key=testkey002&label=Plastic", img)[0] == 400
+    assert post(base + "/api/feedback?taxonomy=groups&key=testkey002&label=Wet", img)[0] == 400
+    assert post(base + "/api/feedback?taxonomy=wet_dry&key=testkey002&label=Wet", b"nope")[0] == 400
+    # no committed example set for biodegradable: needs a photo of every category before teaching
+    post(base + "/api/feedback?taxonomy=biodegradable&key=testkey003&label=Biodegradable", img)
+    code, r = post(base + "/api/learn?taxonomy=biodegradable", b"")
+    assert code == 400 and "Non-Biodegradable" in r["error"]

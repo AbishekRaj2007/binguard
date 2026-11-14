@@ -20,12 +20,25 @@ Endpoints:
     GET  /                      the app (web/index.html, app.js, style.css)
     GET  /api/info              modes, taxonomies, which combinations are ready, device info
     POST /api/classify?mode=M&taxonomy=T     body = image bytes (JPEG/PNG/...)  -> result JSON
+    POST /api/feedback?taxonomy=T&key=K&label=L   body = image: save a checked photo with its true label
+    POST /api/feedback/remove?taxonomy=T&key=K    forget one saved photo (the mark was taken back)
+    POST /api/learn?taxonomy=T                    add the saved photos to the few-shot example set
+    POST /api/learn/reset?taxonomy=T              delete the saved photos and the learned example set
+
+Learning from corrections: every photo marked right or wrong in the app is saved with its true label in
+feedback/<taxonomy>/ (images/ + labels.csv, the same format `scripts/clip_fewshot.py build --images
+--labels` reads). "Teach" embeds them with CLIP and writes the committed example set PLUS them to
+feedback/<taxonomy>/<taxonomy>__<clip_id>__fewshot.npz, which the "Accurate + examples" mode then uses.
+No network weights change and the committed files in taxonomies/clip/ are never touched; reset = delete.
 """
 from __future__ import annotations
 
 import argparse
+import csv
 import io
 import json
+import re
+import shutil
 import socket
 import ssl
 import subprocess
@@ -40,11 +53,14 @@ import _bootstrap
 
 _bootstrap.ensure(("numpy", "PIL"))     # torch + executorch only for --engine python (imported lazily)
 
+import numpy as np  # noqa: E402
 from PIL import Image, UnidentifiedImageError  # noqa: E402
 
 from drybin.mapper import TaxonomyError, load_taxonomy  # noqa: E402
 from drybin.pipeline import (ModeError, Pipeline, clip_embeddings_path, fewshot_path, head_path,  # noqa: E402
                              load_mode, model_meta, resolve)
+from drybin.preprocess import load_rgb, preprocess_views  # noqa: E402
+from drybin.telemetry import read_labels  # noqa: E402
 from drybin import cpp_engine  # noqa: E402
 from drybin.pipeline import load_model as python_load_model  # noqa: E402
 from drybin.telemetry import current_rss_mb, peak_rss_mb, platform_info  # noqa: E402
@@ -57,6 +73,8 @@ STATIC = {"/": ("index.html", "text/html; charset=utf-8"),
           "/style.css": ("style.css", "text/css; charset=utf-8")}
 MODE_ORDER = ["accurate_fewshot", "accurate_trained", "accurate", "recommended", "fast"]
 MAX_UPLOAD = 20 * 1024 * 1024
+FEEDBACK = ROOT / "feedback"
+KEY_RE = re.compile(r"^[A-Za-z0-9_-]{8,64}$")
 
 
 # ----------------------------------------------------------------------------------------------- app
@@ -77,7 +95,21 @@ def list_taxonomies() -> list[str]:
     return sorted(out, key=lambda t: (first.index(t) if t in first else len(first), t))
 
 
-def mode_missing(mode: dict, tax) -> str:
+def learned_path(tax, clip_id: str, root: Path = FEEDBACK) -> Path:
+    """Few-shot set = committed examples + the user's checked photos (written by App.learn)."""
+    return root / tax.name / f"{tax.name}__{clip_id}__fewshot.npz"
+
+
+def fewshot_clip_pte() -> Path:
+    """The CLIP model the few-shot mode uses (its examples must be embedded with the same model)."""
+    for m in list_modes():
+        for b in load_mode(m)["branches"]:
+            if b.get("kind") == "clip" and b.get("fewshot"):
+                return resolve(b["pte"]).resolve()
+    raise ModeError("no mode with a few-shot CLIP branch in modes/")
+
+
+def mode_missing(mode: dict, tax, feedback_root: Path = FEEDBACK) -> str:
     """'' if the mode can run with this taxonomy, else what is missing (without loading any model)."""
     for b in mode["branches"]:
         if b.get("kind") != "clip":
@@ -85,7 +117,8 @@ def mode_missing(mode: dict, tax) -> str:
         clip_id = model_meta(resolve(b["pte"])).get("clip_id", "")
         if not clip_embeddings_path(tax, clip_id).exists():
             return f"no CLIP text embeddings for {tax.name} (scripts/new_taxonomy.py or clip_text.py)"
-        if b.get("fewshot") and not fewshot_path(tax, clip_id).exists():
+        if (b.get("fewshot") and not fewshot_path(tax, clip_id).exists()
+                and not learned_path(tax, clip_id, feedback_root).exists()):
             return f"no few-shot example photos for {tax.name} (scripts/clip_fewshot.py build)"
         if b.get("head") and not head_path(tax, clip_id).exists():
             return f"no trained classifier for {tax.name} (scripts/clip_head.py train)"
@@ -129,10 +162,12 @@ def first_sentence(text: str) -> str:
 
 
 class App:
-    def __init__(self, default_mode: str, default_taxonomy: str, engine: str = "python"):
+    def __init__(self, default_mode: str, default_taxonomy: str, engine: str = "python",
+                 feedback_root: Path = FEEDBACK):
         if engine not in ENGINES:
             raise ValueError(f"engine must be one of {list(ENGINES)}")
         self.default_mode, self.default_taxonomy, self.engine = default_mode, default_taxonomy, engine
+        self.feedback_root = Path(feedback_root)
         self.pipes: dict[tuple[str, str], Pipeline] = {}
         self.models: dict[Path, object] = {}   # shared between modes that use the same .pte
         self.lock = threading.Lock()          # one inference at a time (the runtime is not re-entrant)
@@ -142,7 +177,8 @@ class App:
     def info(self) -> dict:
         modes = {m: load_mode(m) for m in list_modes()}
         taxes = {t: load_taxonomy(ROOT / "taxonomies" / f"{t}.json") for t in list_taxonomies()}
-        ready = {t: {m: mode_missing(spec, tax) for m, spec in modes.items()} for t, tax in taxes.items()}
+        ready = {t: {m: mode_missing(spec, tax, self.feedback_root) for m, spec in modes.items()}
+                 for t, tax in taxes.items()}
         dev = platform_info()
         return {
             "modes": [{"name": m, "description": spec.get("description", ""),
@@ -156,6 +192,7 @@ class App:
                        "system": f"{dev['system']} {dev['machine']}", "cpus": dev.get("cpu_count"),
                        "python": dev.get("python")},
             "classified": self.count,
+            "feedback": {t: self.feedback_status(t) for t in taxes},
             "engine": self.engine, "engine_label": ENGINES[self.engine],
         }
 
@@ -167,10 +204,11 @@ class App:
             if taxonomy not in list_taxonomies():
                 raise ModeError(f"unknown taxonomy {taxonomy!r}")
             tax = load_taxonomy(ROOT / "taxonomies" / f"{taxonomy}.json")
-            why = mode_missing(load_mode(mode), tax)
+            spec = load_mode(mode)
+            why = mode_missing(spec, tax, self.feedback_root)
             if why:
                 raise ModeError(f"mode {mode} cannot run with {taxonomy}: {why}")
-            pipe = Pipeline(mode, tax, loader=self._load)
+            pipe = Pipeline(mode, tax, loader=self._load, fewshot_file=self._learned_file(spec, tax))
             if self.engine == "cpp":
                 # one mode loaded at a time: stop model processes the new mode does not use (~0.2 s to reload)
                 keep = {m.pte for m in pipe.models}
@@ -180,6 +218,14 @@ class App:
             pipe.warmup(3)
             self.pipes[key] = pipe
         return self.pipes[key]
+
+    def _learned_file(self, spec: dict, tax):
+        """The learned example set for this mode's few-shot branch, if the user has taught one."""
+        for b in spec["branches"]:
+            if b.get("kind") == "clip" and b.get("fewshot"):
+                p = learned_path(tax, model_meta(resolve(b["pte"])).get("clip_id", ""), self.feedback_root)
+                return p if p.exists() else None
+        return None
 
     def _load(self, pte: Path):
         if pte not in self.models:
@@ -213,6 +259,148 @@ class App:
         }
 
 
+    # -------------------------------------------------------------------------------- feedback
+    def _tax(self, taxonomy: str):
+        if taxonomy not in list_taxonomies():
+            raise ModeError(f"unknown taxonomy {taxonomy!r}")
+        return load_taxonomy(ROOT / "taxonomies" / f"{taxonomy}.json")
+
+    def _fb_dir(self, taxonomy: str) -> Path:
+        return self.feedback_root / taxonomy
+
+    def _fb_labels(self, taxonomy: str) -> dict[str, str]:
+        p = self._fb_dir(taxonomy) / "labels.csv"
+        return read_labels(p) if p.exists() else {}
+
+    def _fb_write(self, taxonomy: str, labels: dict[str, str]) -> None:
+        d = self._fb_dir(taxonomy)
+        d.mkdir(parents=True, exist_ok=True)
+        tmp = d / "labels.csv.tmp"
+        with open(tmp, "w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f)
+            w.writerow(["filename", "label"])
+            w.writerows(sorted(labels.items()))
+        tmp.replace(d / "labels.csv")
+
+    def feedback_status(self, taxonomy: str) -> dict:
+        labels = self._fb_labels(taxonomy)
+        counts: dict[str, int] = {}
+        for lab in labels.values():
+            counts[lab] = counts.get(lab, 0) + 1
+        learned, learned_files = 0, set()
+        try:
+            p = learned_path(self._tax(taxonomy), model_meta(fewshot_clip_pte()).get("clip_id", ""),
+                             self.feedback_root)
+            if p.exists():
+                z = np.load(p, allow_pickle=False)
+                learned_files = {str(f)[len("feedback/"):] for f in z["files"] if str(f).startswith("feedback/")}
+                learned = len(learned_files)
+        except (ModeError, OSError, KeyError, ValueError):
+            pass
+        return {"saved": len(labels), "counts": counts, "learned": learned,
+                "pending": len(set(labels) - learned_files) + len(learned_files - set(labels))}
+
+    def save_feedback(self, data: bytes, taxonomy: str, key: str, label: str) -> dict:
+        tax = self._tax(taxonomy)
+        if not KEY_RE.match(key or ""):
+            raise ValueError("key must be 8-64 letters, digits, - or _")
+        canon = tax.canonical(label or "")
+        if canon is None:
+            raise ValueError(f"label {label!r} is not one of {tax.labels}")
+        try:
+            Image.open(io.BytesIO(data)).verify()
+        except (UnidentifiedImageError, OSError, SyntaxError) as e:
+            raise ValueError(f"not an image: {e}") from None
+        with self.lock:
+            img_dir = self._fb_dir(taxonomy) / "images"
+            img_dir.mkdir(parents=True, exist_ok=True)
+            name = f"{key}.jpg"
+            (img_dir / name).write_bytes(data)
+            labels = self._fb_labels(taxonomy)
+            labels[name] = canon
+            self._fb_write(taxonomy, labels)
+        return self.feedback_status(taxonomy)
+
+    def remove_feedback(self, taxonomy: str, key: str) -> dict:
+        self._tax(taxonomy)
+        if not KEY_RE.match(key or ""):
+            raise ValueError("key must be 8-64 letters, digits, - or _")
+        with self.lock:
+            name = f"{key}.jpg"
+            labels = self._fb_labels(taxonomy)
+            if labels.pop(name, None) is not None:
+                self._fb_write(taxonomy, labels)
+            (self._fb_dir(taxonomy) / "images" / name).unlink(missing_ok=True)
+        return self.feedback_status(taxonomy)
+
+    def learn(self, taxonomy: str) -> dict:
+        """Committed example set + every saved photo -> feedback/<taxonomy>/..._fewshot.npz (seconds)."""
+        tax = self._tax(taxonomy)
+        t0 = time.perf_counter()
+        pte = fewshot_clip_pte()
+        clip_id = model_meta(pte).get("clip_id", "")
+        d = self._fb_dir(taxonomy)
+        with self.lock:
+            labels = {n: l for n, l in self._fb_labels(taxonomy).items() if (d / "images" / n).exists()}
+            # CLIP embeddings of the saved photos, cached (a photo's file never changes under its key)
+            cache_p = d / f"embeddings__{clip_id}.npz"
+            cache: dict[str, np.ndarray] = {}
+            if cache_p.exists():
+                z = np.load(cache_p, allow_pickle=False)
+                cache = {str(f): e for f, e in zip(z["files"], z["emb"])}
+            new = [n for n in labels if n not in cache]
+            if new:
+                m = self._load(pte)
+                for n in new:
+                    y, _ = m.run(preprocess_views(load_rgb(d / "images" / n), m.spec, ("orig",))[0])
+                    y = np.asarray(y, np.float64).ravel()
+                    cache[n] = (y / np.linalg.norm(y)).astype(np.float32)
+            cache = {n: e for n, e in cache.items() if n in labels}
+            if cache:
+                np.savez_compressed(cache_p, files=np.array(list(cache)), emb=np.stack(list(cache.values())))
+
+            embs, idx, files = [], [], []
+            base_p = fewshot_path(tax, clip_id)
+            base_n = 0
+            if base_p.exists():
+                z = np.load(base_p, allow_pickle=False)
+                if [str(x) for x in z["labels"]] != list(tax.labels):
+                    raise ModeError(f"{base_p} was made for other labels; rebuild it with scripts/clip_fewshot.py")
+                embs.append(z["emb"].astype(np.float32))
+                idx.extend(int(i) for i in z["label_idx"])
+                files.extend(str(f) for f in z["files"])
+                base_n = len(z["files"])
+            names = sorted(cache)
+            if names:
+                embs.append(np.stack([cache[n] for n in names]))
+                idx.extend(tax.labels.index(labels[n]) for n in names)
+                files.extend(f"feedback/{n}" for n in names)
+            out = learned_path(tax, clip_id, self.feedback_root)
+            if not names:
+                out.unlink(missing_ok=True)     # nothing of the user's left: back to the committed set
+            else:
+                missing = [l for i, l in enumerate(tax.labels) if i not in idx]
+                if missing:
+                    raise ValueError(f"no example photos yet for {missing}: check at least one photo of each "
+                                     f"category first (there is no committed example set for {taxonomy})")
+                out.parent.mkdir(parents=True, exist_ok=True)
+                np.savez_compressed(out, emb=np.concatenate(embs).astype(np.float16), label_idx=np.array(idx),
+                                    labels=np.array(tax.labels), files=np.array(files),
+                                    source=np.array(f"{base_p.name if base_n else 'no committed set'} "
+                                                    f"+ {len(names)} photos checked in the web app"))
+            self.pipes = {k: v for k, v in self.pipes.items() if k[1] != taxonomy}   # reload with new set
+        st = self.feedback_status(taxonomy)
+        return {**st, "base_examples": base_n, "new_embedded": len(new),
+                "ms": round((time.perf_counter() - t0) * 1000, 1)}
+
+    def reset_learning(self, taxonomy: str) -> dict:
+        self._tax(taxonomy)
+        with self.lock:
+            shutil.rmtree(self._fb_dir(taxonomy), ignore_errors=True)
+            self.pipes = {k: v for k, v in self.pipes.items() if k[1] != taxonomy}
+        return self.feedback_status(taxonomy)
+
+
 # ------------------------------------------------------------------------------------------- server
 def make_handler(app: App):
     class Handler(BaseHTTPRequestHandler):
@@ -244,13 +432,35 @@ def make_handler(app: App):
 
         def do_POST(self):
             u = urlparse(self.path)
-            if u.path != "/api/classify":
+            q = parse_qs(u.query)
+            arg = lambda k, d="": q.get(k, [d])[0]   # noqa: E731
+            simple = {"/api/feedback/remove": lambda: app.remove_feedback(arg("taxonomy"), arg("key")),
+                      "/api/learn": lambda: app.learn(arg("taxonomy")),
+                      "/api/learn/reset": lambda: app.reset_learning(arg("taxonomy"))}
+            if u.path in simple:
+                self.rfile.read(int(self.headers.get("Content-Length") or 0))
+                try:
+                    res = simple[u.path]()
+                except ValueError as e:
+                    return self._json(400, {"error": str(e)})
+                except Exception as e:      # noqa: BLE001
+                    return self._json(500, {"error": f"{type(e).__name__}: {e}"})
+                if u.path != "/api/feedback/remove":
+                    print(f"{time.strftime('%H:%M:%S')}  {u.path} {arg('taxonomy')}: {res}", flush=True)
+                return self._json(200, res)
+            if u.path not in ("/api/classify", "/api/feedback"):
                 return self._json(404, {"error": "not found"})
             n = int(self.headers.get("Content-Length") or 0)
             if n <= 0 or n > MAX_UPLOAD:
                 return self._json(413 if n else 400, {"error": f"send 1 byte .. {MAX_UPLOAD // 2**20} MB of image data"})
             data = self.rfile.read(n)
-            q = parse_qs(u.query)
+            if u.path == "/api/feedback":
+                try:
+                    return self._json(200, app.save_feedback(data, arg("taxonomy"), arg("key"), arg("label")))
+                except ValueError as e:
+                    return self._json(400, {"error": str(e)})
+                except Exception as e:      # noqa: BLE001
+                    return self._json(500, {"error": f"{type(e).__name__}: {e}"})
             mode = q.get("mode", [app.default_mode])[0]
             taxonomy = q.get("taxonomy", [app.default_taxonomy])[0]
             try:

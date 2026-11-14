@@ -259,8 +259,10 @@ If it guesses wrong, assign groups yourself:
 
 **2. Fine-tune by hand (optional).**
 - ImageNet keywords: find names with `scripts/search_labels.py bottle can paper`.
-- CLIP prompts: edit `"clip": {"concepts": ...}`, then, on a laptop, run
-  `python scripts/clip_text.py --taxonomy taxonomies/day.json`.
+- CLIP prompts: edit `"clip": {"concepts": ...}`, then run
+  `python scripts/refresh_taxonomy.py taxonomies/day.json`. Works offline (Pi) for phrases moved between
+  categories or taken from the built-in list (`--bank`); brand-new wording needs a laptop with
+  `requirements-clip.txt`.
 
 **3. Run with it:** `--taxonomy taxonomies/day.json`. The label names must match the CSV. Case, spaces
 and hyphens are ignored.
@@ -285,6 +287,15 @@ day, build them from photos like the organisers' (a few dozen per label; works o
 .venv/bin/python tasks.py triage --mode accurate_fewshot accurate ... 
 ```
 Never use the images you are scored on as examples.
+
+---
+
+## Changing parameters (judges' requests)
+
+Every behaviour is a plain-text setting: which items count as which category, how careful the
+"unsure" flag is, which model runs, how much the example photos count. **[docs/PARAMETERS.md](docs/PARAMETERS.md)**
+explains each one with the exact file, field, command, time needed and whether it works offline, plus
+measured effects and a rehearsal checklist.
 
 ---
 

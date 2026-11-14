@@ -252,6 +252,13 @@ latency, `.pte` size, peak RAM, and the Pi model/RAM/OS. Practise it twice (time
 
 ---
 
+## If a judge asks you to change something
+
+Category rules, the "unsure" flag, the model, the example photos: see **[PARAMETERS.md](PARAMETERS.md)**
+(quick lookup table in section 1). Restart the web app after editing a JSON file.
+
+---
+
 ## If something breaks
 
 | Symptom | Do this |

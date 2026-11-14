@@ -32,6 +32,11 @@ echo performance | sudo tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governo
 .venv/bin/python tasks.py demo      # then read the 'accurate' median in outputs/demo/results.md (<=150 ms -> use it)
 .venv/bin/python tasks.py web --lan  # judge demo: open the printed https:// address
 
+# ---------- judges' changes (details: docs/PARAMETERS.md)
+.venv/bin/python scripts/refresh_taxonomy.py taxonomies/recyclable.json   # after moving items between categories
+.venv/bin/python scripts/refresh_taxonomy.py --bank                       # phrases usable offline
+git checkout -- taxonomies modes                                          # undo edits
+
 # ---------- organiser images
 .venv/bin/python scripts/new_taxonomy.py --labels "Wet" "Dry" --out taxonomies/day.json
 .venv/bin/python scripts/search_labels.py bottle --taxonomy taxonomies/day.json

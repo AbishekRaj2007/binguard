@@ -249,3 +249,23 @@ def test_tasks_skips_trained_mode_without_classifier(tmp_path):
     (tmp_path / "day.json").write_text(json.dumps(spec))
     ok, msg = tasks._clip_ready("accurate_trained", tmp_path / "day.json")
     assert not ok and "clip_head.py train" in msg
+
+
+def test_refresh_taxonomy_moves_a_description_offline(tmp_path):
+    import shutil
+    import refresh_taxonomy
+    src = ROOT / "taxonomies" / "recyclable.json"
+    shutil.copy(src, tmp_path / "recyclable.json")
+    (tmp_path / "clip").mkdir()
+    shutil.copy(ROOT / "taxonomies" / "clip" / "recyclable__mobileclip2_s0.npz", tmp_path / "clip")
+    spec = json.loads(src.read_text())
+    spec["clip"]["concepts"]["Recyclable"].remove("a plastic bottle")
+    spec["clip"]["concepts"]["Non-Recyclable"] += ["a plastic bottle", "a brand new phrase nobody embedded"]
+    (tmp_path / "recyclable.json").write_text(json.dumps(spec))
+    r = refresh_taxonomy.refresh(tmp_path / "recyclable.json")
+    z = np.load(r["out"])
+    i = list(z["concepts"]).index("a plastic bottle")
+    assert list(z["labels"])[int(z["label_idx"][i])] == "Non-Recyclable"        # moved, no open_clip needed
+    old = np.load(ROOT / "taxonomies" / "clip" / "recyclable__mobileclip2_s0.npz")
+    np.testing.assert_allclose(z["emb"][i], old["emb"][list(old["concepts"]).index("a plastic bottle")])
+    assert r["missing"] == ["a brand new phrase nobody embedded"]

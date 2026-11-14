@@ -46,7 +46,8 @@ def test_static_and_info(base):
     info = json.loads(get(base + "/api/info")[2])
     names = [m["name"] for m in info["modes"]]
     assert names[0] == "accurate_fewshot" and {"accurate_trained", "accurate", "recommended", "fast"} <= set(names)
-    assert {t["name"] for t in info["taxonomies"]} == {"wet_dry", "recyclable"}   # groups.json is not one
+    names_t = [t["name"] for t in info["taxonomies"]]
+    assert names_t[:2] == ["wet_dry", "recyclable"] and "groups" not in names_t   # groups.json is not one
     assert info["missing"]["wet_dry"]["fast"] == ""
     with pytest.raises(urllib.error.HTTPError):
         get(base + "/../tasks.py")

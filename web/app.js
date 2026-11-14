@@ -20,7 +20,7 @@ const MODE_SUMMARIES = {   // held-out TEST accuracy, benchmarks/LEADERBOARD.md
   recommended: "ResNet-50 INT8 · 83.8% on the held-out benchmark · fits the strict Pi budget",
   fast: "MobileNetV2 INT8 · 72.7% on the held-out benchmark · about 2 ms",
 };
-const TAU_CONF = 0.35, TAU_MARGIN = 0.10;   // same defaults as the taxonomies (live smoothing only)
+const TAU_CONF = 0.35, TAU_MARGIN = 0.10;   // fallback only: the server sends each mode's own thresholds
 const LIVE_SIDE = 320, CAPTURE_SIDE = 720, UPLOAD_SIDE = 1280, THUMB_SIDE = 240;
 
 const state = {
@@ -73,18 +73,19 @@ function thumbFrom(canvas) {
   return c.toDataURL("image/jpeg", 0.8);
 }
 
-function decide(scores, labels) {
+function decide(scores, labels, r = {}) {
   const order = [...labels].sort((a, b) => scores[b] - scores[a]);
   const conf = scores[order[0]], margin = conf - (scores[order[1]] ?? 0);
-  return { best: order[0], second: order[1], conf, margin, low: conf < TAU_CONF || margin < TAU_MARGIN };
+  const tc = r.tau_conf ?? TAU_CONF, tm = r.tau_margin ?? TAU_MARGIN;
+  return { best: order[0], second: order[1], conf, margin, low: conf < tc || margin < tm };
 }
 
 function reasonText(r) {
   if (!r.low_confidence) return "";
-  const d = decide(r.scores, r.labels);
+  const d = decide(r.scores, r.labels, r);
   if (d.conf < 0.05 && r.unmapped_mass > 0.5)
     return "Nothing it recognised belongs to these categories, so this is a guess. Try the Accurate model, or check by hand.";
-  if (d.margin < TAU_MARGIN) return `Close call between ${d.best} and ${d.second}. A person should check this one.`;
+  if (d.margin < (r.tau_margin ?? TAU_MARGIN)) return `Close call between ${d.best} and ${d.second}. A person should check this one.`;
   return "The model is not sure about this item. A person should check this one.";
 }
 
@@ -289,7 +290,7 @@ function showLive(r) {
   const key = `${r.mode}|${r.taxonomy}`;
   if (!state.ema || state.emaKey !== key) { state.ema = { ...r.scores }; state.emaKey = key; }
   for (const l of r.labels) state.ema[l] = 0.5 * state.ema[l] + 0.5 * r.scores[l];
-  const d = decide(state.ema, r.labels);
+  const d = decide(state.ema, r.labels, r);
   const smooth = { ...r, scores: { ...state.ema }, best_category: d.best, confidence: d.conf, margin: d.margin,
                    low_confidence: d.low, smoothed: true };
   setStage($("stage"), $("live-badge"), smooth);

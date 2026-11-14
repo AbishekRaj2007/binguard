@@ -207,7 +207,7 @@ class App:
             "infer_ms": round(r.infer_ms, 2), "preprocess_ms": round(r.preprocess_ms, 2),
             "server_ms": round(total, 2), "model_load_ms": round(load_ms, 1) if load_ms > 50 else 0,
             "mode": pipe.name, "taxonomy": taxonomy, "models": [m.pte.name for m in pipe.models],
-            "decided_by": decided_by(pipe.mode),
+            "decided_by": decided_by(pipe.mode), "tau_conf": pipe.tau_conf, "tau_margin": pipe.tau_margin,
             "model_size_mb": round(pipe.size_bytes / 1e6, 1),
             **memory(self.engine), "models_loaded": len(self.models), "engine": self.engine,
         }

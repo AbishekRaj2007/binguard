@@ -1,0 +1,15 @@
+{
+ "name": "clip_s2",
+ "description": "Zero-shot MobileCLIP2-S2 FP32 (143 MB, not committed)",
+ "top_k": 1000,
+ "views": [
+  "orig"
+ ],
+ "branches": [
+  {
+   "kind": "clip",
+   "weight": 1.0,
+   "pte": "models/mobileclip2_s2_fp32.pte"
+  }
+ ]
+}

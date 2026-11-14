@@ -1,0 +1,16 @@
+resnet50 fp32
+Total delegated subgraphs: 1
+Number of delegated nodes: 228
+Number of non-delegated nodes: 1
+Delegated: 99.56%
+
+operator                                                delegated   not
+aten__native_batch_norm_legit_no_training_default              53     0
+aten_add_tensor                                                16     0
+aten_convolution_default                                       53     0
+aten_linear_default                                             1     0
+aten_max_pool2d_default                                         1     0
+aten_mean_dim                                                   1     0
+aten_relu_default                                              49     0
+aten_view_copy_default                                          1     0
+getitem                                                        53     1

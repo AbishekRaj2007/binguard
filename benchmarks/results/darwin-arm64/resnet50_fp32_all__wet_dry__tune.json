@@ -1,0 +1,3103 @@
+{
+ "config": "resnet50_fp32_all",
+ "mode": {
+  "name": "resnet50_fp32_all",
+  "description": "ResNet-50 V2 FP32 (102 MB, not committed)",
+  "top_k": 1000,
+  "views": [
+   "orig"
+  ],
+  "branches": [
+   {
+    "kind": "imagenet",
+    "weight": 1.0,
+    "models": [
+     {
+      "pte": "models/resnet50_fp32.pte"
+     }
+    ]
+   }
+  ]
+ },
+ "labelset": "wet_dry",
+ "split": "tune",
+ "limit": null,
+ "taxonomy": "wet_dry",
+ "n": 300,
+ "abstain": false,
+ "forced_accuracy": 0.92,
+ "forced_correct": 276,
+ "balanced_accuracy": 0.92,
+ "per_class_accuracy": {
+  "Wet": 0.9333,
+  "Dry": 0.9067
+ },
+ "confusion_matrix": {
+  "Wet": {
+   "Wet": 140,
+   "Dry": 10
+  },
+  "Dry": {
+   "Wet": 14,
+   "Dry": 136
+  }
+ },
+ "flag_rate": 0.75,
+ "confident_accuracy": 0.9867,
+ "abstain_accuracy": 0.2467,
+ "top1_baseline_accuracy": 0.42,
+ "per_source_accuracy": {
+  "realwaste/Cardboard": 0.9231,
+  "realwaste/Food Organics": 0.9333,
+  "realwaste/Glass": 1.0,
+  "realwaste/Metal": 0.7692,
+  "realwaste/Paper": 1.0,
+  "realwaste/Plastic": 0.6923,
+  "realwaste/Textile Trash": 0.8333,
+  "realwaste/Vegetation": 0.9333,
+  "trashnet/cardboard": 1.0,
+  "trashnet/glass": 1.0,
+  "trashnet/metal": 0.75,
+  "trashnet/paper": 1.0,
+  "trashnet/plastic": 1.0,
+  "trashnet/trash": 0.9231
+ },
+ "latency_ms": {
+  "median": 11.324,
+  "p95": 11.633,
+  "mean": 11.019
+ },
+ "e2e_ms": {
+  "median": 16.193,
+  "p95": 17.315
+ },
+ "model_files": [
+  "resnet50_fp32.pte"
+ ],
+ "model_size_mb": 102.166,
+ "views": [
+  "orig"
+ ],
+ "peak_rss_mb": 421.2,
+ "peak_rss_source": "getrusage ru_maxrss",
+ "rss_before_load_mb": null,
+ "model_load_ms": 518.4,
+ "machine": "darwin-arm64",
+ "platform": {
+  "system": "Darwin",
+  "release": "27.2.0",
+  "machine": "arm64",
+  "python": "3.12.16",
+  "cpu_count": 10,
+  "cpu_brand": "Apple M5"
+ },
+ "versions": {
+  "executorch": "1.6.0",
+  "torch": "2.15.0"
+ },
+ "threads": 4,
+ "python": "3.12.16",
+ "timestamp": "2026-11-13 12:24:04",
+ "predictions": [
+  {
+   "file": "realwaste/Food Organics/Food Organics_1.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.2015,
+   "src": "realwaste/Food Organics",
+   "top1": "Dry"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_109.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0795,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_111.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0381,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_112.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.4622,
+   "src": "realwaste/Food Organics",
+   "top1": "Wet"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_117.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.3405,
+   "src": "realwaste/Food Organics",
+   "top1": "Wet"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_120.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.061,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_125.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.245,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_127.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0699,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_128.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.044,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_145.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.3573,
+   "src": "realwaste/Food Organics",
+   "top1": "Wet"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_152.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0931,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_157.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.482,
+   "src": "realwaste/Food Organics",
+   "top1": "Wet"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_170.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.2046,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_176.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0384,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_178.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0593,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_179.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.4361,
+   "src": "realwaste/Food Organics",
+   "top1": "Wet"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_184.jpg",
+   "truth": "Wet",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.0921,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_187.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.5685,
+   "src": "realwaste/Food Organics",
+   "top1": "Wet"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_19.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.4587,
+   "src": "realwaste/Food Organics",
+   "top1": "Wet"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_204.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0999,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_208.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0833,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_213.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0483,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_218.jpg",
+   "truth": "Wet",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.0492,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_223.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.454,
+   "src": "realwaste/Food Organics",
+   "top1": "Wet"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_227.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.1155,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_229.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.3082,
+   "src": "realwaste/Food Organics",
+   "top1": "Wet"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_230.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.2115,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_234.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0551,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_235.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.3536,
+   "src": "realwaste/Food Organics",
+   "top1": "Wet"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_239.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0591,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_241.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.4914,
+   "src": "realwaste/Food Organics",
+   "top1": "Wet"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_249.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.1797,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_250.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.1603,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_257.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0546,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_259.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0346,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_261.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.1757,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_264.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.6358,
+   "src": "realwaste/Food Organics",
+   "top1": "Wet"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_267.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.1931,
+   "src": "realwaste/Food Organics",
+   "top1": "Wet"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_273.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0394,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_275.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.2157,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_279.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0413,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_288.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.4408,
+   "src": "realwaste/Food Organics",
+   "top1": "Wet"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_29.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.3688,
+   "src": "realwaste/Food Organics",
+   "top1": "Wet"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_296.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0389,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_30.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0804,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_314.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.077,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_317.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0931,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_320.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0504,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_321.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0645,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_323.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0519,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_325.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0746,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_328.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.5843,
+   "src": "realwaste/Food Organics",
+   "top1": "Wet"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_339.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0387,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_351.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0903,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_352.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0876,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_355.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.24,
+   "src": "realwaste/Food Organics",
+   "top1": "Wet"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_356.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.2285,
+   "src": "realwaste/Food Organics",
+   "top1": "Wet"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_366.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.2419,
+   "src": "realwaste/Food Organics",
+   "top1": "Wet"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_368.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.1735,
+   "src": "realwaste/Food Organics",
+   "top1": "Wet"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_376.jpg",
+   "truth": "Wet",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.064,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_383.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.1417,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_387.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.1797,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_404.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.1925,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_408.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0742,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_46.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.3319,
+   "src": "realwaste/Food Organics",
+   "top1": "Wet"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_5.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.2482,
+   "src": "realwaste/Food Organics",
+   "top1": "Wet"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_53.jpg",
+   "truth": "Wet",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.045,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_6.jpg",
+   "truth": "Wet",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.068,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_60.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.2095,
+   "src": "realwaste/Food Organics",
+   "top1": "Wet"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_66.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.6065,
+   "src": "realwaste/Food Organics",
+   "top1": "Wet"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_7.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0618,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_87.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.1924,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_89.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0892,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_95.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0782,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_96.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.6214,
+   "src": "realwaste/Food Organics",
+   "top1": "Wet"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_102.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0283,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_103.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.035,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_108.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0689,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_110.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0544,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_114.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0502,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_115.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0329,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_118.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0673,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_123.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0405,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_124.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0378,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_131.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0314,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_140.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0372,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_142.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.074,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_16.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.1049,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_177.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0447,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_178.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0288,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_187.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.1602,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_193.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0703,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_195.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.1683,
+   "src": "realwaste/Vegetation",
+   "top1": "Wet"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_200.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0385,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_205.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0602,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_207.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.1096,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_222.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0392,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_229.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0283,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_231.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0231,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_234.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0526,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_236.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0588,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_239.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0119,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_242.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0218,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_247.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.104,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_253.jpg",
+   "truth": "Wet",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.0458,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_255.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.3134,
+   "src": "realwaste/Vegetation",
+   "top1": "Wet"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_262.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0583,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_265.jpg",
+   "truth": "Wet",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.0392,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_267.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0438,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_272.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.1694,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_273.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.1,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_289.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0963,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_296.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0414,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_299.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0385,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_316.jpg",
+   "truth": "Wet",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.0345,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_32.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0563,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_326.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0546,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_331.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.1297,
+   "src": "realwaste/Vegetation",
+   "top1": "Wet"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_332.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.1074,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_335.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0476,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_343.jpg",
+   "truth": "Wet",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.0394,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_352.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0356,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_357.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0417,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_370.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0502,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_377.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0774,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_379.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.1082,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_38.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0432,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_39.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0413,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_395.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.047,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_396.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0522,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_397.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0367,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_405.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.157,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_410.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0334,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_413.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0264,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_414.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0334,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_415.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.1092,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_417.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0233,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_42.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.1878,
+   "src": "realwaste/Vegetation",
+   "top1": "Wet"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_420.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0443,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_424.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0548,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_428.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0594,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_433.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0358,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_44.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.2235,
+   "src": "realwaste/Vegetation",
+   "top1": "Wet"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_45.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0692,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_48.jpg",
+   "truth": "Wet",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.046,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_5.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0576,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_65.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.2924,
+   "src": "realwaste/Vegetation",
+   "top1": "Wet"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_74.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0279,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_94.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0569,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_96.jpg",
+   "truth": "Wet",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0301,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Cardboard/Cardboard_103.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.0548,
+   "src": "realwaste/Cardboard",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Cardboard/Cardboard_116.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.3607,
+   "src": "realwaste/Cardboard",
+   "top1": "Dry"
+  },
+  {
+   "file": "realwaste/Cardboard/Cardboard_121.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.0443,
+   "src": "realwaste/Cardboard",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Cardboard/Cardboard_124.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.3719,
+   "src": "realwaste/Cardboard",
+   "top1": "Dry"
+  },
+  {
+   "file": "realwaste/Cardboard/Cardboard_127.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.5275,
+   "src": "realwaste/Cardboard",
+   "top1": "Dry"
+  },
+  {
+   "file": "realwaste/Cardboard/Cardboard_165.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.1819,
+   "src": "realwaste/Cardboard",
+   "top1": "Dry"
+  },
+  {
+   "file": "realwaste/Cardboard/Cardboard_168.jpg",
+   "truth": "Dry",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0475,
+   "src": "realwaste/Cardboard",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Cardboard/Cardboard_18.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.3547,
+   "src": "realwaste/Cardboard",
+   "top1": "Dry"
+  },
+  {
+   "file": "realwaste/Cardboard/Cardboard_193.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.6637,
+   "src": "realwaste/Cardboard",
+   "top1": "Dry"
+  },
+  {
+   "file": "realwaste/Cardboard/Cardboard_269.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.5542,
+   "src": "realwaste/Cardboard",
+   "top1": "Dry"
+  },
+  {
+   "file": "realwaste/Cardboard/Cardboard_34.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.293,
+   "src": "realwaste/Cardboard",
+   "top1": "Dry"
+  },
+  {
+   "file": "realwaste/Cardboard/Cardboard_380.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.504,
+   "src": "realwaste/Cardboard",
+   "top1": "Dry"
+  },
+  {
+   "file": "realwaste/Cardboard/Cardboard_90.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.2718,
+   "src": "realwaste/Cardboard",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Glass/Glass_12.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.3432,
+   "src": "realwaste/Glass",
+   "top1": "Dry"
+  },
+  {
+   "file": "realwaste/Glass/Glass_125.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.3421,
+   "src": "realwaste/Glass",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Glass/Glass_165.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.0621,
+   "src": "realwaste/Glass",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Glass/Glass_169.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.1874,
+   "src": "realwaste/Glass",
+   "top1": "Dry"
+  },
+  {
+   "file": "realwaste/Glass/Glass_224.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.486,
+   "src": "realwaste/Glass",
+   "top1": "Dry"
+  },
+  {
+   "file": "realwaste/Glass/Glass_288.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.6541,
+   "src": "realwaste/Glass",
+   "top1": "Dry"
+  },
+  {
+   "file": "realwaste/Glass/Glass_347.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.4469,
+   "src": "realwaste/Glass",
+   "top1": "Dry"
+  },
+  {
+   "file": "realwaste/Glass/Glass_398.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.0845,
+   "src": "realwaste/Glass",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Glass/Glass_42.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.4716,
+   "src": "realwaste/Glass",
+   "top1": "Dry"
+  },
+  {
+   "file": "realwaste/Glass/Glass_62.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.5375,
+   "src": "realwaste/Glass",
+   "top1": "Dry"
+  },
+  {
+   "file": "realwaste/Glass/Glass_67.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.4394,
+   "src": "realwaste/Glass",
+   "top1": "Dry"
+  },
+  {
+   "file": "realwaste/Glass/Glass_84.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.2972,
+   "src": "realwaste/Glass",
+   "top1": "Dry"
+  },
+  {
+   "file": "realwaste/Glass/Glass_9.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.4411,
+   "src": "realwaste/Glass",
+   "top1": "Dry"
+  },
+  {
+   "file": "realwaste/Metal/Metal_129.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.3789,
+   "src": "realwaste/Metal",
+   "top1": "Dry"
+  },
+  {
+   "file": "realwaste/Metal/Metal_169.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.0596,
+   "src": "realwaste/Metal",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Metal/Metal_202.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.4907,
+   "src": "realwaste/Metal",
+   "top1": "Dry"
+  },
+  {
+   "file": "realwaste/Metal/Metal_300.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.1388,
+   "src": "realwaste/Metal",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Metal/Metal_389.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.2633,
+   "src": "realwaste/Metal",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Metal/Metal_452.jpg",
+   "truth": "Dry",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0718,
+   "src": "realwaste/Metal",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Metal/Metal_46.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.1413,
+   "src": "realwaste/Metal",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Metal/Metal_494.jpg",
+   "truth": "Dry",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 0,
+   "conf": 0.3863,
+   "src": "realwaste/Metal",
+   "top1": "Wet"
+  },
+  {
+   "file": "realwaste/Metal/Metal_5.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.0405,
+   "src": "realwaste/Metal",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Metal/Metal_553.jpg",
+   "truth": "Dry",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0597,
+   "src": "realwaste/Metal",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Metal/Metal_581.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.0954,
+   "src": "realwaste/Metal",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Metal/Metal_656.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.305,
+   "src": "realwaste/Metal",
+   "top1": "Dry"
+  },
+  {
+   "file": "realwaste/Metal/Metal_682.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.2906,
+   "src": "realwaste/Metal",
+   "top1": "Dry"
+  },
+  {
+   "file": "realwaste/Paper/Paper_127.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.1803,
+   "src": "realwaste/Paper",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Paper/Paper_128.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.1765,
+   "src": "realwaste/Paper",
+   "top1": "Dry"
+  },
+  {
+   "file": "realwaste/Paper/Paper_151.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.5168,
+   "src": "realwaste/Paper",
+   "top1": "Dry"
+  },
+  {
+   "file": "realwaste/Paper/Paper_169.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.3851,
+   "src": "realwaste/Paper",
+   "top1": "Dry"
+  },
+  {
+   "file": "realwaste/Paper/Paper_199.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.3151,
+   "src": "realwaste/Paper",
+   "top1": "Dry"
+  },
+  {
+   "file": "realwaste/Paper/Paper_261.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.3371,
+   "src": "realwaste/Paper",
+   "top1": "Dry"
+  },
+  {
+   "file": "realwaste/Paper/Paper_267.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.3344,
+   "src": "realwaste/Paper",
+   "top1": "Dry"
+  },
+  {
+   "file": "realwaste/Paper/Paper_283.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.5098,
+   "src": "realwaste/Paper",
+   "top1": "Dry"
+  },
+  {
+   "file": "realwaste/Paper/Paper_419.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.5104,
+   "src": "realwaste/Paper",
+   "top1": "Dry"
+  },
+  {
+   "file": "realwaste/Paper/Paper_444.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.184,
+   "src": "realwaste/Paper",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Paper/Paper_492.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.1443,
+   "src": "realwaste/Paper",
+   "top1": "Dry"
+  },
+  {
+   "file": "realwaste/Paper/Paper_58.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.6976,
+   "src": "realwaste/Paper",
+   "top1": "Dry"
+  },
+  {
+   "file": "realwaste/Paper/Paper_72.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.3338,
+   "src": "realwaste/Paper",
+   "top1": "Dry"
+  },
+  {
+   "file": "realwaste/Plastic/Plastic_129.jpg",
+   "truth": "Dry",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.1337,
+   "src": "realwaste/Plastic",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Plastic/Plastic_13.jpg",
+   "truth": "Dry",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0269,
+   "src": "realwaste/Plastic",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Plastic/Plastic_174.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.2512,
+   "src": "realwaste/Plastic",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Plastic/Plastic_199.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.357,
+   "src": "realwaste/Plastic",
+   "top1": "Dry"
+  },
+  {
+   "file": "realwaste/Plastic/Plastic_204.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.048,
+   "src": "realwaste/Plastic",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Plastic/Plastic_218.jpg",
+   "truth": "Dry",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0355,
+   "src": "realwaste/Plastic",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Plastic/Plastic_328.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.5834,
+   "src": "realwaste/Plastic",
+   "top1": "Dry"
+  },
+  {
+   "file": "realwaste/Plastic/Plastic_371.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.0594,
+   "src": "realwaste/Plastic",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Plastic/Plastic_384.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.4202,
+   "src": "realwaste/Plastic",
+   "top1": "Dry"
+  },
+  {
+   "file": "realwaste/Plastic/Plastic_40.jpg",
+   "truth": "Dry",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0491,
+   "src": "realwaste/Plastic",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Plastic/Plastic_83.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.3427,
+   "src": "realwaste/Plastic",
+   "top1": "Dry"
+  },
+  {
+   "file": "realwaste/Plastic/Plastic_920.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.5661,
+   "src": "realwaste/Plastic",
+   "top1": "Dry"
+  },
+  {
+   "file": "realwaste/Plastic/Plastic_95.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.4009,
+   "src": "realwaste/Plastic",
+   "top1": "Dry"
+  },
+  {
+   "file": "realwaste/Textile Trash/Textile Trash_101.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.0415,
+   "src": "realwaste/Textile Trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Textile Trash/Textile Trash_120.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.4575,
+   "src": "realwaste/Textile Trash",
+   "top1": "Dry"
+  },
+  {
+   "file": "realwaste/Textile Trash/Textile Trash_155.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.202,
+   "src": "realwaste/Textile Trash",
+   "top1": "Dry"
+  },
+  {
+   "file": "realwaste/Textile Trash/Textile Trash_225.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.0525,
+   "src": "realwaste/Textile Trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Textile Trash/Textile Trash_270.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.0828,
+   "src": "realwaste/Textile Trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Textile Trash/Textile Trash_280.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.0632,
+   "src": "realwaste/Textile Trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Textile Trash/Textile Trash_296.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.0247,
+   "src": "realwaste/Textile Trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Textile Trash/Textile Trash_314.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.3924,
+   "src": "realwaste/Textile Trash",
+   "top1": "Dry"
+  },
+  {
+   "file": "realwaste/Textile Trash/Textile Trash_317.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.0515,
+   "src": "realwaste/Textile Trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Textile Trash/Textile Trash_66.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.1637,
+   "src": "realwaste/Textile Trash",
+   "top1": "Dry"
+  },
+  {
+   "file": "realwaste/Textile Trash/Textile Trash_98.jpg",
+   "truth": "Dry",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0605,
+   "src": "realwaste/Textile Trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Textile Trash/Textile Trash_99.jpg",
+   "truth": "Dry",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0506,
+   "src": "realwaste/Textile Trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/cardboard/cardboard100.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.3332,
+   "src": "trashnet/cardboard",
+   "top1": "Dry"
+  },
+  {
+   "file": "trashnet/cardboard/cardboard130.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.5212,
+   "src": "trashnet/cardboard",
+   "top1": "Dry"
+  },
+  {
+   "file": "trashnet/cardboard/cardboard184.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.4868,
+   "src": "trashnet/cardboard",
+   "top1": "Dry"
+  },
+  {
+   "file": "trashnet/cardboard/cardboard203.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.4187,
+   "src": "trashnet/cardboard",
+   "top1": "Dry"
+  },
+  {
+   "file": "trashnet/cardboard/cardboard236.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.1017,
+   "src": "trashnet/cardboard",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/cardboard/cardboard272.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.4203,
+   "src": "trashnet/cardboard",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/cardboard/cardboard279.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.2422,
+   "src": "trashnet/cardboard",
+   "top1": "Dry"
+  },
+  {
+   "file": "trashnet/cardboard/cardboard382.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.521,
+   "src": "trashnet/cardboard",
+   "top1": "Dry"
+  },
+  {
+   "file": "trashnet/cardboard/cardboard395.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.3481,
+   "src": "trashnet/cardboard",
+   "top1": "Dry"
+  },
+  {
+   "file": "trashnet/cardboard/cardboard42.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.668,
+   "src": "trashnet/cardboard",
+   "top1": "Dry"
+  },
+  {
+   "file": "trashnet/cardboard/cardboard70.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.2472,
+   "src": "trashnet/cardboard",
+   "top1": "Dry"
+  },
+  {
+   "file": "trashnet/cardboard/cardboard96.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.519,
+   "src": "trashnet/cardboard",
+   "top1": "Dry"
+  },
+  {
+   "file": "trashnet/glass/glass145.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.4329,
+   "src": "trashnet/glass",
+   "top1": "Dry"
+  },
+  {
+   "file": "trashnet/glass/glass148.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.4842,
+   "src": "trashnet/glass",
+   "top1": "Dry"
+  },
+  {
+   "file": "trashnet/glass/glass161.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.3832,
+   "src": "trashnet/glass",
+   "top1": "Dry"
+  },
+  {
+   "file": "trashnet/glass/glass252.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.202,
+   "src": "trashnet/glass",
+   "top1": "Dry"
+  },
+  {
+   "file": "trashnet/glass/glass284.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.3497,
+   "src": "trashnet/glass",
+   "top1": "Dry"
+  },
+  {
+   "file": "trashnet/glass/glass294.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.5662,
+   "src": "trashnet/glass",
+   "top1": "Dry"
+  },
+  {
+   "file": "trashnet/glass/glass297.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.151,
+   "src": "trashnet/glass",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/glass/glass307.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.5889,
+   "src": "trashnet/glass",
+   "top1": "Dry"
+  },
+  {
+   "file": "trashnet/glass/glass340.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.2118,
+   "src": "trashnet/glass",
+   "top1": "Dry"
+  },
+  {
+   "file": "trashnet/glass/glass385.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.2925,
+   "src": "trashnet/glass",
+   "top1": "Dry"
+  },
+  {
+   "file": "trashnet/glass/glass411.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.5749,
+   "src": "trashnet/glass",
+   "top1": "Dry"
+  },
+  {
+   "file": "trashnet/glass/glass452.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.362,
+   "src": "trashnet/glass",
+   "top1": "Dry"
+  },
+  {
+   "file": "trashnet/metal/metal129.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.5198,
+   "src": "trashnet/metal",
+   "top1": "Dry"
+  },
+  {
+   "file": "trashnet/metal/metal161.jpg",
+   "truth": "Dry",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0893,
+   "src": "trashnet/metal",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/metal/metal169.jpg",
+   "truth": "Dry",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0975,
+   "src": "trashnet/metal",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/metal/metal175.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.1268,
+   "src": "trashnet/metal",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/metal/metal178.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.2327,
+   "src": "trashnet/metal",
+   "top1": "Dry"
+  },
+  {
+   "file": "trashnet/metal/metal251.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.2998,
+   "src": "trashnet/metal",
+   "top1": "Dry"
+  },
+  {
+   "file": "trashnet/metal/metal268.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.2848,
+   "src": "trashnet/metal",
+   "top1": "Dry"
+  },
+  {
+   "file": "trashnet/metal/metal345.jpg",
+   "truth": "Dry",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.065,
+   "src": "trashnet/metal",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/metal/metal4.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.0901,
+   "src": "trashnet/metal",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/metal/metal406.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.3694,
+   "src": "trashnet/metal",
+   "top1": "Dry"
+  },
+  {
+   "file": "trashnet/metal/metal68.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.347,
+   "src": "trashnet/metal",
+   "top1": "Dry"
+  },
+  {
+   "file": "trashnet/metal/metal78.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.1704,
+   "src": "trashnet/metal",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/paper/paper142.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.6128,
+   "src": "trashnet/paper",
+   "top1": "Dry"
+  },
+  {
+   "file": "trashnet/paper/paper16.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.3075,
+   "src": "trashnet/paper",
+   "top1": "Dry"
+  },
+  {
+   "file": "trashnet/paper/paper168.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.5149,
+   "src": "trashnet/paper",
+   "top1": "Dry"
+  },
+  {
+   "file": "trashnet/paper/paper194.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.1557,
+   "src": "trashnet/paper",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/paper/paper271.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.3115,
+   "src": "trashnet/paper",
+   "top1": "Dry"
+  },
+  {
+   "file": "trashnet/paper/paper274.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.4537,
+   "src": "trashnet/paper",
+   "top1": "Dry"
+  },
+  {
+   "file": "trashnet/paper/paper296.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.4381,
+   "src": "trashnet/paper",
+   "top1": "Dry"
+  },
+  {
+   "file": "trashnet/paper/paper389.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.4068,
+   "src": "trashnet/paper",
+   "top1": "Dry"
+  },
+  {
+   "file": "trashnet/paper/paper391.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.2415,
+   "src": "trashnet/paper",
+   "top1": "Dry"
+  },
+  {
+   "file": "trashnet/paper/paper394.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.2209,
+   "src": "trashnet/paper",
+   "top1": "Dry"
+  },
+  {
+   "file": "trashnet/paper/paper498.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.6139,
+   "src": "trashnet/paper",
+   "top1": "Dry"
+  },
+  {
+   "file": "trashnet/paper/paper582.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.7567,
+   "src": "trashnet/paper",
+   "top1": "Dry"
+  },
+  {
+   "file": "trashnet/plastic/plastic122.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.3823,
+   "src": "trashnet/plastic",
+   "top1": "Dry"
+  },
+  {
+   "file": "trashnet/plastic/plastic132.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.5437,
+   "src": "trashnet/plastic",
+   "top1": "Dry"
+  },
+  {
+   "file": "trashnet/plastic/plastic141.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.1086,
+   "src": "trashnet/plastic",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/plastic/plastic190.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.2135,
+   "src": "trashnet/plastic",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/plastic/plastic233.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.0398,
+   "src": "trashnet/plastic",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/plastic/plastic24.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.2522,
+   "src": "trashnet/plastic",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/plastic/plastic246.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.0521,
+   "src": "trashnet/plastic",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/plastic/plastic286.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.2887,
+   "src": "trashnet/plastic",
+   "top1": "Dry"
+  },
+  {
+   "file": "trashnet/plastic/plastic351.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.2,
+   "src": "trashnet/plastic",
+   "top1": "Dry"
+  },
+  {
+   "file": "trashnet/plastic/plastic379.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.6188,
+   "src": "trashnet/plastic",
+   "top1": "Dry"
+  },
+  {
+   "file": "trashnet/plastic/plastic402.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.4846,
+   "src": "trashnet/plastic",
+   "top1": "Dry"
+  },
+  {
+   "file": "trashnet/plastic/plastic46.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.2312,
+   "src": "trashnet/plastic",
+   "top1": "Dry"
+  },
+  {
+   "file": "trashnet/trash/trash103.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.3671,
+   "src": "trashnet/trash",
+   "top1": "Dry"
+  },
+  {
+   "file": "trashnet/trash/trash113.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.5885,
+   "src": "trashnet/trash",
+   "top1": "Dry"
+  },
+  {
+   "file": "trashnet/trash/trash136.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.2008,
+   "src": "trashnet/trash",
+   "top1": "Dry"
+  },
+  {
+   "file": "trashnet/trash/trash14.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.1109,
+   "src": "trashnet/trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/trash/trash15.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.7396,
+   "src": "trashnet/trash",
+   "top1": "Dry"
+  },
+  {
+   "file": "trashnet/trash/trash27.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.1125,
+   "src": "trashnet/trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/trash/trash30.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.1715,
+   "src": "trashnet/trash",
+   "top1": "Dry"
+  },
+  {
+   "file": "trashnet/trash/trash40.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.0789,
+   "src": "trashnet/trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/trash/trash43.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.0414,
+   "src": "trashnet/trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/trash/trash44.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.0826,
+   "src": "trashnet/trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/trash/trash49.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 1,
+   "conf": 0.0917,
+   "src": "trashnet/trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/trash/trash77.jpg",
+   "truth": "Dry",
+   "pred": "Dry",
+   "best": "Dry",
+   "low": 0,
+   "conf": 0.5193,
+   "src": "trashnet/trash",
+   "top1": "Dry"
+  },
+  {
+   "file": "trashnet/trash/trash95.jpg",
+   "truth": "Dry",
+   "pred": "Wet",
+   "best": "Wet",
+   "low": 1,
+   "conf": 0.0766,
+   "src": "trashnet/trash",
+   "top1": "UNMAPPED"
+  }
+ ]
+}

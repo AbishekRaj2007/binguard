@@ -1,0 +1,49 @@
+name: Benchmark
+
+# Full TEST-split benchmark of every committed configuration (manual trigger).
+# Produces benchmarks/results/ci-<arch>/*.json as artifacts; they are copied into the repo to build
+# benchmarks/LEADERBOARD.md (CI ARM64 latency x 5 = Raspberry Pi 5 estimate).
+on:
+  workflow_dispatch:
+    inputs:
+      split:
+        description: "tune or test"
+        default: "test"
+
+jobs:
+  bench:
+    name: Full benchmark (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04-arm, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Pi-style setup (requirements-pi.txt, CPU torch)
+        run: bash pi/setup_pi.sh
+      - name: Cache benchmark datasets
+        uses: actions/cache@v4
+        with:
+          path: benchmarks/data/raw
+          key: bench-data-${{ hashFiles('scripts/download_benchmark.py') }}
+      - name: Download benchmark images
+        run: .venv/bin/python scripts/download_benchmark.py
+      - name: Run every committed configuration
+        run: |
+          for c in modes/fast.json benchmarks/configs/*.json; do
+            missing=$(.venv/bin/python -c "import json,sys,os;m=json.load(open('$c'));fs=[b.get('pte') for b in m['branches'] if b.get('pte')]+[x['pte'] for b in m['branches'] for x in b.get('models',[])];print(' '.join(f for f in fs if not os.path.exists(f)))")
+            if [ -n "$missing" ]; then echo "skip $c (not committed: $missing)"; continue; fi
+            name=$(basename "$c" .json); [ "$name" = fast ] && name=baseline_mv2_int8
+            for ls in wet_dry recyclable; do
+              .venv/bin/python scripts/benchmark.py --mode "$c" --name "$name" --labelset $ls --split ${{ github.event.inputs.split || 'test' }}
+            done
+          done
+      - uses: actions/upload-artifact@v5
+        with:
+          name: bench-${{ matrix.os }}
+          path: benchmarks/results/

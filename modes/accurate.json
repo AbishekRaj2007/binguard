@@ -1,0 +1,8 @@
+{
+  "name": "accurate",
+  "description": "Most accurate overall: zero-shot MobileCLIP2-S0 (FP32 image encoder) + precomputed text embeddings of concept prompts. Mean TEST accuracy 92.0% (Wet/Dry 97.0%, Recyclable 87.0%). Over budget under the 5 x CI rule (est. ~470 ms on a Pi 5) but ~95 ms if the Pi 5 is as fast as CI ARM64, as Arm's own Pi 5 ResNet-50 measurement suggests. Time it on the real Pi; use it if the median is <= 150 ms.",
+  "views": ["orig"],
+  "branches": [
+    {"kind": "clip", "pte": "models/mobileclip2_s0_fp32.pte"}
+  ]
+}

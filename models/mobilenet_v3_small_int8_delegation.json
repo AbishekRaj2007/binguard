@@ -1,0 +1,72 @@
+{
+  "delegated_subgraphs": 1,
+  "delegated_nodes": 436,
+  "non_delegated_nodes": 19,
+  "delegated_pct": 95.82,
+  "non_delegated_ops": {
+    "dim_order_ops__to_dim_order_copy_default": 18,
+    "getitem": 1
+  },
+  "per_operator": {
+    "aten_add_tensor": {
+      "delegated": 15,
+      "non_delegated": 0
+    },
+    "aten_clamp_default": {
+      "delegated": 18,
+      "non_delegated": 0
+    },
+    "aten_convolution_default": {
+      "delegated": 52,
+      "non_delegated": 0
+    },
+    "aten_div_tensor": {
+      "delegated": 9,
+      "non_delegated": 0
+    },
+    "aten_hardswish_default": {
+      "delegated": 19,
+      "non_delegated": 0
+    },
+    "aten_linear_default": {
+      "delegated": 2,
+      "non_delegated": 0
+    },
+    "aten_mean_dim": {
+      "delegated": 10,
+      "non_delegated": 0
+    },
+    "aten_mul_tensor": {
+      "delegated": 9,
+      "non_delegated": 0
+    },
+    "aten_relu_default": {
+      "delegated": 14,
+      "non_delegated": 0
+    },
+    "aten_view_copy_default": {
+      "delegated": 1,
+      "non_delegated": 0
+    },
+    "dim_order_ops__to_dim_order_copy_default": {
+      "delegated": 0,
+      "non_delegated": 18
+    },
+    "getitem": {
+      "delegated": 0,
+      "non_delegated": 1
+    },
+    "quantized_decomposed_dequantize_per_channel_default": {
+      "delegated": 54,
+      "non_delegated": 0
+    },
+    "quantized_decomposed_dequantize_per_tensor_default": {
+      "delegated": 124,
+      "non_delegated": 0
+    },
+    "quantized_decomposed_quantize_per_tensor_default": {
+      "delegated": 109,
+      "non_delegated": 0
+    }
+  }
+}

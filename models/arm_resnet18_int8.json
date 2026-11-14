@@ -1,0 +1,25 @@
+{
+  "kind": "imagenet",
+  "source": "Arm-verified: https://huggingface.co/Arm/resnet-18-int8-xnnpack-executorch (microsoft/resnet-18, Apache-2.0)",
+  "precision": "int8",
+  "arm_verified": true,
+  "preprocess": {
+    "resize": 256,
+    "crop": 224,
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "interpolation": "bilinear"
+  },
+  "arm_reported": {
+    "device": "Raspberry Pi 5",
+    "runtime": "ExecuTorch 1.1.0 XNNPACK+KleidiAI"
+  }
+}

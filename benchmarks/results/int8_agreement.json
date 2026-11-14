@@ -1,0 +1,46 @@
+{
+ "mobilenet_v2_fp32 vs mobilenet_v2_int8": {
+  "split": "tune",
+  "wet_dry": {
+   "top1_agreement": 0.6967,
+   "n": 300
+  },
+  "recyclable": {
+   "top1_agreement": 0.68,
+   "n": 300
+  }
+ },
+ "resnet18_fp32 vs resnet18_int8": {
+  "split": "tune",
+  "wet_dry": {
+   "top1_agreement": 0.9167,
+   "n": 300
+  },
+  "recyclable": {
+   "top1_agreement": 0.8933,
+   "n": 300
+  }
+ },
+ "resnet50_fp32 vs resnet50_int8": {
+  "split": "tune",
+  "wet_dry": {
+   "top1_agreement": 0.8533,
+   "n": 300
+  },
+  "recyclable": {
+   "top1_agreement": 0.8633,
+   "n": 300
+  }
+ },
+ "efficientnet_b0_fp32 vs efficientnet_b0_int8": {
+  "split": "tune",
+  "wet_dry": {
+   "top1_agreement": 0.2633,
+   "n": 300
+  },
+  "recyclable": {
+   "top1_agreement": 0.25,
+   "n": 300
+  }
+ }
+}

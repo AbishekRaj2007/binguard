@@ -1,0 +1,11 @@
+# Laptop-only extras for the zero-shot CLIP mode: exporting the MobileCLIP image encoder
+# (scripts/export_clip.py) and computing text embeddings (scripts/clip_text.py, new_taxonomy.py).
+# NOT needed on the Pi: the Pi only runs models/mobileclip2_s0_fp32.pte + the precomputed .npz files.
+#   .venv/bin/pip install -r requirements-clip.txt
+-r requirements.txt
+open_clip_torch==4.2.2
+timm==1.0.31
+ftfy==6.3.1
+regex==2026.11.9
+huggingface_hub==2.4.0
+safetensors==0.8.0

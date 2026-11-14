@@ -1,0 +1,3104 @@
+{
+ "config": "resnet50_int8_all",
+ "mode": {
+  "name": "resnet50_int8_all",
+  "description": "ResNet-50 V2 INT8 (our export)",
+  "top_k": 1000,
+  "views": [
+   "orig"
+  ],
+  "branches": [
+   {
+    "kind": "imagenet",
+    "weight": 1.0,
+    "models": [
+     {
+      "pte": "models/resnet50_int8.pte"
+     }
+    ]
+   }
+  ]
+ },
+ "labelset": "recyclable",
+ "split": "test",
+ "limit": null,
+ "taxonomy": "recyclable",
+ "n": 300,
+ "abstain": false,
+ "forced_accuracy": 0.7633,
+ "forced_correct": 229,
+ "balanced_accuracy": 0.7633,
+ "per_class_accuracy": {
+  "Recyclable": 0.64,
+  "Non-Recyclable": 0.8867
+ },
+ "confusion_matrix": {
+  "Recyclable": {
+   "Recyclable": 96,
+   "Non-Recyclable": 54
+  },
+  "Non-Recyclable": {
+   "Recyclable": 17,
+   "Non-Recyclable": 133
+  }
+ },
+ "flag_rate": 0.8133,
+ "confident_accuracy": 0.8036,
+ "abstain_accuracy": 0.15,
+ "top1_baseline_accuracy": 0.3367,
+ "per_source_accuracy": {
+  "realwaste/Cardboard": 0.4,
+  "realwaste/Food Organics": 0.9737,
+  "realwaste/Glass": 0.8,
+  "realwaste/Metal": 0.6667,
+  "realwaste/Miscellaneous Trash": 0.68,
+  "realwaste/Paper": 0.2,
+  "realwaste/Plastic": 0.4667,
+  "realwaste/Textile Trash": 0.96,
+  "realwaste/Vegetation": 1.0,
+  "trashnet/cardboard": 1.0,
+  "trashnet/glass": 0.9333,
+  "trashnet/metal": 0.6667,
+  "trashnet/paper": 0.4667,
+  "trashnet/plastic": 0.8,
+  "trashnet/trash": 0.72
+ },
+ "latency_ms": {
+  "median": 25.952,
+  "p95": 26.539,
+  "mean": 26.055
+ },
+ "e2e_ms": {
+  "median": 32.693,
+  "p95": 33.476
+ },
+ "model_files": [
+  "resnet50_int8.pte"
+ ],
+ "model_size_mb": 25.906,
+ "views": [
+  "orig"
+ ],
+ "peak_rss_mb": 315.6,
+ "peak_rss_source": "VmHWM (/proc/self/status)",
+ "rss_before_load_mb": 32.9296875,
+ "model_load_ms": 991.1,
+ "machine": "ci-arm64",
+ "platform": {
+  "system": "Linux",
+  "release": "7.0.0-1017-azure",
+  "machine": "aarch64",
+  "python": "3.12.3",
+  "cpu_count": 2,
+  "mem_total_mb": 7906
+ },
+ "versions": {
+  "executorch": "1.6.0+cpu",
+  "torch": "2.15.0+cpu"
+ },
+ "threads": 2,
+ "python": "3.12.3",
+ "timestamp": "2026-11-13 07:05:42",
+ "predictions": [
+  {
+   "file": "realwaste/Cardboard/Cardboard_122.jpg",
+   "truth": "Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.1127,
+   "src": "realwaste/Cardboard",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Cardboard/Cardboard_196.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.343,
+   "src": "realwaste/Cardboard",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "realwaste/Cardboard/Cardboard_246.jpg",
+   "truth": "Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.18,
+   "src": "realwaste/Cardboard",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "realwaste/Cardboard/Cardboard_251.jpg",
+   "truth": "Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.1881,
+   "src": "realwaste/Cardboard",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "realwaste/Cardboard/Cardboard_259.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 0,
+   "conf": 0.3764,
+   "src": "realwaste/Cardboard",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "realwaste/Cardboard/Cardboard_271.jpg",
+   "truth": "Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 0,
+   "conf": 0.5682,
+   "src": "realwaste/Cardboard",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "realwaste/Cardboard/Cardboard_28.jpg",
+   "truth": "Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0782,
+   "src": "realwaste/Cardboard",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Cardboard/Cardboard_323.jpg",
+   "truth": "Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.2537,
+   "src": "realwaste/Cardboard",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "realwaste/Cardboard/Cardboard_350.jpg",
+   "truth": "Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.1716,
+   "src": "realwaste/Cardboard",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "realwaste/Cardboard/Cardboard_410.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 0,
+   "conf": 0.4609,
+   "src": "realwaste/Cardboard",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "realwaste/Cardboard/Cardboard_45.jpg",
+   "truth": "Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0606,
+   "src": "realwaste/Cardboard",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Cardboard/Cardboard_454.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 0,
+   "conf": 0.3789,
+   "src": "realwaste/Cardboard",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "realwaste/Cardboard/Cardboard_47.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.1966,
+   "src": "realwaste/Cardboard",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "realwaste/Cardboard/Cardboard_60.jpg",
+   "truth": "Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.1135,
+   "src": "realwaste/Cardboard",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Cardboard/Cardboard_85.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.2278,
+   "src": "realwaste/Cardboard",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "realwaste/Glass/Glass_126.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.2615,
+   "src": "realwaste/Glass",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "realwaste/Glass/Glass_145.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.1724,
+   "src": "realwaste/Glass",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "realwaste/Glass/Glass_181.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.047,
+   "src": "realwaste/Glass",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Glass/Glass_199.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.0587,
+   "src": "realwaste/Glass",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Glass/Glass_238.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.2832,
+   "src": "realwaste/Glass",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "realwaste/Glass/Glass_247.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.1037,
+   "src": "realwaste/Glass",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Glass/Glass_268.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 0,
+   "conf": 0.6152,
+   "src": "realwaste/Glass",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "realwaste/Glass/Glass_279.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.335,
+   "src": "realwaste/Glass",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Glass/Glass_286.jpg",
+   "truth": "Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.3356,
+   "src": "realwaste/Glass",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "realwaste/Glass/Glass_290.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 0,
+   "conf": 0.5217,
+   "src": "realwaste/Glass",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "realwaste/Glass/Glass_307.jpg",
+   "truth": "Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0311,
+   "src": "realwaste/Glass",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Glass/Glass_349.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 0,
+   "conf": 0.4147,
+   "src": "realwaste/Glass",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "realwaste/Glass/Glass_365.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 0,
+   "conf": 0.4649,
+   "src": "realwaste/Glass",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "realwaste/Glass/Glass_407.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.0469,
+   "src": "realwaste/Glass",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Glass/Glass_72.jpg",
+   "truth": "Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.1828,
+   "src": "realwaste/Glass",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "realwaste/Metal/Metal_119.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.2247,
+   "src": "realwaste/Metal",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "realwaste/Metal/Metal_122.jpg",
+   "truth": "Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.208,
+   "src": "realwaste/Metal",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "realwaste/Metal/Metal_241.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 0,
+   "conf": 0.5534,
+   "src": "realwaste/Metal",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "realwaste/Metal/Metal_276.jpg",
+   "truth": "Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 0,
+   "conf": 0.3655,
+   "src": "realwaste/Metal",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "realwaste/Metal/Metal_292.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 0,
+   "conf": 0.4432,
+   "src": "realwaste/Metal",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "realwaste/Metal/Metal_32.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 0,
+   "conf": 0.4215,
+   "src": "realwaste/Metal",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "realwaste/Metal/Metal_344.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.1962,
+   "src": "realwaste/Metal",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "realwaste/Metal/Metal_358.jpg",
+   "truth": "Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0804,
+   "src": "realwaste/Metal",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Metal/Metal_402.jpg",
+   "truth": "Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.1286,
+   "src": "realwaste/Metal",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Metal/Metal_501.jpg",
+   "truth": "Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.072,
+   "src": "realwaste/Metal",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Metal/Metal_604.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.0592,
+   "src": "realwaste/Metal",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Metal/Metal_648.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.1374,
+   "src": "realwaste/Metal",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "realwaste/Metal/Metal_683.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.2784,
+   "src": "realwaste/Metal",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "realwaste/Metal/Metal_722.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.1692,
+   "src": "realwaste/Metal",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "realwaste/Metal/Metal_730.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 0,
+   "conf": 0.4525,
+   "src": "realwaste/Metal",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "realwaste/Paper/Paper_165.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.173,
+   "src": "realwaste/Paper",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "realwaste/Paper/Paper_231.jpg",
+   "truth": "Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 0,
+   "conf": 0.6547,
+   "src": "realwaste/Paper",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "realwaste/Paper/Paper_272.jpg",
+   "truth": "Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.171,
+   "src": "realwaste/Paper",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "realwaste/Paper/Paper_277.jpg",
+   "truth": "Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.2658,
+   "src": "realwaste/Paper",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "realwaste/Paper/Paper_280.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.1443,
+   "src": "realwaste/Paper",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "realwaste/Paper/Paper_31.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.0805,
+   "src": "realwaste/Paper",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Paper/Paper_321.jpg",
+   "truth": "Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 0,
+   "conf": 0.4905,
+   "src": "realwaste/Paper",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "realwaste/Paper/Paper_39.jpg",
+   "truth": "Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.1537,
+   "src": "realwaste/Paper",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "realwaste/Paper/Paper_414.jpg",
+   "truth": "Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 0,
+   "conf": 0.4325,
+   "src": "realwaste/Paper",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "realwaste/Paper/Paper_429.jpg",
+   "truth": "Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.1989,
+   "src": "realwaste/Paper",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "realwaste/Paper/Paper_472.jpg",
+   "truth": "Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.1935,
+   "src": "realwaste/Paper",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "realwaste/Paper/Paper_473.jpg",
+   "truth": "Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 0,
+   "conf": 0.5864,
+   "src": "realwaste/Paper",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "realwaste/Paper/Paper_57.jpg",
+   "truth": "Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 0,
+   "conf": 0.3664,
+   "src": "realwaste/Paper",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "realwaste/Paper/Paper_92.jpg",
+   "truth": "Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.1047,
+   "src": "realwaste/Paper",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Paper/Paper_98.jpg",
+   "truth": "Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 0,
+   "conf": 0.4989,
+   "src": "realwaste/Paper",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "realwaste/Plastic/Plastic_102.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 0,
+   "conf": 0.4993,
+   "src": "realwaste/Plastic",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "realwaste/Plastic/Plastic_137.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.2222,
+   "src": "realwaste/Plastic",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "realwaste/Plastic/Plastic_373.jpg",
+   "truth": "Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0341,
+   "src": "realwaste/Plastic",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Plastic/Plastic_378.jpg",
+   "truth": "Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0496,
+   "src": "realwaste/Plastic",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Plastic/Plastic_436.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 0,
+   "conf": 0.6636,
+   "src": "realwaste/Plastic",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "realwaste/Plastic/Plastic_52.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.19,
+   "src": "realwaste/Plastic",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Plastic/Plastic_596.jpg",
+   "truth": "Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.1769,
+   "src": "realwaste/Plastic",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Plastic/Plastic_597.jpg",
+   "truth": "Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0295,
+   "src": "realwaste/Plastic",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Plastic/Plastic_610.jpg",
+   "truth": "Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0236,
+   "src": "realwaste/Plastic",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Plastic/Plastic_637.jpg",
+   "truth": "Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0429,
+   "src": "realwaste/Plastic",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Plastic/Plastic_656.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 0,
+   "conf": 0.3771,
+   "src": "realwaste/Plastic",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "realwaste/Plastic/Plastic_665.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 0,
+   "conf": 0.4053,
+   "src": "realwaste/Plastic",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "realwaste/Plastic/Plastic_699.jpg",
+   "truth": "Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.303,
+   "src": "realwaste/Plastic",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "realwaste/Plastic/Plastic_747.jpg",
+   "truth": "Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0285,
+   "src": "realwaste/Plastic",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Plastic/Plastic_810.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.1559,
+   "src": "realwaste/Plastic",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "trashnet/cardboard/cardboard157.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 0,
+   "conf": 0.3638,
+   "src": "trashnet/cardboard",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "trashnet/cardboard/cardboard16.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.2104,
+   "src": "trashnet/cardboard",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "trashnet/cardboard/cardboard288.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 0,
+   "conf": 0.7103,
+   "src": "trashnet/cardboard",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "trashnet/cardboard/cardboard297.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 0,
+   "conf": 0.6646,
+   "src": "trashnet/cardboard",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "trashnet/cardboard/cardboard299.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.3449,
+   "src": "trashnet/cardboard",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "trashnet/cardboard/cardboard301.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.1346,
+   "src": "trashnet/cardboard",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "trashnet/cardboard/cardboard330.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 0,
+   "conf": 0.5286,
+   "src": "trashnet/cardboard",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "trashnet/cardboard/cardboard349.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 0,
+   "conf": 0.4326,
+   "src": "trashnet/cardboard",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "trashnet/cardboard/cardboard361.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.2071,
+   "src": "trashnet/cardboard",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "trashnet/cardboard/cardboard388.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 0,
+   "conf": 0.628,
+   "src": "trashnet/cardboard",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "trashnet/cardboard/cardboard399.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.2991,
+   "src": "trashnet/cardboard",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "trashnet/cardboard/cardboard4.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.1551,
+   "src": "trashnet/cardboard",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/cardboard/cardboard47.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.1653,
+   "src": "trashnet/cardboard",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "trashnet/cardboard/cardboard76.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.3068,
+   "src": "trashnet/cardboard",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "trashnet/cardboard/cardboard98.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.0848,
+   "src": "trashnet/cardboard",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/glass/glass126.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 0,
+   "conf": 0.3693,
+   "src": "trashnet/glass",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "trashnet/glass/glass136.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 0,
+   "conf": 0.3738,
+   "src": "trashnet/glass",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "trashnet/glass/glass137.jpg",
+   "truth": "Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.1072,
+   "src": "trashnet/glass",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/glass/glass163.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.2382,
+   "src": "trashnet/glass",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/glass/glass227.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 0,
+   "conf": 0.4272,
+   "src": "trashnet/glass",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "trashnet/glass/glass263.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 0,
+   "conf": 0.3568,
+   "src": "trashnet/glass",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "trashnet/glass/glass27.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.2843,
+   "src": "trashnet/glass",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "trashnet/glass/glass37.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 0,
+   "conf": 0.3787,
+   "src": "trashnet/glass",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "trashnet/glass/glass375.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 0,
+   "conf": 0.4595,
+   "src": "trashnet/glass",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "trashnet/glass/glass412.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 0,
+   "conf": 0.3937,
+   "src": "trashnet/glass",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "trashnet/glass/glass424.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.3122,
+   "src": "trashnet/glass",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "trashnet/glass/glass43.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 0,
+   "conf": 0.4061,
+   "src": "trashnet/glass",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "trashnet/glass/glass488.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.0779,
+   "src": "trashnet/glass",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/glass/glass493.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.2747,
+   "src": "trashnet/glass",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/glass/glass9.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 0,
+   "conf": 0.4521,
+   "src": "trashnet/glass",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "trashnet/metal/metal105.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 0,
+   "conf": 0.4727,
+   "src": "trashnet/metal",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "trashnet/metal/metal11.jpg",
+   "truth": "Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0337,
+   "src": "trashnet/metal",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/metal/metal14.jpg",
+   "truth": "Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.2147,
+   "src": "trashnet/metal",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "trashnet/metal/metal160.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.0774,
+   "src": "trashnet/metal",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/metal/metal198.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.0731,
+   "src": "trashnet/metal",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/metal/metal201.jpg",
+   "truth": "Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0327,
+   "src": "trashnet/metal",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/metal/metal235.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.095,
+   "src": "trashnet/metal",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/metal/metal323.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.2337,
+   "src": "trashnet/metal",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "trashnet/metal/metal34.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.338,
+   "src": "trashnet/metal",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "trashnet/metal/metal355.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.1964,
+   "src": "trashnet/metal",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "trashnet/metal/metal37.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.202,
+   "src": "trashnet/metal",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/metal/metal384.jpg",
+   "truth": "Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.181,
+   "src": "trashnet/metal",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "trashnet/metal/metal398.jpg",
+   "truth": "Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0193,
+   "src": "trashnet/metal",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/metal/metal58.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.0574,
+   "src": "trashnet/metal",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/metal/metal62.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.2399,
+   "src": "trashnet/metal",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "trashnet/paper/paper12.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.2198,
+   "src": "trashnet/paper",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "trashnet/paper/paper124.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.271,
+   "src": "trashnet/paper",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "trashnet/paper/paper183.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.0378,
+   "src": "trashnet/paper",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/paper/paper185.jpg",
+   "truth": "Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0985,
+   "src": "trashnet/paper",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "trashnet/paper/paper221.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.1597,
+   "src": "trashnet/paper",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/paper/paper235.jpg",
+   "truth": "Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.157,
+   "src": "trashnet/paper",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "trashnet/paper/paper248.jpg",
+   "truth": "Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 0,
+   "conf": 0.5626,
+   "src": "trashnet/paper",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "trashnet/paper/paper346.jpg",
+   "truth": "Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.1442,
+   "src": "trashnet/paper",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/paper/paper367.jpg",
+   "truth": "Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0491,
+   "src": "trashnet/paper",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/paper/paper405.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.036,
+   "src": "trashnet/paper",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/paper/paper406.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.0808,
+   "src": "trashnet/paper",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/paper/paper475.jpg",
+   "truth": "Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0953,
+   "src": "trashnet/paper",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/paper/paper513.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.0283,
+   "src": "trashnet/paper",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/paper/paper535.jpg",
+   "truth": "Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.1016,
+   "src": "trashnet/paper",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/paper/paper98.jpg",
+   "truth": "Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.1178,
+   "src": "trashnet/paper",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/plastic/plastic116.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 0,
+   "conf": 0.6048,
+   "src": "trashnet/plastic",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "trashnet/plastic/plastic163.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.0918,
+   "src": "trashnet/plastic",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/plastic/plastic17.jpg",
+   "truth": "Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0441,
+   "src": "trashnet/plastic",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/plastic/plastic183.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.3366,
+   "src": "trashnet/plastic",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "trashnet/plastic/plastic226.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.2539,
+   "src": "trashnet/plastic",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "trashnet/plastic/plastic259.jpg",
+   "truth": "Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.1712,
+   "src": "trashnet/plastic",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "trashnet/plastic/plastic283.jpg",
+   "truth": "Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.032,
+   "src": "trashnet/plastic",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/plastic/plastic290.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.0377,
+   "src": "trashnet/plastic",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/plastic/plastic307.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.0803,
+   "src": "trashnet/plastic",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/plastic/plastic328.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.3499,
+   "src": "trashnet/plastic",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "trashnet/plastic/plastic342.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 0,
+   "conf": 0.415,
+   "src": "trashnet/plastic",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "trashnet/plastic/plastic371.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.213,
+   "src": "trashnet/plastic",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "trashnet/plastic/plastic38.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 0,
+   "conf": 0.6669,
+   "src": "trashnet/plastic",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "trashnet/plastic/plastic398.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.1093,
+   "src": "trashnet/plastic",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/plastic/plastic52.jpg",
+   "truth": "Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.1223,
+   "src": "trashnet/plastic",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_101.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0829,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_104.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.1459,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_105.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.1199,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_116.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 0,
+   "conf": 0.6017,
+   "src": "realwaste/Food Organics",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_119.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0536,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_137.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.06,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_191.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.1816,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_200.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0747,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_214.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0463,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_216.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0564,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_228.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.135,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_23.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.205,
+   "src": "realwaste/Food Organics",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_237.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 0,
+   "conf": 0.3719,
+   "src": "realwaste/Food Organics",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_244.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0756,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_247.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0228,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_265.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.043,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_298.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 0,
+   "conf": 0.4866,
+   "src": "realwaste/Food Organics",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_299.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.3495,
+   "src": "realwaste/Food Organics",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_303.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.3286,
+   "src": "realwaste/Food Organics",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_327.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.124,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_331.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0433,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_344.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0688,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_345.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.1396,
+   "src": "realwaste/Food Organics",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_346.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0894,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_36.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 0,
+   "conf": 0.4278,
+   "src": "realwaste/Food Organics",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_363.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.3163,
+   "src": "realwaste/Food Organics",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_382.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.1254,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_394.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.1175,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_395.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.2173,
+   "src": "realwaste/Food Organics",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_397.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0624,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_42.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0327,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_44.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0409,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_45.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 0,
+   "conf": 0.4134,
+   "src": "realwaste/Food Organics",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_55.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.1362,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_56.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.1896,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_61.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0333,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_8.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0447,
+   "src": "realwaste/Food Organics",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Food Organics/Food Organics_97.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.1154,
+   "src": "realwaste/Food Organics",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_105.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0415,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_12.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0441,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_137.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0133,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_14.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0383,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_148.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0427,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_164.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.028,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_169.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0476,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_18.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0697,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_183.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0294,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_184.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0862,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_185.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.1233,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_189.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.053,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_192.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0212,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_214.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.1159,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_232.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0211,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_246.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0503,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_249.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0734,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_264.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0441,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_268.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.31,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_292.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0412,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_309.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.1991,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_311.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0405,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_349.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0388,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_380.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0878,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_392.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.1135,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_400.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0379,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_407.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0278,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_41.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0487,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_435.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0386,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_50.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0392,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_56.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0805,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_57.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0402,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_67.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0236,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_69.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0169,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_89.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0849,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_90.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0293,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Vegetation/Vegetation_99.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0228,
+   "src": "realwaste/Vegetation",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Textile Trash/Textile Trash_126.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.1302,
+   "src": "realwaste/Textile Trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Textile Trash/Textile Trash_144.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0443,
+   "src": "realwaste/Textile Trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Textile Trash/Textile Trash_147.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.046,
+   "src": "realwaste/Textile Trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Textile Trash/Textile Trash_174.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0259,
+   "src": "realwaste/Textile Trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Textile Trash/Textile Trash_189.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.195,
+   "src": "realwaste/Textile Trash",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "realwaste/Textile Trash/Textile Trash_205.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0335,
+   "src": "realwaste/Textile Trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Textile Trash/Textile Trash_213.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.0588,
+   "src": "realwaste/Textile Trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Textile Trash/Textile Trash_219.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.2987,
+   "src": "realwaste/Textile Trash",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "realwaste/Textile Trash/Textile Trash_221.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0444,
+   "src": "realwaste/Textile Trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Textile Trash/Textile Trash_236.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.2187,
+   "src": "realwaste/Textile Trash",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "realwaste/Textile Trash/Textile Trash_240.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.1123,
+   "src": "realwaste/Textile Trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Textile Trash/Textile Trash_255.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0767,
+   "src": "realwaste/Textile Trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Textile Trash/Textile Trash_260.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.056,
+   "src": "realwaste/Textile Trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Textile Trash/Textile Trash_3.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0929,
+   "src": "realwaste/Textile Trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Textile Trash/Textile Trash_303.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0611,
+   "src": "realwaste/Textile Trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Textile Trash/Textile Trash_309.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.057,
+   "src": "realwaste/Textile Trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Textile Trash/Textile Trash_43.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.069,
+   "src": "realwaste/Textile Trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Textile Trash/Textile Trash_48.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.1062,
+   "src": "realwaste/Textile Trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Textile Trash/Textile Trash_54.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0451,
+   "src": "realwaste/Textile Trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Textile Trash/Textile Trash_55.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0491,
+   "src": "realwaste/Textile Trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Textile Trash/Textile Trash_72.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0908,
+   "src": "realwaste/Textile Trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Textile Trash/Textile Trash_79.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0792,
+   "src": "realwaste/Textile Trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Textile Trash/Textile Trash_84.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0909,
+   "src": "realwaste/Textile Trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Textile Trash/Textile Trash_87.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.1194,
+   "src": "realwaste/Textile Trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Textile Trash/Textile Trash_89.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.3018,
+   "src": "realwaste/Textile Trash",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "realwaste/Miscellaneous Trash/Miscellaneous Trash_10.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0309,
+   "src": "realwaste/Miscellaneous Trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Miscellaneous Trash/Miscellaneous Trash_100.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.036,
+   "src": "realwaste/Miscellaneous Trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Miscellaneous Trash/Miscellaneous Trash_107.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0182,
+   "src": "realwaste/Miscellaneous Trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Miscellaneous Trash/Miscellaneous Trash_119.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.0256,
+   "src": "realwaste/Miscellaneous Trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Miscellaneous Trash/Miscellaneous Trash_138.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.314,
+   "src": "realwaste/Miscellaneous Trash",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "realwaste/Miscellaneous Trash/Miscellaneous Trash_139.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0572,
+   "src": "realwaste/Miscellaneous Trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Miscellaneous Trash/Miscellaneous Trash_199.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.1163,
+   "src": "realwaste/Miscellaneous Trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Miscellaneous Trash/Miscellaneous Trash_209.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.3023,
+   "src": "realwaste/Miscellaneous Trash",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "realwaste/Miscellaneous Trash/Miscellaneous Trash_226.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0224,
+   "src": "realwaste/Miscellaneous Trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Miscellaneous Trash/Miscellaneous Trash_231.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0259,
+   "src": "realwaste/Miscellaneous Trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Miscellaneous Trash/Miscellaneous Trash_25.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0262,
+   "src": "realwaste/Miscellaneous Trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Miscellaneous Trash/Miscellaneous Trash_254.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.0534,
+   "src": "realwaste/Miscellaneous Trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Miscellaneous Trash/Miscellaneous Trash_278.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.012,
+   "src": "realwaste/Miscellaneous Trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Miscellaneous Trash/Miscellaneous Trash_282.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0211,
+   "src": "realwaste/Miscellaneous Trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Miscellaneous Trash/Miscellaneous Trash_296.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.3026,
+   "src": "realwaste/Miscellaneous Trash",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "realwaste/Miscellaneous Trash/Miscellaneous Trash_312.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0282,
+   "src": "realwaste/Miscellaneous Trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Miscellaneous Trash/Miscellaneous Trash_324.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.1312,
+   "src": "realwaste/Miscellaneous Trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Miscellaneous Trash/Miscellaneous Trash_329.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.152,
+   "src": "realwaste/Miscellaneous Trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Miscellaneous Trash/Miscellaneous Trash_350.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.0671,
+   "src": "realwaste/Miscellaneous Trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Miscellaneous Trash/Miscellaneous Trash_45.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0998,
+   "src": "realwaste/Miscellaneous Trash",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "realwaste/Miscellaneous Trash/Miscellaneous Trash_46.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0276,
+   "src": "realwaste/Miscellaneous Trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Miscellaneous Trash/Miscellaneous Trash_473.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.0588,
+   "src": "realwaste/Miscellaneous Trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Miscellaneous Trash/Miscellaneous Trash_48.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0747,
+   "src": "realwaste/Miscellaneous Trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "realwaste/Miscellaneous Trash/Miscellaneous Trash_92.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.2558,
+   "src": "realwaste/Miscellaneous Trash",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "realwaste/Miscellaneous Trash/Miscellaneous Trash_97.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.0774,
+   "src": "realwaste/Miscellaneous Trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/trash/trash1.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.1504,
+   "src": "trashnet/trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/trash/trash10.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.1157,
+   "src": "trashnet/trash",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "trashnet/trash/trash101.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.337,
+   "src": "trashnet/trash",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "trashnet/trash/trash105.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.3199,
+   "src": "trashnet/trash",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "trashnet/trash/trash16.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.1279,
+   "src": "trashnet/trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/trash/trash2.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.2718,
+   "src": "trashnet/trash",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "trashnet/trash/trash24.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 0,
+   "conf": 0.4726,
+   "src": "trashnet/trash",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "trashnet/trash/trash26.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 0,
+   "conf": 0.5155,
+   "src": "trashnet/trash",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "trashnet/trash/trash32.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.0841,
+   "src": "trashnet/trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/trash/trash34.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.3432,
+   "src": "trashnet/trash",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "trashnet/trash/trash35.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.2277,
+   "src": "trashnet/trash",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "trashnet/trash/trash45.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.272,
+   "src": "trashnet/trash",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "trashnet/trash/trash47.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 0,
+   "conf": 0.4487,
+   "src": "trashnet/trash",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "trashnet/trash/trash5.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 0,
+   "conf": 0.7166,
+   "src": "trashnet/trash",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "trashnet/trash/trash51.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.3194,
+   "src": "trashnet/trash",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "trashnet/trash/trash57.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.2328,
+   "src": "trashnet/trash",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "trashnet/trash/trash59.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.2397,
+   "src": "trashnet/trash",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "trashnet/trash/trash60.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 0,
+   "conf": 0.5014,
+   "src": "trashnet/trash",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "trashnet/trash/trash63.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 0,
+   "conf": 0.7702,
+   "src": "trashnet/trash",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "trashnet/trash/trash65.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 1,
+   "conf": 0.1437,
+   "src": "trashnet/trash",
+   "top1": "UNMAPPED"
+  },
+  {
+   "file": "trashnet/trash/trash70.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.3112,
+   "src": "trashnet/trash",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "trashnet/trash/trash73.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 0,
+   "conf": 0.7826,
+   "src": "trashnet/trash",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "trashnet/trash/trash87.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.297,
+   "src": "trashnet/trash",
+   "top1": "Recyclable"
+  },
+  {
+   "file": "trashnet/trash/trash9.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Non-Recyclable",
+   "best": "Non-Recyclable",
+   "low": 0,
+   "conf": 0.5942,
+   "src": "trashnet/trash",
+   "top1": "Non-Recyclable"
+  },
+  {
+   "file": "trashnet/trash/trash92.jpg",
+   "truth": "Non-Recyclable",
+   "pred": "Recyclable",
+   "best": "Recyclable",
+   "low": 1,
+   "conf": 0.0299,
+   "src": "trashnet/trash",
+   "top1": "UNMAPPED"
+  }
+ ]
+}

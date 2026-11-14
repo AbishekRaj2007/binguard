@@ -1,0 +1,28 @@
+{
+  "kind": "clip_image",
+  "clip_id": "mobileclip2_s2",
+  "open_clip": [
+    "MobileCLIP2-S2",
+    "dfndr2b"
+  ],
+  "precision": "fp32",
+  "embedding_dim": 512,
+  "logit_scale": 55.869911193847656,
+  "preprocess": {
+    "resize": 256,
+    "crop": 256,
+    "mean": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "std": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "interpolation": "bilinear"
+  },
+  "delegated_pct": 85.63,
+  "cosine_vs_eager": 1.0
+}

@@ -1,0 +1,5 @@
+.venv
+outputs
+wheels
+.git
+**/__pycache__

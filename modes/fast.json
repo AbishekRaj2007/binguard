@@ -1,0 +1,8 @@
+{
+  "name": "fast",
+  "description": "Fast / safe fallback: MobileNetV2 INT8 + ontology mapper (the original Dry-Bin Guard pipeline). ~2 ms on a laptop, 3.76 MB.",
+  "views": ["orig"],
+  "branches": [
+    {"kind": "imagenet", "models": [{"pte": "models/mobilenet_v2_int8.pte"}]}
+  ]
+}

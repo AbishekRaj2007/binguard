@@ -1,0 +1,34 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+# Outputs (regenerate with `python tasks.py demo`)
+outputs/
+# Offline wheels for the Pi (large; regenerate with scripts/download_wheels.sh)
+wheels/
+# Caches / OS junk
+.cache/
+.DS_Store
+Thumbs.db
+*.log
+# keep the exported models!
+!models/*.pte
+
+# Benchmark datasets (download with scripts/download_benchmark.py)
+benchmarks/data/
+benchmarks/cache/
+
+# >100 MB: not committed (GitHub limit). Re-create with: python scripts/export.py --model resnet50
+models/resnet50_fp32.pte
+# collapsed INT8 exports (kept out; see sidecar .json + LEADERBOARD) and large non-recommended models
+models/efficientnet_b0_int8.pte
+models/mobileclip2_s0_int8.pte
+models/resnet18_fp32.pte
+models/mobileclip_s1_fp32.pte
+models/mobileclip2_s2_fp32.pte
+
+# C++ runner build output
+cpp/build/

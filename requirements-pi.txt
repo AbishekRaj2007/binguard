@@ -1,0 +1,11 @@
+# Raspberry Pi 5 requirements (64-bit Raspberry Pi OS, aarch64, Python 3.11/3.12/3.13).
+# Inference only: no torchvision needed (export happens on the laptop).
+# IMPORTANT: PyPI's torch aarch64 wheel is a CUDA build (~480 MB + several GB of nvidia-* packages).
+# The PyTorch CPU index below provides torch==2.15.0+cpu for aarch64 (~150 MB, no CUDA).
+--extra-index-url https://download.pytorch.org/whl/cpu
+executorch==1.6.0
+torch==2.15.0
+torchao==0.18.0
+numpy==2.4.6
+pillow==13.0.0
+pytest==9.2.0

@@ -1,0 +1,28 @@
+{
+  "kind": "clip_image",
+  "clip_id": "mobileclip_s1",
+  "open_clip": [
+    "MobileCLIP-S1",
+    "datacompdr"
+  ],
+  "precision": "fp32",
+  "embedding_dim": 512,
+  "logit_scale": 64.25018310546875,
+  "preprocess": {
+    "resize": 256,
+    "crop": 256,
+    "mean": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "std": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "interpolation": "bilinear"
+  },
+  "delegated_pct": 84.78,
+  "cosine_vs_eager": 1.0
+}

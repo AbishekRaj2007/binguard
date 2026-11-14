@@ -1,0 +1,7 @@
+# Raspberry Pi OS stand-in: Debian Bookworm, Python 3.11, linux/arm64 (aarch64).
+# Build & run with:  bash docker/smoke_test.sh
+FROM --platform=linux/arm64 python:3.11-slim-bookworm
+WORKDIR /app
+COPY . /app
+RUN bash pi/setup_pi.sh
+CMD ["bash", "-c", ".venv/bin/python tasks.py test && .venv/bin/python tasks.py demo && cat outputs/demo/results.md | head -40"]

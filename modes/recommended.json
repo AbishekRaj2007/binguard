@@ -1,0 +1,9 @@
+{
+  "name": "recommended",
+  "description": "Most accurate configuration on the honest TEST split that fits the Pi 5 budget under the stated assumption (Pi 5 = 5 x CI ARM64 latency): ResNet-50 V2 INT8 (XNNPACK) + ontology mapper summing over all ImageNet classes. Mean TEST accuracy 83.8% (Wet/Dry 91.3%, Recyclable 76.3%). See benchmarks/LEADERBOARD.md.",
+  "top_k": 1000,
+  "views": ["orig"],
+  "branches": [
+    {"kind": "imagenet", "models": [{"pte": "models/resnet50_int8.pte"}]}
+  ]
+}

@@ -1,0 +1,19 @@
+{
+ "name": "resnet18_int8_all",
+ "description": "ResNet-18 INT8 (our export)",
+ "top_k": 1000,
+ "views": [
+  "orig"
+ ],
+ "branches": [
+  {
+   "kind": "imagenet",
+   "weight": 1.0,
+   "models": [
+    {
+     "pte": "models/resnet18_int8.pte"
+    }
+   ]
+  }
+ ]
+}

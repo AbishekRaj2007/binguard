@@ -1,0 +1,301 @@
+filename,label,dataset,source_class
+realwaste/Cardboard/Cardboard_1.jpg,Recyclable,realwaste,Cardboard
+realwaste/Cardboard/Cardboard_115.jpg,Recyclable,realwaste,Cardboard
+realwaste/Cardboard/Cardboard_160.jpg,Recyclable,realwaste,Cardboard
+realwaste/Cardboard/Cardboard_203.jpg,Recyclable,realwaste,Cardboard
+realwaste/Cardboard/Cardboard_210.jpg,Recyclable,realwaste,Cardboard
+realwaste/Cardboard/Cardboard_214.jpg,Recyclable,realwaste,Cardboard
+realwaste/Cardboard/Cardboard_226.jpg,Recyclable,realwaste,Cardboard
+realwaste/Cardboard/Cardboard_260.jpg,Recyclable,realwaste,Cardboard
+realwaste/Cardboard/Cardboard_268.jpg,Recyclable,realwaste,Cardboard
+realwaste/Cardboard/Cardboard_269.jpg,Recyclable,realwaste,Cardboard
+realwaste/Cardboard/Cardboard_388.jpg,Recyclable,realwaste,Cardboard
+realwaste/Cardboard/Cardboard_415.jpg,Recyclable,realwaste,Cardboard
+realwaste/Cardboard/Cardboard_63.jpg,Recyclable,realwaste,Cardboard
+realwaste/Cardboard/Cardboard_90.jpg,Recyclable,realwaste,Cardboard
+realwaste/Cardboard/Cardboard_98.jpg,Recyclable,realwaste,Cardboard
+realwaste/Glass/Glass_150.jpg,Recyclable,realwaste,Glass
+realwaste/Glass/Glass_172.jpg,Recyclable,realwaste,Glass
+realwaste/Glass/Glass_178.jpg,Recyclable,realwaste,Glass
+realwaste/Glass/Glass_187.jpg,Recyclable,realwaste,Glass
+realwaste/Glass/Glass_193.jpg,Recyclable,realwaste,Glass
+realwaste/Glass/Glass_213.jpg,Recyclable,realwaste,Glass
+realwaste/Glass/Glass_226.jpg,Recyclable,realwaste,Glass
+realwaste/Glass/Glass_270.jpg,Recyclable,realwaste,Glass
+realwaste/Glass/Glass_328.jpg,Recyclable,realwaste,Glass
+realwaste/Glass/Glass_410.jpg,Recyclable,realwaste,Glass
+realwaste/Glass/Glass_413.jpg,Recyclable,realwaste,Glass
+realwaste/Glass/Glass_420.jpg,Recyclable,realwaste,Glass
+realwaste/Glass/Glass_47.jpg,Recyclable,realwaste,Glass
+realwaste/Glass/Glass_67.jpg,Recyclable,realwaste,Glass
+realwaste/Glass/Glass_69.jpg,Recyclable,realwaste,Glass
+realwaste/Metal/Metal_128.jpg,Recyclable,realwaste,Metal
+realwaste/Metal/Metal_153.jpg,Recyclable,realwaste,Metal
+realwaste/Metal/Metal_271.jpg,Recyclable,realwaste,Metal
+realwaste/Metal/Metal_33.jpg,Recyclable,realwaste,Metal
+realwaste/Metal/Metal_339.jpg,Recyclable,realwaste,Metal
+realwaste/Metal/Metal_400.jpg,Recyclable,realwaste,Metal
+realwaste/Metal/Metal_415.jpg,Recyclable,realwaste,Metal
+realwaste/Metal/Metal_462.jpg,Recyclable,realwaste,Metal
+realwaste/Metal/Metal_521.jpg,Recyclable,realwaste,Metal
+realwaste/Metal/Metal_591.jpg,Recyclable,realwaste,Metal
+realwaste/Metal/Metal_605.jpg,Recyclable,realwaste,Metal
+realwaste/Metal/Metal_641.jpg,Recyclable,realwaste,Metal
+realwaste/Metal/Metal_664.jpg,Recyclable,realwaste,Metal
+realwaste/Metal/Metal_763.jpg,Recyclable,realwaste,Metal
+realwaste/Metal/Metal_90.jpg,Recyclable,realwaste,Metal
+realwaste/Paper/Paper_159.jpg,Recyclable,realwaste,Paper
+realwaste/Paper/Paper_162.jpg,Recyclable,realwaste,Paper
+realwaste/Paper/Paper_175.jpg,Recyclable,realwaste,Paper
+realwaste/Paper/Paper_194.jpg,Recyclable,realwaste,Paper
+realwaste/Paper/Paper_209.jpg,Recyclable,realwaste,Paper
+realwaste/Paper/Paper_213.jpg,Recyclable,realwaste,Paper
+realwaste/Paper/Paper_224.jpg,Recyclable,realwaste,Paper
+realwaste/Paper/Paper_253.jpg,Recyclable,realwaste,Paper
+realwaste/Paper/Paper_309.jpg,Recyclable,realwaste,Paper
+realwaste/Paper/Paper_327.jpg,Recyclable,realwaste,Paper
+realwaste/Paper/Paper_34.jpg,Recyclable,realwaste,Paper
+realwaste/Paper/Paper_457.jpg,Recyclable,realwaste,Paper
+realwaste/Paper/Paper_484.jpg,Recyclable,realwaste,Paper
+realwaste/Paper/Paper_72.jpg,Recyclable,realwaste,Paper
+realwaste/Paper/Paper_76.jpg,Recyclable,realwaste,Paper
+realwaste/Plastic/Plastic_175.jpg,Recyclable,realwaste,Plastic
+realwaste/Plastic/Plastic_259.jpg,Recyclable,realwaste,Plastic
+realwaste/Plastic/Plastic_286.jpg,Recyclable,realwaste,Plastic
+realwaste/Plastic/Plastic_454.jpg,Recyclable,realwaste,Plastic
+realwaste/Plastic/Plastic_48.jpg,Recyclable,realwaste,Plastic
+realwaste/Plastic/Plastic_690.jpg,Recyclable,realwaste,Plastic
+realwaste/Plastic/Plastic_717.jpg,Recyclable,realwaste,Plastic
+realwaste/Plastic/Plastic_730.jpg,Recyclable,realwaste,Plastic
+realwaste/Plastic/Plastic_797.jpg,Recyclable,realwaste,Plastic
+realwaste/Plastic/Plastic_816.jpg,Recyclable,realwaste,Plastic
+realwaste/Plastic/Plastic_841.jpg,Recyclable,realwaste,Plastic
+realwaste/Plastic/Plastic_853.jpg,Recyclable,realwaste,Plastic
+realwaste/Plastic/Plastic_881.jpg,Recyclable,realwaste,Plastic
+realwaste/Plastic/Plastic_884.jpg,Recyclable,realwaste,Plastic
+realwaste/Plastic/Plastic_912.jpg,Recyclable,realwaste,Plastic
+trashnet/cardboard/cardboard113.jpg,Recyclable,trashnet,cardboard
+trashnet/cardboard/cardboard119.jpg,Recyclable,trashnet,cardboard
+trashnet/cardboard/cardboard122.jpg,Recyclable,trashnet,cardboard
+trashnet/cardboard/cardboard14.jpg,Recyclable,trashnet,cardboard
+trashnet/cardboard/cardboard15.jpg,Recyclable,trashnet,cardboard
+trashnet/cardboard/cardboard154.jpg,Recyclable,trashnet,cardboard
+trashnet/cardboard/cardboard184.jpg,Recyclable,trashnet,cardboard
+trashnet/cardboard/cardboard203.jpg,Recyclable,trashnet,cardboard
+trashnet/cardboard/cardboard216.jpg,Recyclable,trashnet,cardboard
+trashnet/cardboard/cardboard266.jpg,Recyclable,trashnet,cardboard
+trashnet/cardboard/cardboard337.jpg,Recyclable,trashnet,cardboard
+trashnet/cardboard/cardboard369.jpg,Recyclable,trashnet,cardboard
+trashnet/cardboard/cardboard385.jpg,Recyclable,trashnet,cardboard
+trashnet/cardboard/cardboard75.jpg,Recyclable,trashnet,cardboard
+trashnet/cardboard/cardboard89.jpg,Recyclable,trashnet,cardboard
+trashnet/glass/glass108.jpg,Recyclable,trashnet,glass
+trashnet/glass/glass210.jpg,Recyclable,trashnet,glass
+trashnet/glass/glass23.jpg,Recyclable,trashnet,glass
+trashnet/glass/glass245.jpg,Recyclable,trashnet,glass
+trashnet/glass/glass287.jpg,Recyclable,trashnet,glass
+trashnet/glass/glass296.jpg,Recyclable,trashnet,glass
+trashnet/glass/glass335.jpg,Recyclable,trashnet,glass
+trashnet/glass/glass354.jpg,Recyclable,trashnet,glass
+trashnet/glass/glass394.jpg,Recyclable,trashnet,glass
+trashnet/glass/glass420.jpg,Recyclable,trashnet,glass
+trashnet/glass/glass443.jpg,Recyclable,trashnet,glass
+trashnet/glass/glass455.jpg,Recyclable,trashnet,glass
+trashnet/glass/glass464.jpg,Recyclable,trashnet,glass
+trashnet/glass/glass467.jpg,Recyclable,trashnet,glass
+trashnet/glass/glass77.jpg,Recyclable,trashnet,glass
+trashnet/metal/metal119.jpg,Recyclable,trashnet,metal
+trashnet/metal/metal122.jpg,Recyclable,trashnet,metal
+trashnet/metal/metal126.jpg,Recyclable,trashnet,metal
+trashnet/metal/metal184.jpg,Recyclable,trashnet,metal
+trashnet/metal/metal196.jpg,Recyclable,trashnet,metal
+trashnet/metal/metal208.jpg,Recyclable,trashnet,metal
+trashnet/metal/metal229.jpg,Recyclable,trashnet,metal
+trashnet/metal/metal234.jpg,Recyclable,trashnet,metal
+trashnet/metal/metal251.jpg,Recyclable,trashnet,metal
+trashnet/metal/metal369.jpg,Recyclable,trashnet,metal
+trashnet/metal/metal386.jpg,Recyclable,trashnet,metal
+trashnet/metal/metal392.jpg,Recyclable,trashnet,metal
+trashnet/metal/metal396.jpg,Recyclable,trashnet,metal
+trashnet/metal/metal74.jpg,Recyclable,trashnet,metal
+trashnet/metal/metal90.jpg,Recyclable,trashnet,metal
+trashnet/paper/paper207.jpg,Recyclable,trashnet,paper
+trashnet/paper/paper231.jpg,Recyclable,trashnet,paper
+trashnet/paper/paper261.jpg,Recyclable,trashnet,paper
+trashnet/paper/paper284.jpg,Recyclable,trashnet,paper
+trashnet/paper/paper32.jpg,Recyclable,trashnet,paper
+trashnet/paper/paper369.jpg,Recyclable,trashnet,paper
+trashnet/paper/paper431.jpg,Recyclable,trashnet,paper
+trashnet/paper/paper474.jpg,Recyclable,trashnet,paper
+trashnet/paper/paper521.jpg,Recyclable,trashnet,paper
+trashnet/paper/paper532.jpg,Recyclable,trashnet,paper
+trashnet/paper/paper548.jpg,Recyclable,trashnet,paper
+trashnet/paper/paper553.jpg,Recyclable,trashnet,paper
+trashnet/paper/paper554.jpg,Recyclable,trashnet,paper
+trashnet/paper/paper71.jpg,Recyclable,trashnet,paper
+trashnet/paper/paper8.jpg,Recyclable,trashnet,paper
+trashnet/plastic/plastic108.jpg,Recyclable,trashnet,plastic
+trashnet/plastic/plastic194.jpg,Recyclable,trashnet,plastic
+trashnet/plastic/plastic249.jpg,Recyclable,trashnet,plastic
+trashnet/plastic/plastic271.jpg,Recyclable,trashnet,plastic
+trashnet/plastic/plastic284.jpg,Recyclable,trashnet,plastic
+trashnet/plastic/plastic286.jpg,Recyclable,trashnet,plastic
+trashnet/plastic/plastic31.jpg,Recyclable,trashnet,plastic
+trashnet/plastic/plastic358.jpg,Recyclable,trashnet,plastic
+trashnet/plastic/plastic376.jpg,Recyclable,trashnet,plastic
+trashnet/plastic/plastic41.jpg,Recyclable,trashnet,plastic
+trashnet/plastic/plastic426.jpg,Recyclable,trashnet,plastic
+trashnet/plastic/plastic456.jpg,Recyclable,trashnet,plastic
+trashnet/plastic/plastic57.jpg,Recyclable,trashnet,plastic
+trashnet/plastic/plastic83.jpg,Recyclable,trashnet,plastic
+trashnet/plastic/plastic99.jpg,Recyclable,trashnet,plastic
+realwaste/Food Organics/Food Organics_126.jpg,Non-Recyclable,realwaste,Food Organics
+realwaste/Food Organics/Food Organics_128.jpg,Non-Recyclable,realwaste,Food Organics
+realwaste/Food Organics/Food Organics_144.jpg,Non-Recyclable,realwaste,Food Organics
+realwaste/Food Organics/Food Organics_157.jpg,Non-Recyclable,realwaste,Food Organics
+realwaste/Food Organics/Food Organics_162.jpg,Non-Recyclable,realwaste,Food Organics
+realwaste/Food Organics/Food Organics_168.jpg,Non-Recyclable,realwaste,Food Organics
+realwaste/Food Organics/Food Organics_169.jpg,Non-Recyclable,realwaste,Food Organics
+realwaste/Food Organics/Food Organics_175.jpg,Non-Recyclable,realwaste,Food Organics
+realwaste/Food Organics/Food Organics_176.jpg,Non-Recyclable,realwaste,Food Organics
+realwaste/Food Organics/Food Organics_19.jpg,Non-Recyclable,realwaste,Food Organics
+realwaste/Food Organics/Food Organics_190.jpg,Non-Recyclable,realwaste,Food Organics
+realwaste/Food Organics/Food Organics_226.jpg,Non-Recyclable,realwaste,Food Organics
+realwaste/Food Organics/Food Organics_230.jpg,Non-Recyclable,realwaste,Food Organics
+realwaste/Food Organics/Food Organics_234.jpg,Non-Recyclable,realwaste,Food Organics
+realwaste/Food Organics/Food Organics_241.jpg,Non-Recyclable,realwaste,Food Organics
+realwaste/Food Organics/Food Organics_267.jpg,Non-Recyclable,realwaste,Food Organics
+realwaste/Food Organics/Food Organics_268.jpg,Non-Recyclable,realwaste,Food Organics
+realwaste/Food Organics/Food Organics_292.jpg,Non-Recyclable,realwaste,Food Organics
+realwaste/Food Organics/Food Organics_294.jpg,Non-Recyclable,realwaste,Food Organics
+realwaste/Food Organics/Food Organics_305.jpg,Non-Recyclable,realwaste,Food Organics
+realwaste/Food Organics/Food Organics_31.jpg,Non-Recyclable,realwaste,Food Organics
+realwaste/Food Organics/Food Organics_317.jpg,Non-Recyclable,realwaste,Food Organics
+realwaste/Food Organics/Food Organics_325.jpg,Non-Recyclable,realwaste,Food Organics
+realwaste/Food Organics/Food Organics_340.jpg,Non-Recyclable,realwaste,Food Organics
+realwaste/Food Organics/Food Organics_343.jpg,Non-Recyclable,realwaste,Food Organics
+realwaste/Food Organics/Food Organics_354.jpg,Non-Recyclable,realwaste,Food Organics
+realwaste/Food Organics/Food Organics_385.jpg,Non-Recyclable,realwaste,Food Organics
+realwaste/Food Organics/Food Organics_391.jpg,Non-Recyclable,realwaste,Food Organics
+realwaste/Food Organics/Food Organics_40.jpg,Non-Recyclable,realwaste,Food Organics
+realwaste/Food Organics/Food Organics_407.jpg,Non-Recyclable,realwaste,Food Organics
+realwaste/Food Organics/Food Organics_47.jpg,Non-Recyclable,realwaste,Food Organics
+realwaste/Food Organics/Food Organics_53.jpg,Non-Recyclable,realwaste,Food Organics
+realwaste/Food Organics/Food Organics_60.jpg,Non-Recyclable,realwaste,Food Organics
+realwaste/Food Organics/Food Organics_66.jpg,Non-Recyclable,realwaste,Food Organics
+realwaste/Food Organics/Food Organics_67.jpg,Non-Recyclable,realwaste,Food Organics
+realwaste/Food Organics/Food Organics_73.jpg,Non-Recyclable,realwaste,Food Organics
+realwaste/Food Organics/Food Organics_79.jpg,Non-Recyclable,realwaste,Food Organics
+realwaste/Food Organics/Food Organics_9.jpg,Non-Recyclable,realwaste,Food Organics
+realwaste/Vegetation/Vegetation_130.jpg,Non-Recyclable,realwaste,Vegetation
+realwaste/Vegetation/Vegetation_132.jpg,Non-Recyclable,realwaste,Vegetation
+realwaste/Vegetation/Vegetation_136.jpg,Non-Recyclable,realwaste,Vegetation
+realwaste/Vegetation/Vegetation_138.jpg,Non-Recyclable,realwaste,Vegetation
+realwaste/Vegetation/Vegetation_154.jpg,Non-Recyclable,realwaste,Vegetation
+realwaste/Vegetation/Vegetation_16.jpg,Non-Recyclable,realwaste,Vegetation
+realwaste/Vegetation/Vegetation_161.jpg,Non-Recyclable,realwaste,Vegetation
+realwaste/Vegetation/Vegetation_197.jpg,Non-Recyclable,realwaste,Vegetation
+realwaste/Vegetation/Vegetation_222.jpg,Non-Recyclable,realwaste,Vegetation
+realwaste/Vegetation/Vegetation_242.jpg,Non-Recyclable,realwaste,Vegetation
+realwaste/Vegetation/Vegetation_247.jpg,Non-Recyclable,realwaste,Vegetation
+realwaste/Vegetation/Vegetation_25.jpg,Non-Recyclable,realwaste,Vegetation
+realwaste/Vegetation/Vegetation_251.jpg,Non-Recyclable,realwaste,Vegetation
+realwaste/Vegetation/Vegetation_256.jpg,Non-Recyclable,realwaste,Vegetation
+realwaste/Vegetation/Vegetation_26.jpg,Non-Recyclable,realwaste,Vegetation
+realwaste/Vegetation/Vegetation_267.jpg,Non-Recyclable,realwaste,Vegetation
+realwaste/Vegetation/Vegetation_287.jpg,Non-Recyclable,realwaste,Vegetation
+realwaste/Vegetation/Vegetation_299.jpg,Non-Recyclable,realwaste,Vegetation
+realwaste/Vegetation/Vegetation_300.jpg,Non-Recyclable,realwaste,Vegetation
+realwaste/Vegetation/Vegetation_326.jpg,Non-Recyclable,realwaste,Vegetation
+realwaste/Vegetation/Vegetation_335.jpg,Non-Recyclable,realwaste,Vegetation
+realwaste/Vegetation/Vegetation_353.jpg,Non-Recyclable,realwaste,Vegetation
+realwaste/Vegetation/Vegetation_358.jpg,Non-Recyclable,realwaste,Vegetation
+realwaste/Vegetation/Vegetation_389.jpg,Non-Recyclable,realwaste,Vegetation
+realwaste/Vegetation/Vegetation_4.jpg,Non-Recyclable,realwaste,Vegetation
+realwaste/Vegetation/Vegetation_408.jpg,Non-Recyclable,realwaste,Vegetation
+realwaste/Vegetation/Vegetation_410.jpg,Non-Recyclable,realwaste,Vegetation
+realwaste/Vegetation/Vegetation_420.jpg,Non-Recyclable,realwaste,Vegetation
+realwaste/Vegetation/Vegetation_423.jpg,Non-Recyclable,realwaste,Vegetation
+realwaste/Vegetation/Vegetation_424.jpg,Non-Recyclable,realwaste,Vegetation
+realwaste/Vegetation/Vegetation_433.jpg,Non-Recyclable,realwaste,Vegetation
+realwaste/Vegetation/Vegetation_5.jpg,Non-Recyclable,realwaste,Vegetation
+realwaste/Vegetation/Vegetation_62.jpg,Non-Recyclable,realwaste,Vegetation
+realwaste/Vegetation/Vegetation_7.jpg,Non-Recyclable,realwaste,Vegetation
+realwaste/Vegetation/Vegetation_85.jpg,Non-Recyclable,realwaste,Vegetation
+realwaste/Vegetation/Vegetation_96.jpg,Non-Recyclable,realwaste,Vegetation
+realwaste/Vegetation/Vegetation_97.jpg,Non-Recyclable,realwaste,Vegetation
+realwaste/Textile Trash/Textile Trash_111.jpg,Non-Recyclable,realwaste,Textile Trash
+realwaste/Textile Trash/Textile Trash_114.jpg,Non-Recyclable,realwaste,Textile Trash
+realwaste/Textile Trash/Textile Trash_123.jpg,Non-Recyclable,realwaste,Textile Trash
+realwaste/Textile Trash/Textile Trash_131.jpg,Non-Recyclable,realwaste,Textile Trash
+realwaste/Textile Trash/Textile Trash_139.jpg,Non-Recyclable,realwaste,Textile Trash
+realwaste/Textile Trash/Textile Trash_145.jpg,Non-Recyclable,realwaste,Textile Trash
+realwaste/Textile Trash/Textile Trash_160.jpg,Non-Recyclable,realwaste,Textile Trash
+realwaste/Textile Trash/Textile Trash_165.jpg,Non-Recyclable,realwaste,Textile Trash
+realwaste/Textile Trash/Textile Trash_170.jpg,Non-Recyclable,realwaste,Textile Trash
+realwaste/Textile Trash/Textile Trash_177.jpg,Non-Recyclable,realwaste,Textile Trash
+realwaste/Textile Trash/Textile Trash_185.jpg,Non-Recyclable,realwaste,Textile Trash
+realwaste/Textile Trash/Textile Trash_187.jpg,Non-Recyclable,realwaste,Textile Trash
+realwaste/Textile Trash/Textile Trash_199.jpg,Non-Recyclable,realwaste,Textile Trash
+realwaste/Textile Trash/Textile Trash_226.jpg,Non-Recyclable,realwaste,Textile Trash
+realwaste/Textile Trash/Textile Trash_237.jpg,Non-Recyclable,realwaste,Textile Trash
+realwaste/Textile Trash/Textile Trash_265.jpg,Non-Recyclable,realwaste,Textile Trash
+realwaste/Textile Trash/Textile Trash_272.jpg,Non-Recyclable,realwaste,Textile Trash
+realwaste/Textile Trash/Textile Trash_276.jpg,Non-Recyclable,realwaste,Textile Trash
+realwaste/Textile Trash/Textile Trash_290.jpg,Non-Recyclable,realwaste,Textile Trash
+realwaste/Textile Trash/Textile Trash_316.jpg,Non-Recyclable,realwaste,Textile Trash
+realwaste/Textile Trash/Textile Trash_33.jpg,Non-Recyclable,realwaste,Textile Trash
+realwaste/Textile Trash/Textile Trash_45.jpg,Non-Recyclable,realwaste,Textile Trash
+realwaste/Textile Trash/Textile Trash_64.jpg,Non-Recyclable,realwaste,Textile Trash
+realwaste/Textile Trash/Textile Trash_8.jpg,Non-Recyclable,realwaste,Textile Trash
+realwaste/Textile Trash/Textile Trash_88.jpg,Non-Recyclable,realwaste,Textile Trash
+realwaste/Miscellaneous Trash/Miscellaneous Trash_101.jpg,Non-Recyclable,realwaste,Miscellaneous Trash
+realwaste/Miscellaneous Trash/Miscellaneous Trash_147.jpg,Non-Recyclable,realwaste,Miscellaneous Trash
+realwaste/Miscellaneous Trash/Miscellaneous Trash_169.jpg,Non-Recyclable,realwaste,Miscellaneous Trash
+realwaste/Miscellaneous Trash/Miscellaneous Trash_203.jpg,Non-Recyclable,realwaste,Miscellaneous Trash
+realwaste/Miscellaneous Trash/Miscellaneous Trash_205.jpg,Non-Recyclable,realwaste,Miscellaneous Trash
+realwaste/Miscellaneous Trash/Miscellaneous Trash_24.jpg,Non-Recyclable,realwaste,Miscellaneous Trash
+realwaste/Miscellaneous Trash/Miscellaneous Trash_255.jpg,Non-Recyclable,realwaste,Miscellaneous Trash
+realwaste/Miscellaneous Trash/Miscellaneous Trash_260.jpg,Non-Recyclable,realwaste,Miscellaneous Trash
+realwaste/Miscellaneous Trash/Miscellaneous Trash_275.jpg,Non-Recyclable,realwaste,Miscellaneous Trash
+realwaste/Miscellaneous Trash/Miscellaneous Trash_283.jpg,Non-Recyclable,realwaste,Miscellaneous Trash
+realwaste/Miscellaneous Trash/Miscellaneous Trash_286.jpg,Non-Recyclable,realwaste,Miscellaneous Trash
+realwaste/Miscellaneous Trash/Miscellaneous Trash_290.jpg,Non-Recyclable,realwaste,Miscellaneous Trash
+realwaste/Miscellaneous Trash/Miscellaneous Trash_30.jpg,Non-Recyclable,realwaste,Miscellaneous Trash
+realwaste/Miscellaneous Trash/Miscellaneous Trash_320.jpg,Non-Recyclable,realwaste,Miscellaneous Trash
+realwaste/Miscellaneous Trash/Miscellaneous Trash_336.jpg,Non-Recyclable,realwaste,Miscellaneous Trash
+realwaste/Miscellaneous Trash/Miscellaneous Trash_354.jpg,Non-Recyclable,realwaste,Miscellaneous Trash
+realwaste/Miscellaneous Trash/Miscellaneous Trash_415.jpg,Non-Recyclable,realwaste,Miscellaneous Trash
+realwaste/Miscellaneous Trash/Miscellaneous Trash_428.jpg,Non-Recyclable,realwaste,Miscellaneous Trash
+realwaste/Miscellaneous Trash/Miscellaneous Trash_437.jpg,Non-Recyclable,realwaste,Miscellaneous Trash
+realwaste/Miscellaneous Trash/Miscellaneous Trash_445.jpg,Non-Recyclable,realwaste,Miscellaneous Trash
+realwaste/Miscellaneous Trash/Miscellaneous Trash_451.jpg,Non-Recyclable,realwaste,Miscellaneous Trash
+realwaste/Miscellaneous Trash/Miscellaneous Trash_485.jpg,Non-Recyclable,realwaste,Miscellaneous Trash
+realwaste/Miscellaneous Trash/Miscellaneous Trash_86.jpg,Non-Recyclable,realwaste,Miscellaneous Trash
+realwaste/Miscellaneous Trash/Miscellaneous Trash_90.jpg,Non-Recyclable,realwaste,Miscellaneous Trash
+realwaste/Miscellaneous Trash/Miscellaneous Trash_95.jpg,Non-Recyclable,realwaste,Miscellaneous Trash
+trashnet/trash/trash103.jpg,Non-Recyclable,trashnet,trash
+trashnet/trash/trash109.jpg,Non-Recyclable,trashnet,trash
+trashnet/trash/trash112.jpg,Non-Recyclable,trashnet,trash
+trashnet/trash/trash113.jpg,Non-Recyclable,trashnet,trash
+trashnet/trash/trash115.jpg,Non-Recyclable,trashnet,trash
+trashnet/trash/trash129.jpg,Non-Recyclable,trashnet,trash
+trashnet/trash/trash13.jpg,Non-Recyclable,trashnet,trash
+trashnet/trash/trash14.jpg,Non-Recyclable,trashnet,trash
+trashnet/trash/trash15.jpg,Non-Recyclable,trashnet,trash
+trashnet/trash/trash17.jpg,Non-Recyclable,trashnet,trash
+trashnet/trash/trash20.jpg,Non-Recyclable,trashnet,trash
+trashnet/trash/trash27.jpg,Non-Recyclable,trashnet,trash
+trashnet/trash/trash29.jpg,Non-Recyclable,trashnet,trash
+trashnet/trash/trash33.jpg,Non-Recyclable,trashnet,trash
+trashnet/trash/trash4.jpg,Non-Recyclable,trashnet,trash
+trashnet/trash/trash40.jpg,Non-Recyclable,trashnet,trash
+trashnet/trash/trash43.jpg,Non-Recyclable,trashnet,trash
+trashnet/trash/trash62.jpg,Non-Recyclable,trashnet,trash
+trashnet/trash/trash68.jpg,Non-Recyclable,trashnet,trash
+trashnet/trash/trash80.jpg,Non-Recyclable,trashnet,trash
+trashnet/trash/trash83.jpg,Non-Recyclable,trashnet,trash
+trashnet/trash/trash84.jpg,Non-Recyclable,trashnet,trash
+trashnet/trash/trash86.jpg,Non-Recyclable,trashnet,trash
+trashnet/trash/trash90.jpg,Non-Recyclable,trashnet,trash
+trashnet/trash/trash96.jpg,Non-Recyclable,trashnet,trash

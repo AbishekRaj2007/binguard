@@ -1,0 +1,47 @@
+{
+  "delegated_subgraphs": 1,
+  "delegated_nodes": 337,
+  "non_delegated_nodes": 1,
+  "delegated_pct": 99.7,
+  "non_delegated_ops": {
+    "getitem": 1
+  },
+  "per_operator": {
+    "aten__native_batch_norm_legit_no_training_default": {
+      "delegated": 49,
+      "non_delegated": 0
+    },
+    "aten_add_tensor": {
+      "delegated": 9,
+      "non_delegated": 0
+    },
+    "aten_convolution_default": {
+      "delegated": 81,
+      "non_delegated": 0
+    },
+    "aten_linear_default": {
+      "delegated": 1,
+      "non_delegated": 0
+    },
+    "aten_mean_dim": {
+      "delegated": 17,
+      "non_delegated": 0
+    },
+    "aten_mul_tensor": {
+      "delegated": 65,
+      "non_delegated": 0
+    },
+    "aten_sigmoid_default": {
+      "delegated": 65,
+      "non_delegated": 0
+    },
+    "aten_view_copy_default": {
+      "delegated": 1,
+      "non_delegated": 0
+    },
+    "getitem": {
+      "delegated": 49,
+      "non_delegated": 1
+    }
+  }
+}

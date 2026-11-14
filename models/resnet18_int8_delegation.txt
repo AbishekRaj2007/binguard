@@ -1,0 +1,18 @@
+resnet18 int8
+Total delegated subgraphs: 1
+Number of delegated nodes: 144
+Number of non-delegated nodes: 1
+Delegated: 99.31%
+
+operator                                                delegated   not
+aten_add_tensor                                                 8     0
+aten_convolution_default                                       20     0
+aten_linear_default                                             1     0
+aten_max_pool2d_default                                         1     0
+aten_mean_dim                                                   1     0
+aten_relu_default                                              17     0
+aten_view_copy_default                                          1     0
+getitem                                                         0     1
+quantized_decomposed_dequantize_per_channel_default            21     0
+quantized_decomposed_dequantize_per_tensor_default             41     0
+quantized_decomposed_quantize_per_tensor_default               33     0

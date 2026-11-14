@@ -1,0 +1,83 @@
+[
+  {
+    "model": "models/mobilenet_v2_int8.pte",
+    "load_ms": 5.36,
+    "iters": 30,
+    "median_ms": 3.754,
+    "p95_ms": 3.803,
+    "min_ms": 3.73,
+    "peak_rss_mb": 14.5,
+    "rss_at_start_mb": 4.7,
+    "rss_source": "VmHWM",
+    "output_size": 1000,
+    "top5": [
+      950,
+      951,
+      955,
+      607,
+      942
+    ],
+    "python_top5": [
+      950,
+      951,
+      955,
+      607,
+      942
+    ],
+    "top5_match": true
+  },
+  {
+    "model": "models/mobileclip2_s0_fp32.pte",
+    "load_ms": 24.62,
+    "iters": 30,
+    "median_ms": 94.148,
+    "p95_ms": 96.261,
+    "min_ms": 93.293,
+    "peak_rss_mb": 69.8,
+    "rss_at_start_mb": 4.7,
+    "rss_source": "VmHWM",
+    "output_size": 512,
+    "top5": [
+      320,
+      195,
+      57,
+      295,
+      280
+    ],
+    "python_top5": [
+      320,
+      195,
+      57,
+      295,
+      280
+    ],
+    "top5_match": true
+  },
+  {
+    "model": "models/resnet50_int8.pte",
+    "load_ms": 24.76,
+    "iters": 30,
+    "median_ms": 25.696,
+    "p95_ms": 26.431,
+    "min_ms": 25.539,
+    "peak_rss_mb": 57.0,
+    "rss_at_start_mb": 4.7,
+    "rss_source": "VmHWM",
+    "output_size": 1000,
+    "top5": [
+      950,
+      951,
+      54,
+      954,
+      957
+    ],
+    "python_top5": [
+      950,
+      951,
+      54,
+      954,
+      957
+    ],
+    "top5_match": true
+  }
+]

@@ -1,0 +1,19 @@
+{
+ "name": "mobilenet_v2_fp32_all",
+ "description": "MobileNetV2 FP32",
+ "top_k": 1000,
+ "views": [
+  "orig"
+ ],
+ "branches": [
+  {
+   "kind": "imagenet",
+   "weight": 1.0,
+   "models": [
+    {
+     "pte": "models/mobilenet_v2_fp32.pte"
+    }
+   ]
+  }
+ ]
+}

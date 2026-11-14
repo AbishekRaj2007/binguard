@@ -1,0 +1,16 @@
+efficientnet_b0 fp32
+Total delegated subgraphs: 1
+Number of delegated nodes: 337
+Number of non-delegated nodes: 1
+Delegated: 99.7%
+
+operator                                                delegated   not
+aten__native_batch_norm_legit_no_training_default              49     0
+aten_add_tensor                                                 9     0
+aten_convolution_default                                       81     0
+aten_linear_default                                             1     0
+aten_mean_dim                                                  17     0
+aten_mul_tensor                                                65     0
+aten_sigmoid_default                                           65     0
+aten_view_copy_default                                          1     0
+getitem                                                        49     1

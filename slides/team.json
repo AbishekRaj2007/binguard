@@ -1,0 +1,6 @@
+{
+  "_comment": "Edit these, then run: python tasks.py slides. Speaker 1-4 = members in this order (4 or fewer).",
+  "team_name": "[Team name]",
+  "members": ["[Member 1]", "[Member 2]", "[Member 3]", "[Member 4]"],
+  "college": "[College]"
+}

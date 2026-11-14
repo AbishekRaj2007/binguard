@@ -1,0 +1,862 @@
+{
+ "results": "outputs/demo",
+ "banner": "Laptop/CI results \u2014 Pi results added on the day",
+ "generated": "2026-11-13 13:48",
+ "numbers": [
+  {
+   "text": "3.8",
+   "value": 3.763,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "45.5",
+   "value": 45.518,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "0.18",
+   "value": 0.18,
+   "source": "outputs/demo/fast/predictions.csv"
+  },
+  {
+   "text": "0.14",
+   "value": 0.14,
+   "source": "outputs/demo/fast/predictions.csv"
+  },
+  {
+   "text": "0.07",
+   "value": 0.07,
+   "source": "outputs/demo/fast/predictions.csv"
+  },
+  {
+   "text": "0.51",
+   "value": 0.5106,
+   "source": "outputs/demo/fast/predictions.csv"
+  },
+  {
+   "text": "0.18",
+   "value": 0.18,
+   "source": "outputs/demo/fast/predictions.csv"
+  },
+  {
+   "text": "26",
+   "value": 26,
+   "source": "outputs/demo/recommended/predictions.csv"
+  },
+  {
+   "text": "26",
+   "value": 26,
+   "source": "outputs/demo/recommended/predictions.csv"
+  },
+  {
+   "text": "100.0%",
+   "value": 100.0,
+   "source": "outputs/demo/recommended/predictions.csv"
+  },
+  {
+   "text": "7",
+   "value": 7,
+   "source": "outputs/demo/recommended/predictions.csv"
+  },
+  {
+   "text": "3.8 MB",
+   "value": 3.763,
+   "source": "outputs/demo/fast/benchmark.json"
+  },
+  {
+   "text": "1.9",
+   "value": 1.913,
+   "source": "outputs/demo/fast/benchmark.json"
+  },
+  {
+   "text": "2.0",
+   "value": 2.019,
+   "source": "outputs/demo/fast/benchmark.json"
+  },
+  {
+   "text": "236 MB",
+   "value": 235.7,
+   "source": "outputs/demo/fast/benchmark.json"
+  },
+  {
+   "text": "14.5 MB",
+   "value": 14.5,
+   "source": "benchmarks/results/cpp/ci-arm64.json"
+  },
+  {
+   "text": "99.7%",
+   "value": 99.73,
+   "source": "models/mobilenet_v2_int8_delegation.json"
+  },
+  {
+   "text": "25.9 MB",
+   "value": 25.906,
+   "source": "outputs/demo/recommended/benchmark.json"
+  },
+  {
+   "text": "4.8",
+   "value": 4.848,
+   "source": "outputs/demo/recommended/benchmark.json"
+  },
+  {
+   "text": "5.0",
+   "value": 5.02,
+   "source": "outputs/demo/recommended/benchmark.json"
+  },
+  {
+   "text": "272 MB",
+   "value": 272.3,
+   "source": "outputs/demo/recommended/benchmark.json"
+  },
+  {
+   "text": "57.0 MB",
+   "value": 57.0,
+   "source": "benchmarks/results/cpp/ci-arm64.json"
+  },
+  {
+   "text": "99.7%",
+   "value": 99.71,
+   "source": "models/resnet50_int8_delegation.json"
+  },
+  {
+   "text": "45.5 MB",
+   "value": 45.518,
+   "source": "outputs/demo/accurate/benchmark.json"
+  },
+  {
+   "text": "17.1",
+   "value": 17.079,
+   "source": "outputs/demo/accurate/benchmark.json"
+  },
+  {
+   "text": "17.8",
+   "value": 17.75,
+   "source": "outputs/demo/accurate/benchmark.json"
+  },
+  {
+   "text": "293 MB",
+   "value": 292.8,
+   "source": "outputs/demo/accurate/benchmark.json"
+  },
+  {
+   "text": "69.8 MB",
+   "value": 69.8,
+   "source": "benchmarks/results/cpp/ci-arm64.json"
+  },
+  {
+   "text": "85.6%",
+   "value": 85.63,
+   "source": "models/mobileclip2_s0_fp32.json"
+  },
+  {
+   "text": "14.5",
+   "value": 14.5,
+   "source": "benchmarks/results/cpp/ci-arm64.json"
+  },
+  {
+   "text": "69.8",
+   "value": 69.8,
+   "source": "benchmarks/results/cpp/ci-arm64.json"
+  },
+  {
+   "text": "20.6 ms",
+   "value": 20.635,
+   "source": "scripts/leaderboard.py (Arm model card)"
+  },
+  {
+   "text": "0.80",
+   "value": 0.7965643698127775,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "600",
+   "value": 600,
+   "source": "benchmarks/splits/*_test.csv"
+  },
+  {
+   "text": "85.7",
+   "value": 85.67,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "91.3",
+   "value": 91.33,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "97.0",
+   "value": 97.0,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "59.7",
+   "value": 59.67,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "76.3",
+   "value": 76.33,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "87.0",
+   "value": 87.0,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "300",
+   "value": 300,
+   "source": "benchmarks/splits/wet_dry_test.csv"
+  },
+  {
+   "text": "19.3",
+   "value": 19.32999999999999,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "72.7%",
+   "value": 72.67,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "92.0%",
+   "value": 92.0,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "600",
+   "value": 600,
+   "source": "benchmarks/splits/*_test.csv"
+  },
+  {
+   "text": "600",
+   "value": 600,
+   "source": "benchmarks/splits/*_tune.csv"
+  },
+  {
+   "text": "3.1",
+   "value": 3.069971552528352,
+   "source": "computed: 1.96\u00b7sqrt(p(1-p)/n)"
+  },
+  {
+   "text": "98.0",
+   "value": 98.0,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "88.7",
+   "value": 88.67,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "93.3",
+   "value": 93.33500000000001,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "986",
+   "value": 985.5527729737152,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "157",
+   "value": 157.01124470420856,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "86.0",
+   "value": 86.002,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "97.7",
+   "value": 97.67,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "88.7",
+   "value": 88.67,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "93.2",
+   "value": 93.17,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "1505",
+   "value": 1505.4184717469095,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "240",
+   "value": 239.8325432503183,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "143.0",
+   "value": 142.972,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "96.3",
+   "value": 96.33,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "88.0",
+   "value": 88.0,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "92.2",
+   "value": 92.165,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "189.7",
+   "value": 189.736,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "949",
+   "value": 948.68,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "151",
+   "value": 151.13693727079715,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "45.5",
+   "value": 45.518,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "97.3",
+   "value": 97.33000000000001,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "87.0",
+   "value": 87.0,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "92.2",
+   "value": 92.165,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "132.9",
+   "value": 132.863,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "664",
+   "value": 664.315,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "106",
+   "value": 105.83393186643505,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "83.2",
+   "value": 83.203,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "97.0",
+   "value": 97.0,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "87.0",
+   "value": 87.0,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "92.0",
+   "value": 92.0,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "94.5",
+   "value": 94.454,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "472",
+   "value": 472.27,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "75",
+   "value": 75.23869098629608,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "45.5",
+   "value": 45.518,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "91.7",
+   "value": 91.67,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "77.0",
+   "value": 77.0,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "84.3",
+   "value": 84.33500000000001,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "217",
+   "value": 217.4410315704045,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "35",
+   "value": 34.6411556568639,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "102.2",
+   "value": 102.166,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "91.3",
+   "value": 91.33,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "76.7",
+   "value": 76.67,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "84.0",
+   "value": 84.00000000000001,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "37.5",
+   "value": 37.474,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "187",
+   "value": 187.36999999999998,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "30",
+   "value": 29.850453194364018,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "37.7",
+   "value": 37.685,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "91.3",
+   "value": 91.33,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "76.3",
+   "value": 76.33,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "83.8",
+   "value": 83.83,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "26.0",
+   "value": 26.009,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "130",
+   "value": 130.04500000000002,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "21",
+   "value": 20.717842694460533,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "25.9",
+   "value": 25.906,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "90.3",
+   "value": 90.33,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "76.0",
+   "value": 76.0,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "83.2",
+   "value": 83.165,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "15.8",
+   "value": 15.766,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "79",
+   "value": 78.83,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "13",
+   "value": 12.55863385446825,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "21.1",
+   "value": 21.148,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "91.7",
+   "value": 91.67,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "74.3",
+   "value": 74.33,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "83.0",
+   "value": 83.0,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "4.1",
+   "value": 4.058,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "20",
+   "value": 20.29,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "3",
+   "value": 3.2324582127002506,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "3.8",
+   "value": 3.763,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "89.7",
+   "value": 89.67,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "76.0",
+   "value": 76.0,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "82.8",
+   "value": 82.83500000000001,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "11.5",
+   "value": 11.459,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "57",
+   "value": 57.295,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "9",
+   "value": 9.127831113684616,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "11.8",
+   "value": 11.785,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "90.0",
+   "value": 90.0,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "75.7",
+   "value": 75.67,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "82.8",
+   "value": 82.83500000000001,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "25.9",
+   "value": 25.905,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "130",
+   "value": 129.525,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "21",
+   "value": 20.635,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "25.9",
+   "value": 25.92,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "89.3",
+   "value": 89.33,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "75.3",
+   "value": 75.33,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "82.3",
+   "value": 82.33,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "11.5",
+   "value": 11.528,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "58",
+   "value": 57.64,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "9",
+   "value": 9.182794055201699,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "11.8",
+   "value": 11.779,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "89.3",
+   "value": 89.33,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "74.3",
+   "value": 74.33,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "81.8",
+   "value": 81.83,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "7.6",
+   "value": 7.622,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "38",
+   "value": 38.11,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "6",
+   "value": 6.07141362671299,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "14.0",
+   "value": 13.994,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "85.7",
+   "value": 85.67,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "59.7",
+   "value": 59.67,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "72.7",
+   "value": 72.67,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "3.9",
+   "value": 3.93,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "20",
+   "value": 19.650000000000002,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "3",
+   "value": 3.130497973364216,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "3.8",
+   "value": 3.763,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "102.2 MB",
+   "value": 102.166048,
+   "source": "models/export_manifest.json"
+  },
+  {
+   "text": "25.9 MB",
+   "value": 25.906208,
+   "source": "models/export_manifest.json"
+  },
+  {
+   "text": "85.3%",
+   "value": 85.33,
+   "source": "benchmarks/results/int8_agreement.json"
+  },
+  {
+   "text": "86.3%",
+   "value": 86.33,
+   "source": "benchmarks/results/int8_agreement.json"
+  },
+  {
+   "text": "46.8 MB",
+   "value": 46.757664,
+   "source": "models/export_manifest.json"
+  },
+  {
+   "text": "11.8 MB",
+   "value": 11.778848,
+   "source": "models/export_manifest.json"
+  },
+  {
+   "text": "91.7%",
+   "value": 91.67,
+   "source": "benchmarks/results/int8_agreement.json"
+  },
+  {
+   "text": "89.3%",
+   "value": 89.33,
+   "source": "benchmarks/results/int8_agreement.json"
+  },
+  {
+   "text": "14.0 MB",
+   "value": 13.994144,
+   "source": "models/export_manifest.json"
+  },
+  {
+   "text": "3.8 MB",
+   "value": 3.763104,
+   "source": "models/export_manifest.json"
+  },
+  {
+   "text": "69.7%",
+   "value": 69.67,
+   "source": "benchmarks/results/int8_agreement.json"
+  },
+  {
+   "text": "68.0%",
+   "value": 68.0,
+   "source": "benchmarks/results/int8_agreement.json"
+  },
+  {
+   "text": "21.1 MB",
+   "value": 21.14832,
+   "source": "models/export_manifest.json"
+  },
+  {
+   "text": "5.8 MB",
+   "value": 5.75504,
+   "source": "models/export_manifest.json"
+  },
+  {
+   "text": "26.3%",
+   "value": 26.33,
+   "source": "benchmarks/results/int8_agreement.json"
+  },
+  {
+   "text": "25.0%",
+   "value": 25.0,
+   "source": "benchmarks/results/int8_agreement.json"
+  },
+  {
+   "text": "45.5 MB",
+   "value": 45.517568,
+   "source": "models/mobileclip2_s0_fp32.pte"
+  },
+  {
+   "text": "0.04",
+   "value": 0.0417,
+   "source": "models/mobileclip2_s0_int8.json"
+  },
+  {
+   "text": "2.8 MB",
+   "value": 2.756128,
+   "source": "models/export_manifest.json"
+  },
+  {
+   "text": "0",
+   "value": 0,
+   "source": "models/export_manifest.json"
+  },
+  {
+   "text": "97.0%",
+   "value": 97.0,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  },
+  {
+   "text": "87.0%",
+   "value": 87.0,
+   "source": "benchmarks/results/*/<config>__<labelset>__test.json (scripts/leaderboard.py)"
+  }
+ ]
+}

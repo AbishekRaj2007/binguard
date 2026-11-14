@@ -1,0 +1,28 @@
+{
+ "name": "ens_int8_r50_r18",
+ "description": "Ensemble of INT8 classifiers: ResNet-50 (1.0) + ResNet-18 (0.25), weights from TUNE",
+ "top_k": 1000,
+ "views": [
+  "orig"
+ ],
+ "branches": [
+  {
+   "kind": "imagenet",
+   "weight": 1.0,
+   "models": [
+    {
+     "pte": "models/resnet50_int8.pte"
+    }
+   ]
+  },
+  {
+   "kind": "imagenet",
+   "weight": 0.25,
+   "models": [
+    {
+     "pte": "models/resnet18_int8.pte"
+    }
+   ]
+  }
+ ]
+}

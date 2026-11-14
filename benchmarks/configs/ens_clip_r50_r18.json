@@ -1,0 +1,33 @@
+{
+ "name": "ens_clip_r50_r18",
+ "description": "Ensemble: MobileCLIP2-S0 (1.0) + ResNet-50 INT8 (0.25) + ResNet-18 INT8 (0.75), weights from TUNE",
+ "top_k": 1000,
+ "views": [
+  "orig"
+ ],
+ "branches": [
+  {
+   "kind": "clip",
+   "weight": 1.0,
+   "pte": "models/mobileclip2_s0_fp32.pte"
+  },
+  {
+   "kind": "imagenet",
+   "weight": 0.25,
+   "models": [
+    {
+     "pte": "models/resnet50_int8.pte"
+    }
+   ]
+  },
+  {
+   "kind": "imagenet",
+   "weight": 0.75,
+   "models": [
+    {
+     "pte": "models/resnet18_int8.pte"
+    }
+   ]
+  }
+ ]
+}

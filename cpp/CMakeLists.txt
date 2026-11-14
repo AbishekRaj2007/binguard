@@ -1,0 +1,17 @@
+# Minimal C++ runner linked against the prebuilt ExecuTorch runtime shipped in the pip wheel
+# (no source build of ExecuTorch needed). Build:  bash cpp/build.sh
+cmake_minimum_required(VERSION 3.24)
+project(drybin_runner CXX)
+find_package(executorch REQUIRED CONFIG)
+add_executable(drybin_runner drybin_runner.cpp)
+if(DEFINED EXECUTORCH_CXX_STANDARD)
+  set_target_properties(drybin_runner PROPERTIES CXX_STANDARD ${EXECUTORCH_CXX_STANDARD} CXX_STANDARD_REQUIRED ON)
+else()
+  set_target_properties(drybin_runner PROPERTIES CXX_STANDARD 17 CXX_STANDARD_REQUIRED ON)
+endif()
+target_link_libraries(drybin_runner PRIVATE executorch::runtime)
+foreach(comp kernels_optimized kernels_quantized backend_xnnpack threadpool)
+  if(TARGET executorch::${comp})
+    target_link_libraries(drybin_runner PRIVATE executorch::${comp})
+  endif()
+endforeach()

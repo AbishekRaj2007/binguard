@@ -1,0 +1,22 @@
+mobilenet_v3_small int8
+Total delegated subgraphs: 1
+Number of delegated nodes: 436
+Number of non-delegated nodes: 19
+Delegated: 95.82%
+
+operator                                                delegated   not
+aten_add_tensor                                                15     0
+aten_clamp_default                                             18     0
+aten_convolution_default                                       52     0
+aten_div_tensor                                                 9     0
+aten_hardswish_default                                         19     0
+aten_linear_default                                             2     0
+aten_mean_dim                                                  10     0
+aten_mul_tensor                                                 9     0
+aten_relu_default                                              14     0
+aten_view_copy_default                                          1     0
+dim_order_ops__to_dim_order_copy_default                        0    18
+getitem                                                         0     1
+quantized_decomposed_dequantize_per_channel_default            54     0
+quantized_decomposed_dequantize_per_tensor_default            124     0
+quantized_decomposed_quantize_per_tensor_default              109     0

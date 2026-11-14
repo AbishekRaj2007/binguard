@@ -1,0 +1,19 @@
+{
+ "name": "mobilenet_v2_int8_all",
+ "description": "MobileNetV2 INT8, mapper over all classes",
+ "top_k": 1000,
+ "views": [
+  "orig"
+ ],
+ "branches": [
+  {
+   "kind": "imagenet",
+   "weight": 1.0,
+   "models": [
+    {
+     "pte": "models/mobilenet_v2_int8.pte"
+    }
+   ]
+  }
+ ]
+}

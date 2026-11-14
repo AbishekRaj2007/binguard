@@ -1,0 +1,155 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Closest thing to the Raspberry Pi without hardware: native ARM64 Linux, Python 3.11
+  # (same as Raspberry Pi OS Bookworm), installed with the exact Pi script.
+  pi-arm64:
+    name: Pi stand-in (Linux ARM64, Python 3.11, pi/setup_pi.sh)
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Pi setup (requirements-pi.txt)
+        run: bash pi/setup_pi.sh
+      - name: Tests
+        run: .venv/bin/python tasks.py test
+      - name: Demo (all models on samples/)
+        run: .venv/bin/python tasks.py demo
+      - name: Recyclable taxonomy run
+        run: >
+          .venv/bin/python tasks.py triage --images samples/images
+          --labels samples/labels_recyclable.csv --taxonomy taxonomies/recyclable.json
+          --out outputs/recyclable
+      - name: Cache benchmark datasets
+        uses: actions/cache@v4
+        with:
+          path: benchmarks/data/raw
+          key: bench-data-${{ hashFiles('scripts/download_benchmark.py') }}
+      - name: Benchmark subset (recommended + fast, 20 TEST images per label set)
+        run: |
+          .venv/bin/python scripts/download_benchmark.py
+          for m in recommended fast; do for ls in wet_dry recyclable; do
+            .venv/bin/python scripts/benchmark.py --mode $m --labelset $ls --split test --limit 10
+          done; done
+      - name: Build C++ runner (prebuilt ExecuTorch runtime from the wheel) and compare with Python
+        run: |
+          sudo apt-get install -y --no-install-recommends cmake g++ >/dev/null
+          bash cpp/build.sh
+          .venv/bin/python cpp/check.py models/mobilenet_v2_int8.pte models/mobileclip2_s0_fp32.pte models/resnet50_int8.pte
+      - name: Job summary
+        if: always()
+        run: |
+          [ -f outputs/demo/results.md ] && cat outputs/demo/results.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: results-pi-arm64
+          path: |
+            outputs/demo/results.md
+            outputs/demo/summary.json
+            outputs/demo/annotated/
+            outputs/demo/*/benchmark.json
+            outputs/demo/*/predictions.csv
+            outputs/recyclable/results.md
+            outputs/cpp_runner.json
+            benchmarks/results/
+
+  # Full laptop flow incl. re-exporting the model from scratch (x86 = fallback if ARM runners are unavailable).
+  laptop:
+    name: Laptop flow + export check (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Setup (requirements.txt)
+        run: python tasks.py setup --full
+      - name: Tests
+        run: python tasks.py test
+      - name: Export check (MobileNetV2 FP32 + INT8 from scratch)
+        run: .venv/bin/python scripts/export.py --model mobilenet_v2 --out-dir outputs/export_check
+      - name: Run freshly exported INT8 model
+        run: >
+          .venv/bin/python scripts/run_triage.py --pte outputs/export_check/mobilenet_v2_int8.pte
+          --images samples/images --labels samples/labels.csv --out outputs/export_check/run_int8
+      - name: Demo with committed models
+        run: python tasks.py demo
+      - name: Judge deck builds from the demo outputs (no PDF in CI)
+        run: python tasks.py slides --no-pdf
+      - name: Cache benchmark datasets
+        uses: actions/cache@v4
+        with:
+          path: benchmarks/data/raw
+          key: bench-data-${{ hashFiles('scripts/download_benchmark.py') }}
+      - name: Benchmark subset (recommended + fast, 20 TEST images per label set)
+        run: |
+          .venv/bin/python scripts/download_benchmark.py
+          for m in recommended fast; do for ls in wet_dry recyclable; do
+            .venv/bin/python scripts/benchmark.py --mode $m --labelset $ls --split test --limit 10
+          done; done
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: results-laptop-${{ matrix.os }}
+          path: |
+            outputs/demo/results.md
+            outputs/demo/summary.json
+            outputs/demo/annotated/
+            outputs/demo/*/benchmark.json
+            outputs/export_check/*.json
+            outputs/export_check/*.txt
+            outputs/export_check/run_int8/
+            benchmarks/results/
+
+  # Teammates' laptops: Windows (PowerShell wrapper) and macOS.
+  cross-platform:
+    name: Teammate laptop (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Setup + test + demo (PowerShell)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          .\run.ps1 setup
+          .\run.ps1 test
+          .\run.ps1 demo
+      - name: Setup + test + demo (bash)
+        if: runner.os != 'Windows'
+        run: |
+          ./run.sh setup
+          ./run.sh test
+          ./run.sh demo
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: results-${{ matrix.os }}
+          path: |
+            outputs/demo/results.md
+            outputs/demo/*/benchmark.json

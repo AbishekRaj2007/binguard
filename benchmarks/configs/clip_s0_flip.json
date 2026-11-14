@@ -1,0 +1,16 @@
+{
+ "name": "clip_s0_flip",
+ "description": "MobileCLIP2-S0 + test-time flip",
+ "top_k": 1000,
+ "views": [
+  "orig",
+  "flip"
+ ],
+ "branches": [
+  {
+   "kind": "clip",
+   "weight": 1.0,
+   "pte": "models/mobileclip2_s0_fp32.pte"
+  }
+ ]
+}

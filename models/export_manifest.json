@@ -1,0 +1,249 @@
+{
+  "mobilenet_v2": {
+    "weights": "IMAGENET1K_V1",
+    "variants": {
+      "fp32": {
+        "path": "mobilenet_v2_fp32.pte",
+        "export_s": 4.8,
+        "delegation": {
+          "delegated_pct": 99.51,
+          "delegated_nodes": 204,
+          "non_delegated_nodes": 1,
+          "delegated_subgraphs": 1,
+          "non_delegated_ops": {
+            "getitem": 1
+          }
+        },
+        "size_bytes": 13994144,
+        "max_abs_diff_vs_eager": 1.3828277587890625e-05,
+        "top1_matches_eager": true,
+        "top5_overlap_vs_eager": 5
+      },
+      "int8": {
+        "path": "mobilenet_v2_int8.pte",
+        "export_s": 10.0,
+        "calibration_images": 95,
+        "delegation": {
+          "delegated_pct": 99.73,
+          "delegated_nodes": 365,
+          "non_delegated_nodes": 1,
+          "delegated_subgraphs": 1,
+          "non_delegated_ops": {
+            "getitem": 1
+          }
+        },
+        "size_bytes": 3763104,
+        "max_abs_diff_vs_eager": 1.653564453125,
+        "top1_matches_eager": true,
+        "top5_overlap_vs_eager": 5
+      }
+    },
+    "quantization": "PT2E static INT8, XNNPACKQuantizer symmetric per-channel weights, per-tensor activations (PT2E from torchao.quantization.pt2e)",
+    "exported_on": "Darwin arm64, Python 3.12.16",
+    "versions": {
+      "executorch": "1.6.0",
+      "torch": "2.15.0",
+      "torchvision": "0.29.2",
+      "torchao": "0.18.0"
+    },
+    "date": "2026-11-13"
+  },
+  "mobilenet_v3_small": {
+    "weights": "IMAGENET1K_V1",
+    "variants": {
+      "fp32": {
+        "path": "mobilenet_v3_small_fp32.pte",
+        "export_s": 4.0,
+        "delegation": {
+          "delegated_pct": 91.95,
+          "delegated_nodes": 217,
+          "non_delegated_nodes": 19,
+          "delegated_subgraphs": 1,
+          "non_delegated_ops": {
+            "dim_order_ops__to_dim_order_copy_default": 18,
+            "getitem": 1
+          }
+        },
+        "size_bytes": 10204832,
+        "max_abs_diff_vs_eager": 4.00543212890625e-05,
+        "top1_matches_eager": true,
+        "top5_overlap_vs_eager": 5
+      },
+      "int8": {
+        "path": "mobilenet_v3_small_int8.pte",
+        "export_s": 10.5,
+        "calibration_images": 95,
+        "delegation": {
+          "delegated_pct": 95.82,
+          "delegated_nodes": 436,
+          "non_delegated_nodes": 19,
+          "delegated_subgraphs": 1,
+          "non_delegated_ops": {
+            "dim_order_ops__to_dim_order_copy_default": 18,
+            "getitem": 1
+          }
+        },
+        "size_bytes": 2756128,
+        "max_abs_diff_vs_eager": 13.649091720581055,
+        "top1_matches_eager": false,
+        "top5_overlap_vs_eager": 0
+      }
+    },
+    "quantization": "PT2E static INT8, XNNPACKQuantizer symmetric per-channel weights, per-tensor activations (PT2E from torchao.quantization.pt2e)",
+    "exported_on": "Darwin arm64, Python 3.12.16",
+    "versions": {
+      "executorch": "1.6.0",
+      "torch": "2.15.0",
+      "torchvision": "0.29.2",
+      "torchao": "0.18.0"
+    },
+    "date": "2026-11-13"
+  },
+  "resnet18": {
+    "weights": "IMAGENET1K_V1",
+    "variants": {
+      "fp32": {
+        "path": "resnet18_fp32.pte",
+        "export_s": 2.2,
+        "delegation": {
+          "delegated_pct": 98.89,
+          "delegated_nodes": 89,
+          "non_delegated_nodes": 1,
+          "delegated_subgraphs": 1,
+          "non_delegated_ops": {
+            "getitem": 1
+          }
+        },
+        "size_bytes": 46757664,
+        "max_abs_diff_vs_eager": 1.049041748046875e-05,
+        "top1_matches_eager": true,
+        "top5_overlap_vs_eager": 5
+      },
+      "int8": {
+        "path": "resnet18_int8.pte",
+        "export_s": 4.1,
+        "calibration_images": 95,
+        "delegation": {
+          "delegated_pct": 99.31,
+          "delegated_nodes": 144,
+          "non_delegated_nodes": 1,
+          "delegated_subgraphs": 1,
+          "non_delegated_ops": {
+            "getitem": 1
+          }
+        },
+        "size_bytes": 11778848,
+        "max_abs_diff_vs_eager": 0.33371010422706604,
+        "top1_matches_eager": true,
+        "top5_overlap_vs_eager": 4
+      }
+    },
+    "quantization": "PT2E static INT8, XNNPACKQuantizer symmetric per-channel weights, per-tensor activations (PT2E from torchao.quantization.pt2e)",
+    "exported_on": "Darwin arm64, Python 3.12.16",
+    "versions": {
+      "executorch": "1.6.0",
+      "torch": "2.15.0",
+      "torchvision": "0.29.2",
+      "torchao": "0.18.0"
+    },
+    "date": "2026-11-13"
+  },
+  "resnet50": {
+    "weights": "IMAGENET1K_V2",
+    "variants": {
+      "fp32": {
+        "path": "resnet50_fp32.pte",
+        "export_s": 3.9,
+        "delegation": {
+          "delegated_pct": 99.56,
+          "delegated_nodes": 228,
+          "non_delegated_nodes": 1,
+          "delegated_subgraphs": 1,
+          "non_delegated_ops": {
+            "getitem": 1
+          }
+        },
+        "size_bytes": 102166048,
+        "max_abs_diff_vs_eager": 6.4373016357421875e-06,
+        "top1_matches_eager": true,
+        "top5_overlap_vs_eager": 5
+      },
+      "int8": {
+        "path": "resnet50_int8.pte",
+        "export_s": 8.8,
+        "calibration_images": 95,
+        "delegation": {
+          "delegated_pct": 99.71,
+          "delegated_nodes": 340,
+          "non_delegated_nodes": 1,
+          "delegated_subgraphs": 1,
+          "non_delegated_ops": {
+            "getitem": 1
+          }
+        },
+        "size_bytes": 25906208,
+        "max_abs_diff_vs_eager": 0.4085959196090698,
+        "top1_matches_eager": true,
+        "top5_overlap_vs_eager": 5
+      }
+    },
+    "quantization": "PT2E static INT8, XNNPACKQuantizer symmetric per-channel weights, per-tensor activations (PT2E from torchao.quantization.pt2e)",
+    "exported_on": "Darwin arm64, Python 3.12.16",
+    "versions": {
+      "executorch": "1.6.0",
+      "torch": "2.15.0",
+      "torchvision": "0.29.2",
+      "torchao": "0.18.0"
+    },
+    "date": "2026-11-13"
+  },
+  "efficientnet_b0": {
+    "weights": "IMAGENET1K_V1",
+    "variants": {
+      "fp32": {
+        "path": "efficientnet_b0_fp32.pte",
+        "export_s": 5.1,
+        "delegation": {
+          "delegated_pct": 99.7,
+          "delegated_nodes": 337,
+          "non_delegated_nodes": 1,
+          "delegated_subgraphs": 1,
+          "non_delegated_ops": {
+            "getitem": 1
+          }
+        },
+        "size_bytes": 21148320,
+        "max_abs_diff_vs_eager": 1.811981201171875e-05,
+        "top1_matches_eager": true,
+        "top5_overlap_vs_eager": 5
+      },
+      "int8": {
+        "path": "efficientnet_b0_int8.pte",
+        "export_s": 21.0,
+        "calibration_images": 95,
+        "delegation": {
+          "delegated_pct": 99.86,
+          "delegated_nodes": 728,
+          "non_delegated_nodes": 1,
+          "delegated_subgraphs": 1,
+          "non_delegated_ops": {
+            "getitem": 1
+          }
+        },
+        "size_bytes": 5755040,
+        "max_abs_diff_vs_eager": 5.9905805587768555,
+        "top1_matches_eager": true,
+        "top5_overlap_vs_eager": 3
+      }
+    },
+    "quantization": "PT2E static INT8, XNNPACKQuantizer symmetric per-channel weights, per-tensor activations (PT2E from torchao.quantization.pt2e)",
+    "exported_on": "Darwin arm64, Python 3.12.16",
+    "versions": {
+      "executorch": "1.6.0",
+      "torch": "2.15.0",
+      "torchvision": "0.29.2",
+      "torchao": "0.18.0"
+    },
+    "date": "2026-11-13"
+  }
+}

@@ -44,6 +44,8 @@ def test_static_and_info(base):
     assert code == 200 and ctype.startswith("text/html") and b"Dry-Bin Guard" in body
     assert get(base + "/app.js")[1].startswith("text/javascript")
     info = json.loads(get(base + "/api/info")[2])
+    assert info["engines"]["python"] is True
+    assert info["engines"]["cpp"] == web_app.cpp_engine.available()
     names = [m["name"] for m in info["modes"]]
     assert names[0] == "accurate_fewshot" and {"accurate_trained", "accurate", "recommended", "fast"} <= set(names)
     names_t = [t["name"] for t in info["taxonomies"]]
@@ -78,6 +80,30 @@ def test_classify_rejects_bad_input(base):
     assert code == 400 and "unknown mode" in r["error"]
     code, r = post(base + "/api/classify?mode=fast&taxonomy=groups", img)
     assert code == 400 and "unknown taxonomy" in r["error"]
+
+
+def test_runtime_switch_endpoint(base):
+    assert post(base + "/api/engine?engine=unknown", b"")[0] == 400
+    code, info = post(base + "/api/engine?engine=python", b"")
+    assert code == 200 and info["engine"] == "python"
+    if not web_app.cpp_engine.available():
+        code, error = post(base + "/api/engine?engine=cpp", b"")
+        assert code == 400 and "not built" in error["error"]
+
+
+def test_runtime_switch_releases_loaded_models(monkeypatch):
+    app = web_app.App("fast", "wet_dry")
+    closed = []
+
+    class Model:
+        def close(self):
+            closed.append(True)
+
+    app.models[Path("fake.pte")] = Model()
+    app.pipes[("fast", "wet_dry")] = object()
+    monkeypatch.setattr(web_app.cpp_engine, "available", lambda: True)
+    assert app.switch_engine("cpp")["engine"] == "cpp"
+    assert closed == [True] and not app.models and not app.pipes
 
 
 @pytest.mark.skipif(not web_app.cpp_engine.available(), reason="C++ runner not built")

@@ -99,8 +99,7 @@ async function init() {
   }
   const info = state.info;
   $("device").textContent = info.device.name;
-  $("engine").textContent = info.engine === "cpp" ? "ExecuTorch C++ · no PyTorch" : "ExecuTorch Python runtime";
-  $("engine").title = info.engine_label;
+  renderRuntime(info);
   state.taxonomy = info.default_taxonomy;
   state.mode = info.default_mode;
 
@@ -115,6 +114,7 @@ async function init() {
     seg.append(b);
   }
   $("mode").addEventListener("change", (e) => setMode(e.target.value));
+  $("runtime").addEventListener("change", (e) => switchRuntime(e.target.value));
   setTaxonomy(state.taxonomy);
 
   $("tab-camera").addEventListener("click", () => showTab("camera"));
@@ -161,6 +161,37 @@ async function init() {
       ? "This browser has no camera access."
       : "The camera only works on a secure page. Open http://localhost on this machine, or start the server with --lan and open its https:// address.";
     $("start-camera").disabled = true;
+  }
+}
+
+function renderRuntime(info) {
+  $("engine").textContent = info.engine === "cpp" ? "ExecuTorch C++ · no PyTorch" : "ExecuTorch Python runtime";
+  $("engine").title = info.engine_label;
+  const sel = $("runtime");
+  sel.textContent = "";
+  for (const [value, label] of [["python", "Python"], ["cpp", "C++"]]) {
+    const option = document.createElement("option");
+    option.value = value;
+    option.textContent = label + (info.engines?.[value] ? "" : " (not built)");
+    option.disabled = !info.engines?.[value];
+    sel.append(option);
+  }
+  sel.value = info.engine;
+}
+
+async function switchRuntime(engine) {
+  const sel = $("runtime");
+  sel.disabled = true;
+  try {
+    state.info = await api(`/api/engine?engine=${encodeURIComponent(engine)}`, { method: "POST" });
+    renderRuntime(state.info);
+    state.ema = null;
+    toast(`Using ${state.info.engine_label}`);
+  } catch (e) {
+    sel.value = state.info.engine;
+    toast(`Runtime switch failed: ${e.message}`);
+  } finally {
+    sel.disabled = false;
   }
 }
 

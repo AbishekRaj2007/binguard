@@ -18,6 +18,11 @@ This guide is for the teammate standing at the Pi's HDMI monitor. The project is
 
 The Pi runs inference locally; the page at `localhost` does not need internet. `accurate` is **MobileCLIP2-S0 FP32**. `wet_dry` gives the **Wet / Dry** categories.
 
+The **Runtime** menu switches between ExecuTorch Python and C++. C++ is disabled until
+`bash cpp/build.sh` has been run on the Pi. Switching works without restarting the page;
+for the lowest RAM, restart the server after building with `--engine cpp` so Python's
+already loaded libraries do not remain in memory.
+
 ## Suggested short presentation
 
 1. Show a food scrap, then a clean bottle or can. Say: “The same offline model routes each photo using our Wet/Dry category rules.”

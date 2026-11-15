@@ -194,7 +194,24 @@ class App:
             "classified": self.count,
             "feedback": {t: self.feedback_status(t) for t in taxes},
             "engine": self.engine, "engine_label": ENGINES[self.engine],
+            "engines": {"python": True, "cpp": cpp_engine.available()},
         }
+
+    def switch_engine(self, engine: str) -> dict:
+        if engine not in ENGINES:
+            raise ValueError(f"unknown runtime {engine!r}")
+        if engine == "cpp" and not cpp_engine.available():
+            raise ValueError("C++ runner is not built; run bash cpp/build.sh on this device")
+        with self.lock:
+            if engine != self.engine:
+                for model in self.models.values():
+                    close = getattr(model, "close", None)
+                    if close:
+                        close()
+                self.models.clear()
+                self.pipes.clear()
+                self.engine = engine
+        return self.info()
 
     def pipeline(self, mode: str, taxonomy: str) -> Pipeline:
         key = (mode, taxonomy)
@@ -434,7 +451,8 @@ def make_handler(app: App):
             u = urlparse(self.path)
             q = parse_qs(u.query)
             arg = lambda k, d="": q.get(k, [d])[0]   # noqa: E731
-            simple = {"/api/feedback/remove": lambda: app.remove_feedback(arg("taxonomy"), arg("key")),
+            simple = {"/api/engine": lambda: app.switch_engine(arg("engine")),
+                      "/api/feedback/remove": lambda: app.remove_feedback(arg("taxonomy"), arg("key")),
                       "/api/learn": lambda: app.learn(arg("taxonomy")),
                       "/api/learn/reset": lambda: app.reset_learning(arg("taxonomy"))}
             if u.path in simple:

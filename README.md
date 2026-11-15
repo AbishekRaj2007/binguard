@@ -6,9 +6,10 @@ Dry-Bin Guard is our entry for **Namma AI Hackathon (nasscom CoE IoT & AI + Arm)
 edge-based waste sorting with ExecuTorch on Raspberry Pi**. The design is summarised in
 [`docs/PROPOSAL_SUMMARY.md`](docs/PROPOSAL_SUMMARY.md).
 
-**Pretrained** models (no training, no fine-tuning) run **fully offline** through **ExecuTorch + XNNPACK**
+**Pretrained** image encoders run **fully offline** through **ExecuTorch + XNNPACK**
 and sort each image into the organisers' own categories, for example *Wet / Dry* or *Recyclable /
-Non-Recyclable*. There's no cloud.
+Non-Recyclable*. The optional `accurate_trained` mode fits a small classifier on frozen MobileCLIP
+features; it does not fine-tune the base encoder. There's no cloud.
 
 - **ImageNet classifiers** predict things like "banana" or "water bottle". Our **Confidence-Weighted
   Ontology Mapper** adds up the probabilities of every fine class belonging to each category, using a
@@ -30,7 +31,7 @@ Non-Recyclable*. There's no cloud.
 | Mode | What runs | Honest TEST accuracy (Wet/Dry · Recyclable) | Laptop / CI ARM64 latency | Size | When to use |
 |---|---|---|---|---|---|
 | **`recommended`** (default) | ResNet-50 INT8 + mapper over all classes | **91.3% · 76.3%** (mean 83.8%) | 4.9 ms / 26 ms | 25.9 MB | Most accurate configuration inside the Pi 5 budget under our (pessimistic) 5× estimate |
-| **`accurate`** | zero-shot MobileCLIP2-S0 (FP32) | **97.0% · 87.0%** (mean 92.0%) | 17 ms / 95 ms | 45.5 MB | Best accuracy. **Time it on the real Pi first.** Use it if the median is ≤ 150 ms (likely, see below) |
+| **`accurate`** | zero-shot MobileCLIP2-S0 (FP32) | **97.0% · 87.0%** (mean 92.0%) | 17 ms / 95 ms | 45.5 MB | Best accuracy; measured at about 95 ms on our Pi 5 |
 | **`accurate_fewshot`** (new) | `accurate` + a vote from 300 labelled example photos (no training) | **99.0% · 90.0%** (mean 94.5%) | 17 ms / ~95 ms (same model as `accurate`) | 45.5 MB + 0.3 MB examples | Best accuracy. Same Pi rule as `accurate`. Examples are from the benchmark datasets: rebuild them from photos like the organisers' for the day (see below) |
 | **`accurate_trained`** (new) | `accurate`'s CLIP features + a 4 kB classifier trained on labelled photos: **the model decides**, no rules file | **99.0% · 89.7%** (mean 94.3%) | same as `accurate` | 45.5 MB + 6 kB | When you have labelled photos (≥ 25 per label, ideally 50+) that look like the organisers' items, labelled by their rules |
 | **`fast`** (fallback) | MobileNetV2 INT8 + top-5 mapper (the original pipeline) | 85.7% · 59.7% (mean 72.7%) | 2 ms / 4 ms | 3.8 MB | Fast and safe fallback; tiny |
@@ -40,11 +41,11 @@ The numbers come from an **honest held-out benchmark**: 600 TEST images from two
 and confusion matrices: **[benchmarks/LEADERBOARD.md](benchmarks/LEADERBOARD.md)**. How it was tuned:
 [benchmarks/TUNING.md](benchmarks/TUNING.md).
 
-**About the Pi budget.** The brief asked us to estimate Pi 5 latency as 5× the CI ARM64 runner, with a
-budget of 150 ms. By that rule CLIP comes out at about 470 ms and misses. But Arm measured its own
-ResNet-50 INT8 `.pte` at 20.6 ms on a real Pi 5, while the same file takes 25.9 ms on our CI ARM64 runner.
-So the Pi 5 is probably about as fast as CI, which would put CLIP at roughly 75–95 ms. The default
-follows the stated rule; the runbook says to measure `accurate` on the day and switch.
+**About the Pi budget.** The original planning estimate was 5× CI ARM64 latency, which put CLIP above
+the 150 ms budget. We have since measured MobileCLIP2-S0 FP32 on the real Pi 5 at about **95 ms per
+image** for model execution (see [Pi challenge measurements](docs/PI_CHALLENGE_AND_PITCH.md)).
+The web app can select `accurate` directly; without `--mode`, it starts with the first ready mode
+(currently `accurate_fewshot` for the built-in Wet/Dry taxonomy).
 
 ---
 
@@ -59,7 +60,7 @@ follows the stated rule; the runbook says to measure `accurate` on the day and s
 | Model name, inference time per image, model size, memory | `benchmark.json`, `results.md`, [LEADERBOARD.md](benchmarks/LEADERBOARD.md); C++ footprint in `outputs/cpp_runner.json` |
 | 2-minute scenario pitch | [`docs/PITCH.md`](docs/PITCH.md) |
 | Live demo for the judges (extra) | **Web app** with live camera and photo upload: `python tasks.py web` (see [Live web app](#live-web-app-judge-demo)) |
-| *Not required:* training, robotics | Not built (on purpose) |
+| *Not required:* training, robotics | Base-model fine-tuning and robotics are not built; an optional small classifier can be trained on frozen features |
 
 ---
 
@@ -154,7 +155,10 @@ server, plain HTML/JS, no CDN):
 - **Image:** drop or choose photos (several at once), or **Take a photo** on a phone.
 - **Every answer** shows the category, confidence, a green frame (confident) or amber frame (a person should check),
   the per-category scores, what the model saw, and the model time.
-- **Switch live** between Wet/Dry and Recyclable, and between models (`accurate_fewshot`, `accurate_trained`, `accurate`, `recommended`, `fast`).
+- **Switch live** between taxonomies and models (`accurate_fewshot`, `accurate_trained`, `accurate`, `recommended`, `fast`).
+- **Runtime selector:** choose ExecuTorch Python or C++ in the page. C++ is disabled until `bash cpp/build.sh`
+  has built the runner on that device. Restart with `--engine cpp` for the lowest RAM: Python libraries
+  already loaded in a running process remain allocated after a live switch.
 - **Decided by** shows what picked the category: the rules file, example photos, or the trained classifier.
 - **This session:** mark each capture ✓ or ✗ to get a live accuracy in front of the judges, and download it as CSV.
 
@@ -167,7 +171,8 @@ files in a small C++ process per model, and the Python side needs only NumPy and
 instead of 285 MB** for the CLIP modes (app 49 MB + model 71 MB), 66 MB for `fast`. The outputs are **bit-identical**:
 on all 600 TEST images every model gives exactly the same numbers, so every mode has exactly the same accuracy. The
 header shows which engine is running; without the runner the app falls back to the Python runtime
-(`--engine python|cpp` to force one).
+(`--engine python|cpp` to force one at startup). The Runtime menu can switch between available engines
+without restarting the page. The RAM figures above are Mac measurements, not a Pi C++ measurement.
 
 **Camera and HTTPS.** Browsers only allow the camera on `localhost` or over HTTPS. On the Pi with a monitor, open
 `http://localhost:8000` in its browser. From another device, use `--lan`: it serves HTTPS with a self-signed certificate
@@ -238,6 +243,11 @@ dominated the small target item. These tests do not include food or garden waste
 or the organisers' supplied images. Test those before claiming accuracy for the
 hackathon task. The category confidence is a relative prompt score, not a
 calibrated probability of correctness.
+
+`taxonomies/india_four_stream.json` is an **experimental** Wet/Dry/Sanitary/Special Care
+configuration. Its available diagnostic covered Dry images only; it has no measured accuracy for
+the other three streams. See [four-stream feasibility](docs/FOUR_STREAM_FEASIBILITY.md) before
+using it for any sorting decision.
 
 **1. Generate one from the label names** (works offline on the Pi too):
 ```bash

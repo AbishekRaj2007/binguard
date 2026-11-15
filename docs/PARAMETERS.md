@@ -1,8 +1,9 @@
 # Changing parameters on hackathon day
 
-What to do when a judge (or the organisers' rules) asks you to change how Binguard behaves. Every
-behaviour lives in plain-text JSON files or a few clearly named constants: **no model is retrained or
-re-exported** for any change below, and everything except brand-new CLIP wording works **offline on the Pi**.
+What to do when a judge (or the organisers' rules) asks you to change how Binguard behaves. Most
+settings live in plain-text JSON files or a few clearly named constants. Taxonomy and threshold changes
+do not retrain the base model; section 5 optionally trains a small classifier on frozen image features.
+Everything except brand-new CLIP wording works **offline on the Pi**.
 
 Run every command from the project folder (`cd ~/binguard`). On the Pi use `.venv/bin/python`.
 
@@ -257,7 +258,7 @@ Below about 25 per category, the plain `accurate` mode is just as good.
 | `--taxonomy` | `wet_dry` | category set selected when the page opens |
 | `--port` | 8000 | |
 | `--lan` | off | reachable from other devices over HTTPS (needed for their camera) |
-| `--engine` | `auto` | `cpp`: C++ runner, ~120 MB RAM; `python`: ~285 MB; same answers |
+| `--engine` | `auto` | startup runtime: `cpp` if built, otherwise `python`; the dashboard Runtime menu can also switch available engines |
 
 **Live view constants** (top of `web/app.js`, reload the page after editing):
 
@@ -275,8 +276,8 @@ Below about 25 per category, the plain `accurate` mode is just as good.
 
 | Want | Do |
 |---|---|
-| Less RAM (~120 MB instead of ~285 MB, identical answers) | `bash cpp/build.sh` once (needs `cmake g++`, so internet), restart the web app. The header shows *"ExecuTorch C++ · no PyTorch"* |
-| Even less RAM | `fast` mode: 66 MB with the C++ engine |
+| Less RAM | `bash cpp/build.sh` once (needs `cmake g++`), then restart with `--engine cpp`. The dashboard can switch live, but a process that already imported Python/PyTorch keeps that memory until restart. The header shows the active engine. The ~120 MB C++ figure was measured on a Mac, not this Pi. |
+| Even less RAM | `fast` mode: 66 MB with the C++ engine in the Mac measurement; measure on this Pi before quoting it |
 | Faster | `recommended` (5 ms) or `fast` (2 ms) instead of the CLIP modes (17 ms on a laptop, ~95 ms on a Pi 5) |
 | Steady timings on the Pi | `echo performance \| sudo tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor`, heatsink/fan |
 

@@ -132,11 +132,15 @@ pi$ .venv/bin/python tasks.py web --lan      # judges' laptop/phone: open the ht
 ```
 For the lowest RAM, build the C++ runner first (needs internet once for `cmake g++`):
 `sudo apt install -y cmake g++ && bash cpp/build.sh`. The app then shows "ExecuTorch C++ · no PyTorch" in its
-header and uses about 120 MB instead of about 285 MB, with identical answers. If the build is not possible,
+header. The roughly 120 MB C++ versus 285 MB Python comparison was measured on a Mac; measure the
+actual footprint on this Pi before quoting it. If the build is not possible,
 it simply runs on the Python runtime.
 Plug a USB webcam into the Pi (or use the laptop's/phone's own camera through `--lan`). With `--lan` the first
 visit warns about the certificate: *Advanced → Proceed* (it is our own). Pick the model chosen in 4b in the
 **Model** menu. Mark each capture ✓ / ✗ so the session shows a live accuracy, and **Download CSV** at the end.
+The **Runtime** menu switches between Python and C++ when the C++ runner is built; otherwise C++ is disabled.
+For the lowest RAM, start a fresh server with `--engine cpp` after building, because switching an already
+running Python process does not unload its imported libraries.
 Rehearse this once on the venue network: some guest Wi-Fi blocks devices from reaching each other, in which
 case use the Pi's own monitor, or the laptop's hotspot.
 

@@ -16,7 +16,8 @@ present laptop numbers as Pi numbers.**
 
 **3. Solution (30 s)**
 > "Dry-Bin Guard runs pretrained models through ExecuTorch with the XNNPACK backend on this Raspberry Pi.
-> It's fully offline, with no training at all. We tried two ideas. One: an ImageNet classifier, quantised to
+> It's fully offline. The live zero-shot mode uses pretrained weights without training the base model.
+> We tried two ideas. One: an ImageNet classifier, quantised to
 > 8-bit, plus our Confidence-Weighted Ontology Mapper, which adds up the probabilities of every object that
 > belongs to *your* category. Two: zero-shot CLIP, which compares the photo with short descriptions we
 > wrote, like 'food scraps' or 'a flattened cardboard box'. Every image gets an answer, and unsure ones are
@@ -61,11 +62,11 @@ present laptop numbers as Pi numbers.**
 ## Likely judge questions
 
 **Is this training?**
-No. No weight of any model changes. The ImageNet models are torchvision's or Arm's published weights.
-CLIP is Apple's published MobileCLIP2. Our part is choosing how to *read* their outputs: the taxonomy JSON
-and the CLIP prompt sentences. CLIP's text embeddings are computed once from the sentences, which is
-arithmetic, not learning. We used a public dataset only to *evaluate* and to choose settings, on a TUNE
-split separate from the TEST split we report.
+The live `accurate` mode does not train MobileCLIP2: it uses Apple's published weights, our taxonomy
+JSON, and prepared text embeddings. The optional `accurate_trained` mode trains a small logistic-regression
+classifier on frozen MobileCLIP image features; `scripts/clip_head.py` is its training file. Neither mode
+fine-tunes MobileCLIP2's image encoder. Our public benchmark has separate TUNE and TEST splits; only
+the latter supplies the reported test accuracy.
 
 **Why CLIP?**
 On real waste photos, ImageNet's 1000 classes often don't contain the object. There's no "crumpled
@@ -75,11 +76,11 @@ on Recyclable over our recommended ResNet-50 INT8 mode. The best ImageNet model 
 about 5 and 10 points behind. And for organiser labels we've never seen, it adapts through
 sentences, without retraining.
 
-**Then why isn't CLIP the default?**
-We were asked to stay within an estimated Pi 5 budget of 150 ms, with the Pi estimated at 5× slower than
-our CI ARM64 machine. By that rule CLIP misses (about 470 ms). But Arm's own Pi 5 measurement of the same
-ResNet-50 file is *faster* than our CI machine, so we measured CLIP on this Pi and [used it / didn't]
-based on the real number.
+**Why use CLIP on the Pi when the planning estimate exceeded the budget?**
+The planning rule estimated Pi latency at 5× CI ARM64, or about 470 ms for CLIP. We then measured
+MobileCLIP2-S0 on the actual Pi 5 at about 95 ms of model inference per photo, below the 150 ms target.
+Use that real measurement when explaining the choice; the default mode remains conservative for an
+unmeasured device.
 
 **Why not an ensemble or test-time augmentation?**
 We measured both. Ensembles of CLIP and ResNets gained under 1 point for 2–3× the time; flipping or
@@ -112,8 +113,9 @@ agreement on every model and discard collapsed ones.
 - CLIP FP32: 86%. The rest are small reshapes.
 
 **Why is Python memory about 290 MB?**
-Importing PyTorch takes about 230 MB. Our C++ runner uses the same ExecuTorch runtime without Python:
-57 MB for ResNet-50 INT8 and 14.5 MB for MobileNetV2 INT8 on ARM64.
+The Python runner imports PyTorch and other libraries, so process RAM exceeds the 45.5 MB model file.
+The optional C++ runner uses ExecuTorch without PyTorch; separate CI ARM64 model-process measurements
+were 57 MB for ResNet-50 INT8 and 14.5 MB for MobileNetV2 INT8. Do not quote them as Pi web-app RAM.
 
 **Did you calibrate on the test images?**
 No. INT8 calibration used 95 separate Creative Commons images (`calib/`), and the benchmark TEST images

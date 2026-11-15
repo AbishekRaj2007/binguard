@@ -137,9 +137,10 @@ labelled waste photo. We only write sentences:
 has to guess from look-alikes (a banana peel can look like a snake). CLIP understands free text, so we
 describe exactly the waste we care about.
 
-**Is this training?** No. No weight of any model changes. Writing prompts is like writing the taxonomy
-JSON. We chose and edited prompts only on the TUNE split, and that's documented in
-`benchmarks/TUNING.md`.
+**Is this training?** The zero-shot `accurate` mode does not change model weights. Writing prompts is
+like writing the taxonomy JSON. The optional `accurate_trained` mode fits a small classifier on frozen
+MobileCLIP image features in `scripts/clip_head.py`; it does not fine-tune MobileCLIP. Prompt choices
+were made on the TUNE split, as documented in `benchmarks/TUNING.md`.
 
 **New labels on the day:** `scripts/new_taxonomy.py` writes the prompts and the `.npz` automatically.
 - **On a laptop** with `requirements-clip.txt`, it runs the text encoder fresh.
@@ -215,7 +216,7 @@ torchvision to within 0.00001. The same file is used for calibration, laptop run
 
 | Term | Meaning |
 |---|---|
-| Pretrained | Weights learned by someone else (torchvision, on ImageNet). We do no training. |
+| Pretrained | Base model weights learned by their original authors (torchvision or Apple); the optional trained mode fits a separate small classifier. |
 | ImageNet-1k | A dataset with 1000 everyday object classes |
 | MobileNetV2 | A small CNN designed for phones (3.5M parameters) |
 | torch.export | Captures the model as a static graph |

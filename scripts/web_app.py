@@ -24,6 +24,7 @@ Endpoints:
     POST /api/feedback/remove?taxonomy=T&key=K    forget one saved photo (the mark was taken back)
     POST /api/learn?taxonomy=T                    add the saved photos to the few-shot example set
     POST /api/learn/reset?taxonomy=T              delete the saved photos and the learned example set
+    POST /api/new-item?taxonomy=T&key=K&label=L&name=N  save a human-reported new item for review
 
 Learning from corrections: every photo marked right or wrong in the app is saved with its true label in
 feedback/<taxonomy>/ (images/ + labels.csv, the same format `scripts/clip_fewshot.py build --images
@@ -289,6 +290,17 @@ class App:
         p = self._fb_dir(taxonomy) / "labels.csv"
         return read_labels(p) if p.exists() else {}
 
+    def _proposals(self, taxonomy: str) -> list[dict]:
+        path = self._fb_dir(taxonomy) / "proposals.json"
+        return json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+
+    def _write_proposals(self, taxonomy: str, proposals: list[dict]) -> None:
+        d = self._fb_dir(taxonomy)
+        d.mkdir(parents=True, exist_ok=True)
+        tmp = d / "proposals.json.tmp"
+        tmp.write_text(json.dumps(proposals, indent=2) + "\n", encoding="utf-8")
+        tmp.replace(d / "proposals.json")
+
     def _fb_write(self, taxonomy: str, labels: dict[str, str]) -> None:
         d = self._fb_dir(taxonomy)
         d.mkdir(parents=True, exist_ok=True)
@@ -315,7 +327,8 @@ class App:
         except (ModeError, OSError, KeyError, ValueError):
             pass
         return {"saved": len(labels), "counts": counts, "learned": learned,
-                "pending": len(set(labels) - learned_files) + len(learned_files - set(labels))}
+                "pending": len(set(labels) - learned_files) + len(learned_files - set(labels)),
+                "new_items_pending": sum(p["status"] == "pending" for p in self._proposals(taxonomy))}
 
     def save_feedback(self, data: bytes, taxonomy: str, key: str, label: str) -> dict:
         tax = self._tax(taxonomy)
@@ -336,6 +349,40 @@ class App:
             labels = self._fb_labels(taxonomy)
             labels[name] = canon
             self._fb_write(taxonomy, labels)
+            proposals = self._proposals(taxonomy)
+            for proposal in proposals:
+                if proposal["key"] == key and proposal["status"] == "pending":
+                    proposal["label"] = canon
+                    self._write_proposals(taxonomy, proposals)
+                    break
+        return self.feedback_status(taxonomy)
+
+    def report_new_item(self, data: bytes, taxonomy: str, key: str, label: str, name: str) -> dict:
+        tax = self._tax(taxonomy)
+        name = " ".join((name or "").split())
+        if not 2 <= len(name) <= 80 or any(ord(c) < 32 for c in name):
+            raise ValueError("item name must be 2-80 printable characters")
+        if not KEY_RE.fullmatch(key or ""):
+            raise ValueError("invalid photo key")
+        canon = tax.canonical(label or "")
+        if canon is None:
+            raise ValueError(f"label {label!r} is not one of {tax.labels}")
+        try:
+            Image.open(io.BytesIO(data)).verify()
+        except (UnidentifiedImageError, OSError, SyntaxError) as e:
+            raise ValueError(f"not an image: {e}") from None
+        with self.lock:
+            d = self._fb_dir(taxonomy)
+            (d / "images").mkdir(parents=True, exist_ok=True)
+            filename = f"{key}.jpg"
+            (d / "images" / filename).write_bytes(data)
+            labels = self._fb_labels(taxonomy)
+            labels[filename] = canon
+            self._fb_write(taxonomy, labels)
+            proposals = [p for p in self._proposals(taxonomy) if p["key"] != key]
+            proposals.append({"key": key, "name": name, "label": canon, "status": "pending",
+                              "created_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
+            self._write_proposals(taxonomy, proposals)
         return self.feedback_status(taxonomy)
 
     def remove_feedback(self, taxonomy: str, key: str) -> dict:
@@ -348,6 +395,7 @@ class App:
             if labels.pop(name, None) is not None:
                 self._fb_write(taxonomy, labels)
             (self._fb_dir(taxonomy) / "images" / name).unlink(missing_ok=True)
+            self._write_proposals(taxonomy, [p for p in self._proposals(taxonomy) if p["key"] != key])
         return self.feedback_status(taxonomy)
 
     def learn(self, taxonomy: str) -> dict:
@@ -466,7 +514,7 @@ def make_handler(app: App):
                 if u.path != "/api/feedback/remove":
                     print(f"{time.strftime('%H:%M:%S')}  {u.path} {arg('taxonomy')}: {res}", flush=True)
                 return self._json(200, res)
-            if u.path not in ("/api/classify", "/api/feedback"):
+            if u.path not in ("/api/classify", "/api/feedback", "/api/new-item"):
                 return self._json(404, {"error": "not found"})
             n = int(self.headers.get("Content-Length") or 0)
             if n <= 0 or n > MAX_UPLOAD:
@@ -478,6 +526,14 @@ def make_handler(app: App):
                 except ValueError as e:
                     return self._json(400, {"error": str(e)})
                 except Exception as e:      # noqa: BLE001
+                    return self._json(500, {"error": f"{type(e).__name__}: {e}"})
+            if u.path == "/api/new-item":
+                try:
+                    return self._json(200, app.report_new_item(data, arg("taxonomy"), arg("key"),
+                                                               arg("label"), arg("name")))
+                except ValueError as e:
+                    return self._json(400, {"error": str(e)})
+                except Exception as e:  # noqa: BLE001
                     return self._json(500, {"error": f"{type(e).__name__}: {e}"})
             mode = q.get("mode", [app.default_mode])[0]
             taxonomy = q.get("taxonomy", [app.default_taxonomy])[0]

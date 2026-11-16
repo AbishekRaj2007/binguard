@@ -274,6 +274,27 @@ If it guesses wrong, assign groups yourself:
   categories or taken from the built-in list (`--bank`); brand-new wording needs a laptop with
   `requirements-clip.txt`.
 
+**Report an item missing from the descriptions.** In the web app, capture a photo, select
+**Item missing? Report it**, enter an object name, and choose its correct bin. The photo and
+correct bin are saved under `feedback/<taxonomy>/`; the name goes into `proposals.json` as
+**pending**. The chosen bin can be used by **Teach** as an example immediately, but the new
+object description does **not** change the taxonomy until a person reviews it:
+
+```bash
+python scripts/review_new_items.py list wet_dry
+python scripts/review_new_items.py approve wet_dry PHOTO_KEY --phrase "a toothpaste tube"
+# or: python scripts/review_new_items.py reject wet_dry PHOTO_KEY
+```
+
+Inspect the saved photo before approval. Approval updates the taxonomy JSON and the
+`mobileclip2_s0` CLIP text vectors together. A phrase in the offline concept bank works on
+the Pi; a genuinely new phrase needs `requirements-clip.txt` on the Mac. If its vector cannot
+be made, approval fails and the proposal remains pending. Restart the web app and redeploy
+the updated JSON and `.npz` to use the new description on the Pi. Other CLIP model variants
+need their own text vectors refreshed separately. This is human-reviewed vocabulary growth,
+not model weight training. A CLIP category score alone cannot reliably tell whether an object
+was absent from the vocabulary, so users can explicitly report an unknown item.
+
 **3. Run with it:** `--taxonomy taxonomies/day.json`. The label names must match the CSV. Case, spaces
 and hyphens are ignored.
 

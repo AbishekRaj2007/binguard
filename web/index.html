@@ -89,6 +89,7 @@
       <p class="verdict" id="r-label"></p>
       <p class="confline"><span id="r-conf"></span><span class="chip" id="r-chip"></span></p>
       <p class="reason hint" id="r-reason"></p>
+      <p class="hint">A high category score does not prove this object is in the description list. If it is new, use <strong>Item missing? Report it</strong> in This session.</p>
       <div class="bars" id="r-bars"></div>
       <h3 id="r-saw-title">What it saw</h3>
       <ol class="topk" id="r-topk"></ol>
@@ -133,6 +134,21 @@
     </div>
   </div>
 </section>
+
+<dialog class="new-item-dialog" id="new-item-dialog" aria-labelledby="new-item-title">
+  <form id="new-item-form">
+    <h2 id="new-item-title">Report a new item</h2>
+    <p class="hint">The model always compares a photo with its known descriptions. If this item is missing, name it and choose the correct bin. A person must review it before the description list changes.</p>
+    <label for="new-item-name">Item name</label>
+    <input id="new-item-name" name="name" maxlength="80" minlength="2" required placeholder="e.g. toothpaste tube">
+    <label for="new-item-label">Correct bin</label>
+    <select id="new-item-label" name="label" required></select>
+    <div class="row">
+      <button type="button" id="new-item-cancel">Cancel</button>
+      <button class="primary" type="submit">Save for review</button>
+    </div>
+  </form>
+</dialog>
 
 <dialog class="annot" id="annot-dialog" aria-labelledby="annot-title">
   <div class="annot-head">

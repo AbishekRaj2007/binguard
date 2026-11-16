@@ -137,6 +137,8 @@ async function init() {
   $("clear").addEventListener("click", () => { state.history = []; state.current = null; $("annotated").disabled = true; renderHistory(); });
   $("learn-btn").addEventListener("click", () => teach());
   $("learn-reset").addEventListener("click", forgetAll);
+  $("new-item-cancel").addEventListener("click", () => $("new-item-dialog").close());
+  $("new-item-form").addEventListener("submit", reportNewItem);
   try { $("learn-auto").checked = localStorage.getItem("drybin.autoLearn") === "1"; } catch {}
   $("learn-auto").addEventListener("change", (e) => {
     try { localStorage.setItem("drybin.autoLearn", e.target.checked ? "1" : "0"); } catch {}
@@ -522,6 +524,13 @@ function renderHistory() {
       marks.append(b);
     }
     li.append(t, meta, marks);
+    const report = document.createElement("button");
+    report.type = "button";
+    report.className = "new-item-button";
+    report.textContent = h.newItem ? "New item reported" : "Item missing? Report it";
+    report.disabled = Boolean(h.newItem);
+    report.addEventListener("click", () => openNewItem(h));
+    li.append(report);
     ul.append(li);
   }
   const marked = state.history.filter((h) => h.mark !== null);
@@ -540,6 +549,45 @@ function renderHistory() {
 function newKey() {
   if (window.crypto?.randomUUID) return crypto.randomUUID();
   return Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+let newItemEntry = null;
+function openNewItem(h) {
+  newItemEntry = h;
+  const select = $("new-item-label");
+  select.textContent = "";
+  for (const label of h.result.labels) {
+    const option = document.createElement("option");
+    option.value = option.textContent = label;
+    select.append(option);
+  }
+  select.value = h.result.best_category;
+  $("new-item-name").value = "";
+  $("new-item-dialog").showModal();
+  $("new-item-name").focus();
+}
+
+async function reportNewItem(e) {
+  e.preventDefault();
+  const h = newItemEntry;
+  if (!h) return;
+  const name = $("new-item-name").value.trim();
+  const label = $("new-item-label").value;
+  try {
+    const q = new URLSearchParams({ taxonomy: h.result.taxonomy, key: h.key, label, name });
+    const st = await api(`/api/new-item?${q}`, { method: "POST", body: h.blob,
+      headers: { "Content-Type": "image/jpeg" } });
+    h.newItem = { name, label };
+    h.mark = label === h.result.best_category;
+    state.info.feedback[h.result.taxonomy] = st;
+    $("new-item-dialog").close();
+    renderHistory();
+    renderLearn();
+    if ($("learn-auto").checked && st.pending) teach(h.result.taxonomy, true);
+    toast(`${name} saved for human review as ${label}. The taxonomy has not changed yet.`);
+  } catch (err) {
+    toast(`Could not report item: ${err.message}`);
+  }
 }
 
 function trueLabel(h) {
@@ -561,6 +609,11 @@ async function sendFeedback(h) {
                      { method: "POST", body: h.blob, headers: { "Content-Type": "image/jpeg" } });
     }
     state.info.feedback[tax] = st;
+    if (h.newItem) {
+      if (h.mark === null) h.newItem = null;
+      else h.newItem.label = trueLabel(h);
+      renderHistory();
+    }
     renderLearn();
     if ($("learn-auto").checked && st.pending) teach(tax, true);
   } catch (e) {
@@ -621,10 +674,11 @@ function labelsOf(tax) {
 function renderLearn() {
   const st = state.info?.feedback?.[state.taxonomy] || { saved: 0, learned: 0, pending: 0, counts: {} };
   const counts = Object.entries(st.counts || {}).map(([l, n]) => `${n} ${l}`).join(", ");
-  $("learn-status").textContent = !st.saved && !st.learned
+  $("learn-status").textContent = (!st.saved && !st.learned
     ? `Every photo you mark ✓ or ✗ is saved with its right answer. Teach adds them to the example photos the “Accurate + examples” model compares against (${labelsOf(state.taxonomy)}).`
     : `${st.saved} photo${st.saved === 1 ? "" : "s"} saved${counts ? ` (${counts})` : ""} · ${st.learned} in the model` +
-      (st.pending ? ` · ${st.pending} change${st.pending === 1 ? "" : "s"} not taught yet` : " · up to date");
+      (st.pending ? ` · ${st.pending} change${st.pending === 1 ? "" : "s"} not taught yet` : " · up to date")) +
+      (st.new_items_pending ? ` · ${st.new_items_pending} new item${st.new_items_pending === 1 ? "" : "s"} awaiting taxonomy review` : "");
   if (!teaching) $("learn-btn").disabled = !st.pending;
   $("learn-reset").disabled = !st.saved && !st.learned;
 }

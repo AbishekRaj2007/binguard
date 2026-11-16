@@ -33,6 +33,7 @@ Run every command from the project folder (`cd ~/binguard`). On the Pi use `.ven
 | "Count X as the other category" (e.g. plastic bottles → Non-Recyclable) | `taxonomies/<set>.json` | move X's phrases in `clip.concepts` **and** its names in `map` | `scripts/refresh_taxonomy.py <file>` | ✅ | 2 min |
 | "Use our categories" (e.g. Organic / Inorganic) | new file | `scripts/new_taxonomy.py --labels ...` | — | ✅ | 2 min |
 | "Recognise a new kind of item" | `taxonomies/<set>.json` | add a phrase to `clip.concepts` (from the offline list) or an ImageNet name to `map` | `refresh_taxonomy.py` | ✅ bank phrases / ❌ new wording | 3 min |
+| "This object is missing from the descriptions" | web app + `feedback/<set>/proposals.json` | report its photo, name and correct bin; review before changing the taxonomy | `review_new_items.py list/approve` | ✅ bank phrases / ❌ new wording | after review |
 | "Be more careful / flag more items" | `taxonomies/<set>.json` or `modes/<mode>.json` | `tau_conf`, `tau_margin`, CLIP `scale` | restart web app | ✅ | 1 min |
 | "Use a different / faster model" | — | web app **Model** menu, or `--mode` | — | ✅ | 10 s |
 | "Answer REVIEW instead of guessing" | — | `--abstain` (command line) | — | ✅ | 10 s |

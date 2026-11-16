@@ -16,6 +16,27 @@ This guide is for the teammate standing at the Pi's HDMI monitor. The project is
 4. In the page, select **Live camera → Start camera**. Allow camera access if Chromium asks. Hold **one item** close enough to fill much of the frame, then press **Capture** (or the space bar).
 5. Show the predicted category, the model's confidence/review indicator, and the **Annotated image** button. Mark a result ✓ or ✗ in the session history so the live accuracy reflects what you actually showed.
 
+If you show an item that is absent from the known descriptions, choose **Item missing? Report it**
+on its session card. Type the object name and choose its correct bin. The Pi saves the photo and
+marks the description as **pending review**. This does not instantly retrain MobileCLIP or
+change the taxonomy. A teammate can review it later with:
+
+```bash
+cd /home/sanjay/binguard
+.venv/bin/python scripts/review_new_items.py list wet_dry
+```
+
+After checking the photo, the reviewer can approve a proposal by its displayed photo key:
+
+```bash
+.venv/bin/python scripts/review_new_items.py approve wet_dry PHOTO_KEY --phrase "a candy wrapper"
+```
+
+Approval adds a CLIP **text vector** for that description to the local `.npz` file. If the
+phrase is not in the offline concept bank, approval needs the Mac with `open_clip` installed;
+the report stays pending on the Pi. Restart the server after approval. See the README's
+“Report an item missing” section for the Mac transfer and deployment steps.
+
 The Pi runs inference locally; the page at `localhost` does not need internet. `accurate` is **MobileCLIP2-S0 FP32**. `wet_dry` gives the **Wet / Dry** categories.
 
 The **Runtime** menu switches between ExecuTorch Python and C++. C++ is disabled until
@@ -28,6 +49,8 @@ already loaded libraries do not remain in memory.
 1. Show a food scrap, then a clean bottle or can. Say: “The same offline model routes each photo using our Wet/Dry category rules.”
 2. Capture each item and show the result. Click **Annotated image** to show or download a labelled photo.
 3. Explain: “The app flags uncertain results for a person to review. We measured the model on labelled images; this live session also lets us mark correct and incorrect answers.”
+   If useful, report a missing object to show the human-review loop. Say that a high category score
+   does not prove the object was in the known description list.
 4. If an image contains several objects or a small object against a busy background, move one item closer and capture again. The app classifies the whole photo; it does not locate every item in a pile.
 
 **Do not call the displayed confidence an accuracy percentage.** It is a relative model score. Do not claim that a particular material is accepted for recycling without local collection guidance.

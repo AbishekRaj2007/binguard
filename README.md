@@ -286,11 +286,23 @@ python scripts/review_new_items.py approve wet_dry PHOTO_KEY --phrase "a toothpa
 # or: python scripts/review_new_items.py reject wet_dry PHOTO_KEY
 ```
 
-Inspect the saved photo before approval. Approval updates the taxonomy JSON and the
+On the Pi, list reports with `.venv/bin/python scripts/review_new_items.py list wet_dry`.
+If a proposed phrase is in the offline concept bank, approve it there. For a new phrase,
+copy the Pi's reports to the Mac before review (from the Mac checkout):
+
+```bash
+rsync -av sanjay@namma-ai-pi.local:/home/sanjay/binguard/feedback/ feedback/
+python scripts/review_new_items.py list wet_dry
+```
+
+Use the Pi's IP in place of `namma-ai-pi.local` if name resolution fails. Inspect the saved
+photo before approval. Approval updates the taxonomy JSON and the
 `mobileclip2_s0` CLIP text vectors together. A phrase in the offline concept bank works on
 the Pi; a genuinely new phrase needs `requirements-clip.txt` on the Mac. If its vector cannot
 be made, approval fails and the proposal remains pending. Restart the web app and redeploy
-the updated JSON and `.npz` to use the new description on the Pi. Other CLIP model variants
+the updated JSON and `.npz` to use the new description on the Pi. `pi/deploy_from_mac.sh`
+preserves the Pi's `feedback/` directory, so its captured photos and pending reports remain
+there. Other CLIP model variants
 need their own text vectors refreshed separately. This is human-reviewed vocabulary growth,
 not model weight training. A CLIP category score alone cannot reliably tell whether an object
 was absent from the vocabulary, so users can explicitly report an unknown item.

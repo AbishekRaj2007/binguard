@@ -147,6 +147,15 @@ were made on the TUNE split, as documented in `benchmarks/TUNING.md`.
 - **On the Pi**, where there's no text encoder, it looks the concepts up in a precomputed **concept
   bank** (`taxonomies/clip/concept_bank__mobileclip2_s0.npz`).
 
+**A newly reported object:** In the web app, a person can name an item and choose its correct bin.
+The photo is saved for the optional few-shot **Teach** action; the name is only a pending taxonomy
+proposal. A reviewer checks the photo and approves a description with `scripts/review_new_items.py`.
+Approval appends that description and its 512-number **text embedding** to the MobileCLIP2-S0
+taxonomy `.npz`. The embedding comes from the offline concept bank, or from the text encoder on a
+laptop with `open_clip`. If neither can provide it, approval fails. Restart the app to load the
+updated vectors. The image encoder weights do not change, and this does not prove accuracy on the
+new object. A high score among existing descriptions is not a reliable unknown-object detector.
+
 **Why FP32 and not INT8?** CLIP's INT8 version collapsed (cosine similarity 0.04 with FP32), so we use
 FP32. That's why it's 45 MB and about 4× slower than ResNet-50 INT8.
 
